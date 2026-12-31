@@ -1,6 +1,7 @@
 """Check the widescreen slide library and optionally render every individual download."""
 
 import argparse
+import posixpath
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -111,14 +112,34 @@ def workbook(shape, path):
 def deck(path, count):
     with ZipFile(path) as archive:
         check(archive.testzip() is None, path, "damaged Office package")
+        names = set(archive.namelist())
+        faces = set()
+        for entry in sorted(names):
+            if not entry.endswith(".xml"):
+                continue
+            xml = ET.fromstring(archive.read(entry))
+            for color in xml.findall(".//{*}srgbClr"):
+                check(color.get("val").lower() in TOKENS, path, "off-palette colour")
+            faces.update(e.get("typeface") for e in xml.iter() if e.get("typeface"))
+            folder, filename = posixpath.split(entry)
+            rels = posixpath.join(folder, "_rels", filename + ".rels")
+            ids = set()
+            if rels in names:
+                for rel in ET.fromstring(archive.read(rels)):
+                    check(rel.get("Id") not in ids, path, "duplicate relationship")
+                    ids.add(rel.get("Id"))
+                    if rel.get("TargetMode") != "External":
+                        target = posixpath.normpath(posixpath.join(folder, rel.get("Target"))).lstrip("/")
+                        check(target in names, path, "missing Office part " + target)
+            references = {
+                v
+                for node in xml.iter()
+                for k, v in node.items()
+                if v
+                and k.startswith("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}")
+            }
+            check(references <= ids, path, "dangling Office relationship in " + entry)
         if count > 1:
-            faces = set()
-            for entry in archive.namelist():
-                if entry.endswith(".xml"):
-                    xml = ET.fromstring(archive.read(entry))
-                    for color in xml.findall(".//{*}srgbClr"):
-                        check(color.get("val").lower() in TOKENS, path, "off-palette colour")
-                    faces.update(e.get("typeface") for e in xml.iter() if e.get("typeface"))
             check(set(FONTS) <= faces, path, "missing theme font")
     result = Presentation(path)
     check((result.slide_width, result.slide_height) == (12192000, 6858000), path, "wrong slide size")
@@ -143,6 +164,12 @@ def single(path, slide):
         not any(r.reltype == RT.SLIDE for r in item.part.rels.values()),
         path,
         "jump to another slide in a single file",
+    )
+    check(
+        {r.target_ref for r in slide.part.rels.values() if r.is_external}
+        == {r.target_ref for r in item.part.rels.values() if r.is_external},
+        path,
+        "external links changed",
     )
     for a, b in zip(slide.shapes, item.shapes, strict=True):
         check(a.name == b.name and a.shape_type == b.shape_type, path, "changed individual shape")
@@ -215,11 +242,11 @@ def page_content(slide, page, path, i):
     links = page.get_links()
     if i == 2:
         jumps = [
-            s.click_action.target_slide.slide_id
+            s.click_action.target_slide.name.lower().replace(" ", "-")
             for s in slide.shapes
             if s.click_action.action == PP_ACTION.NAMED_SLIDE
         ]
-        check(jumps == [255 + n for n in CONTENTS], path, "incorrect PowerPoint contents links")
+        check(jumps == [ROLES[n - 1] for n in CONTENTS], path, "incorrect PowerPoint contents links")
         check(
             [a["page"] + 1 for a in links if "page" in a] == CONTENTS,
             path,

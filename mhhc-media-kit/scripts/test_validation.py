@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import build_posts
 import instantiate_fonts
@@ -48,6 +49,15 @@ class ValidationTests(unittest.TestCase):
         wrong = ROOT / "slides/dark/02-table-of-contents.pptx"
         with self.assertRaisesRegex(ValueError, "wrong individual layout"):
             verify_library.single(wrong, deck.slides[0])
+
+    def test_missing_slide_image(self):
+        path = self.work / "broken.pptx"
+        with ZipFile(ROOT / "slides/dark/01-main-slide.pptx") as src, ZipFile(path, "w") as broken:
+            for entry in src.namelist():
+                if not entry.startswith("ppt/media/"):
+                    broken.writestr(entry, src.read(entry))
+        with self.assertRaisesRegex(ValueError, "missing Office part"):
+            verify_library.deck(path, 1)
 
     def test_empty_website_picture(self):
         path = ROOT / "slides/light/19-full-image.pptx"

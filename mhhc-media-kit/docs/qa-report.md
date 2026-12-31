@@ -33,10 +33,10 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 
 ## Slide library and finished posts
 
-- [PowerPoint library](../slides/README.md) adds two decks, two PDFs, 130 individual presentations, 130 PNGs and a gallery. Each theme has one master with 65 layouts. The eight contents destinations work in the decks and PDFs. Graphic frames keep their native data. The five chart workbooks match the plotted values in each theme. The six editable tables include the Gantt schedule.
+- [PowerPoint library](../slides/README.md) adds two decks, two PDFs, 130 individual presentations, 130 PNGs and a gallery. Each theme has one master with 65 layouts. The eight contents destinations work in the decks and PDFs. The validator checks Office part references and external link preservation in individual slides. Graphic frames keep their native data. The five chart workbooks match the plotted values in each theme. The six editable tables include the Gantt schedule.
 - Each standalone PowerPoint opened in Impress and matched its full-deck page pixel for pixel at 72 dpi. The check uses the bundled fonts and a temporary LibreOffice profile. Only slide 65 is deliberately blank. The full image layout shows the entire homepage. Both contact slides retain six destinations.
 - [Posts](../posts/README.md) add 13 editable SVGs and matching PNGs plus a six-page website tour. All six document pages match their PNGs at 96 dpi and link to the corresponding live page. Eight original [website captures](../posts/stills/sources.json) serve as offline inputs. They matched across two consecutive Chromium captures on 31 December 2026. The production revision is unknown.
-- The first 512 output hashes stay fixed. These two collections add 292 outputs. All 18 regression tests cover the earlier cases plus a swapped slide, a zero-height screenshot, a changed chart value, a replaced site capture, text covering a screenshot and a repeated carousel export.
+- The first 512 output hashes stay fixed. These two collections add 292 outputs. The 19 regression tests cover the earlier cases plus a swapped slide, a missing PowerPoint image, a zero-height screenshot, a changed chart value, a replaced site capture, text covering a screenshot and a repeated carousel export.
 - Run `python -B scripts/verify_library.py --render` to repeat the 130 individual opens. Run `python -B scripts/verify_posts.py` for stills, placement and PNG/PDF comparisons. The normal rebuild uses local captures and makes no website requests.
 
 ## Reproduction
