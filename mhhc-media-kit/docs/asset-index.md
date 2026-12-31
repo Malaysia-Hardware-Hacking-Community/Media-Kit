@@ -227,3 +227,7 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 ## Social
 
 [LinkedIn and Discord templates](../templates/social/README.md) · [Dimensions and sizes](../templates/social/sizes.csv)
+
+## Guidelines
+
+[Brand guidelines](../guidelines/brand-guidelines.md) · [Eight-page PDF](../guidelines/brand-guidelines.pdf) · [Incorrect treatments](../guidelines/img/donts.png)

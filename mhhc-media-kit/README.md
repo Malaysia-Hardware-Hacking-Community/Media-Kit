@@ -10,3 +10,5 @@ Start with the [asset index](docs/asset-index.md). The [audit](docs/audit.md) re
 The build order is filename corrections, logos, colour, typography, posters, slides, banners, social graphics, guidelines, then validation.
 
 See [filename corrections](RENAMES.md) before copying any transparent logo.
+
+Read the [brand guidelines](guidelines/brand-guidelines.md) or [open the PDF](guidelines/brand-guidelines.pdf).
