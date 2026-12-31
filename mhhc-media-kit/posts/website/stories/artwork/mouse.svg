@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="mouse" viewBox="0 0 950 590" fill="#101010" stroke="#101010" stroke-linejoin="round" stroke-linecap="round">
+<title>Mouse with a ridged scroll wheel between two opposing arrows</title>
+<g transform="translate(455 292) rotate(-22)">
+  <path d="M-161-144Q-148-237-32-256Q119-279 173-145C202-71 209 52 199 120C177 263 75 294-28 257Q-132 219-147 90Z" stroke="#ffffff" fill="none" stroke-width="17"/>
+  <path d="M-161-144Q-148-237-32-256Q119-279 173-145C202-71 209 52 199 120C177 263 75 294-28 257Q-132 219-147 90Z" fill="#ffffff" stroke-width="8"/>
+  <path d="M-183-118C-169-220-124-264-19-264C79-264 137-219 151-118C162-45 163 48 149 115Q122 257-17 258Q-169 257-185 105C-192 25-193-44-183-118Z" stroke="#ffffff" stroke-width="12"/>
+  <path d="M-183-118C-169-220-124-264-19-264C79-264 137-219 151-118C162-45 163 48 149 115Q122 257-17 258Q-169 257-185 105C-192 25-193-44-183-118Z" fill="none" stroke-width="6"/>
+  <g stroke="#ffffff" stroke-width="10" fill="none">
+    <path d="M-188-42Q-14 29 155-42M-17-260V-15"/>
+    <path d="M-157 47Q-156 78-151 114M-144 140Q-131 187-86 205" stroke-width="6"/>
+  </g>
+  <rect x="-60" y="-214" width="86" height="162" rx="43" fill="#ffffff"/>
+  <rect x="-48" y="-202" width="62" height="130" rx="30"/>
+  <path d="M-42-184H8M-47-168H13M-48-149H14M-48-129H14M-47-109H13M-43-91H9" stroke-width="7" stroke="#ffffff"/>
+  <path d="M169-28Q186-21 201-30M187 65L199 56M183 88L197 78M180 111L195 101M175 134L190 123M169 157L184 145" fill="none" stroke-width="6"/>
+</g>
+<path d="M118 88L28 178H92V308H144V178H208ZM831 502L741 412H805V282H857V412H921Z"/>
+<path d="M92 325H144V337H92ZM92 351H144V357H92ZM805 253H857V265H805ZM805 233H857V239H805Z" stroke="none"/>
+</svg>

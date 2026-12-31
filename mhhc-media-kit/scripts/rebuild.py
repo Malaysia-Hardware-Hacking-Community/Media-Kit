@@ -25,6 +25,7 @@ STEPS = [
     "build_slide_library.py",
     "build_briefing.py",
     "build_posts.py --build",
+    "build_stories.py --build",
     "verify_library.py --render",
 ]
 INPUTS = (
@@ -39,6 +40,7 @@ INPUTS = (
     "slides/artwork/*.svg",
     "slides/hackdev-ble-ctf/artwork/*.png",
     "posts/stills/*",
+    "posts/website/stories/artwork/*.svg",
     "guidelines/brand-guidelines.md",
 )
 
@@ -72,7 +74,8 @@ def compare(expected, directory):
             if (
                 file.is_file()
                 and name not in expected
-                and file.suffix in {".pdf", ".png", ".webp", ".jpg", ".ico", ".svg", ".pptx", ".ttf"}
+                and file.suffix
+                in {".pdf", ".png", ".webp", ".jpg", ".ico", ".svg", ".pptx", ".ttf", ".zip"}
                 and not any(name.match(pattern) for pattern in INPUTS)
             ):
                 raise ValueError(f"Unreviewed output {name}. Move it to a separate folder.")

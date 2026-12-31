@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="dial" viewBox="0 0 160 112" fill="#ffffff" stroke="#101010" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+<path d="M17 73L100 51L138 77L55 102L17 78Z"/>
+<path d="M17 73L100 47L138 73L55 98Z"/>
+<path d="M55 98v4M138 73v4" fill="none" stroke-width="1.15"/>
+<ellipse cx="56" cy="92" rx="3.3" ry="1.75" stroke-width="1.15"/>
+<ellipse cx="115" cy="75" rx="3.9" ry="2.3" stroke-width="1.45"/>
+<path d="M32 54L72 43L95 58V76L53 88L32 73Z"/>
+<path d="M32 54L73 43L95 58L53 69Z"/>
+<path d="M53 69v19M32 61l21 14 42 -12M33 69l20 14 41 -12" fill="none" stroke-width="1.15"/>
+<path d="M35 65v9l-4 3v3l2 -1v-1l4 -3v-8Z" stroke-width="1.15"/>
+<path d="M42.6 70v9l-4 3v3l2 -1v-1l4 -3v-8Z" stroke-width="1.15"/>
+<path d="M50.2 75v9l-4 3v3l2 -1v-1l4 -3v-8Z" stroke-width="1.15"/>
+<path d="M44 56V36A18 7 0 0 1 80 36V55A18 7 0 0 1 44 56Z"/>
+<path d="M44 37q15 11 36 -1" fill="none" stroke-width="1.15"/>
+<path d="M44 40.8q15 11 36 -1" fill="none" stroke-width="1.15"/>
+<path d="M44 44.6q15 11 36 -1" fill="none" stroke-width="1.15"/>
+<path d="M44 48.4q15 11 36 -1" fill="none" stroke-width="1.15"/>
+<path d="M44 52.2q15 11 36 -1" fill="none" stroke-width="1.15"/>
+<ellipse cx="62" cy="36" rx="18" ry="6" stroke-width="1.45"/>
+<path d="M49 35V14a13 4.5 0 0 1 26 0v21a13 4.5 0 0 1 -26 0Z"/>
+<ellipse cx="62" cy="14.5" rx="13" ry="4.5" stroke-width="1.45"/>
+<path d="M53 18v17M70 18v17" fill="none" stroke-width="1.15"/>
+<path d="M98 40l26 17v12L98 53Z"/>
+<path d="M98 46v-9l22 -6 2 1 -22 7v7Z" stroke-width="1.15"/>
+<path d="M103.8 50v-9l22 -6 2 1 -22 7v7Z" stroke-width="1.15"/>
+<path d="M109.6 54v-9l22 -6 2 1 -22 7v7Z" stroke-width="1.15"/>
+<path d="M115.4 58v-9l22 -6 2 1 -22 7v7Z" stroke-width="1.15"/>
+<path d="M121.2 62v-9l22 -6 2 1 -22 7v7Z" stroke-width="1.15"/>
+<g transform="rotate(-17 90 79)">
+<rect x="87" y="79" width="5" height="3" rx="0.45" stroke-width="1.15"/>
+<rect x="88.2" y="79" width="2.6" height="3" fill="#101010" stroke="none"/>
+<rect x="94" y="79" width="5" height="3" rx="0.45" stroke-width="1.15"/>
+<rect x="95.2" y="79" width="2.6" height="3" fill="#101010" stroke="none"/>
+<rect x="101" y="79" width="5" height="3" rx="0.45" stroke-width="1.15"/>
+<rect x="102.2" y="79" width="2.6" height="3" fill="#101010" stroke="none"/>
+</g>
+</svg>

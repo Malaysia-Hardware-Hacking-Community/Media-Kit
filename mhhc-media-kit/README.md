@@ -3,12 +3,23 @@ our designs and images for MHHC
 
 WE DO NOT WISH TO IMPOSE A LICENSE ON OUR WORK AND ALL WE ASK FOR IS PROPER COLLABORATION.
 
+## Up or down? · Seven MHHC Stories
+
+How does your mouse know which way you scroll? Follow the wheel to the MHHC Sandbox, meet the community and choose which device to explore next.
+
+[<img src="posts/website/stories/01-up-or-down-white-on-ink.png" width="202" alt="01. A mouse and two arrows. Up or down?">](posts/website/stories/README.md)
+[<img src="posts/website/stories/02-encoder-black-on-paper.png" width="202" alt="02. The wheel turns an encoder.">](posts/website/stories/README.md)
+[<img src="posts/website/stories/05-sandbox-white-on-ink.png" width="202" alt="05. A rotary encoder on the MHHC Sandbox workbench.">](posts/website/stories/README.md)
+[<img src="posts/website/stories/06-community-black-on-paper.png" width="202" alt="06. Meet MHHC at a worktable at Physical AI Malaysia 2026.">](posts/website/stories/README.md)
+
+[View all seven in order](posts/website/stories/README.md) · [Upload ZIP](posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](posts/website/stories/up-or-down-mhhc-stories.pdf)
+
 ## Presentations and posts
 
 | [PowerPoint library](slides/README.md) | [Website tour](posts/README.md) | [Community posts](posts/README.md#community-posts) |
 |---|---|---|
 | [![Dark main slide with the MHHC logo](slides/dark/previews/01-main-slide.png)](slides/README.md) | [![MHHC online with a desktop view of the website](posts/website/carousel/01-home-black-on-paper.png)](posts/website/carousel/website-tour.pdf) | [![Show your build with an Arduino Uno illustration](posts/community/show-your-build-white-on-ink.png)](posts/README.md#community-posts) |
-| [Dark deck](slides/mhhc-slides-16x9-dark.pptx) · [Light deck](slides/mhhc-slides-16x9-light.pptx) | [Six-page PDF](posts/website/carousel/website-tour.pdf) · [Eight stills](posts/stills/) | [Editable graphics](posts/community/src/) |
+| [Dark deck](slides/mhhc-slides-16x9-dark.pptx) · [Light deck](slides/mhhc-slides-16x9-light.pptx) | [Six-page PDF](posts/website/carousel/website-tour.pdf) · [Ten stills](posts/stills/) | [Editable graphics](posts/community/src/) |
 
 Browse [65 layouts in both themes](slides/README.md#pick-a-layout) or preview the [dark PDF](slides/mhhc-slides-16x9-dark.pdf) and [light PDF](slides/mhhc-slides-16x9-light.pdf). For a single website feature, choose a [square, portrait, wide or story post](posts/README.md#standalone-website-posts).
 
@@ -28,7 +39,7 @@ Browse [65 layouts in both themes](slides/README.md#pick-a-layout) or preview th
 
 Start with the [asset index](docs/asset-index.md). The [audit](docs/audit.md) records the 53 original files at commit `47add2a`. The [naming convention](docs/naming-convention.md) applies to new work.
 
-The build order is filename corrections, logos, colour, typography, posters, slides, banners, social graphics, guidelines, finished designs, slide library, HackDev briefing, posts and validation.
+The build order is filename corrections, logos, colour, typography, posters, slides, banners, social graphics, guidelines, finished designs, slide library, HackDev briefing, posts, Stories and validation.
 
 See [filename corrections](RENAMES.md) before copying any transparent logo.
 

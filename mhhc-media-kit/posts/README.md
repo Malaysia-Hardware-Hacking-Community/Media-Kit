@@ -1,8 +1,18 @@
 # MHHC posts
 
-[Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
+[Seven Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
 
 Use a PNG for a single post. For the tour, share the PDF as a document or upload the six numbered PNGs in order. The editable SVGs contain the screenshots and vector artwork, so you can take one file into Inkscape. The captions below are ready to adapt.
+
+## Up or down? · Seven Stories
+
+How does your mouse know which way you scroll? Start with a familiar object, show what makes it work, then let viewers pick the next one. Upload the 1080 × 1920 PNGs in order from **01** to **07**.
+
+| 01 · Ask | 03 · Explain | 07 · Invite a reply |
+|---|---|---|
+| [![Up or down? How does your mouse know which way you scroll?](website/stories/01-up-or-down-white-on-ink.png)](website/stories/01-up-or-down-white-on-ink.png) | [![Signals A and B swap their order when the wheel turns the other way.](website/stories/03-signals-white-on-ink.png)](website/stories/03-signals-white-on-ink.png) | [![You pick. A handheld fan or a pair of earbuds?](website/stories/07-you-pick-white-on-ink.png)](website/stories/07-you-pick-white-on-ink.png) |
+
+[See the full sequence with sticker links](website/stories/README.md) · [Upload ZIP](website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](website/stories/up-or-down-mhhc-stories.pdf) · [Editable Stories](website/stories/src/)
 
 ## Website tour
 
@@ -52,10 +62,12 @@ The captures show the public site on 31 December 2026. Use these unframed PNGs i
 | Languages | [Malay homepage and language menu](stills/languages.png) | |
 | Events | [Dated event listings](stills/events.png) | |
 
+Two close-ups from the site appear in the Stories. The [encoder workbench](stills/workbench.png) measures 1266 × 942 px. The [Physical AI Malaysia 2026 worktable](stills/worktable.png) measures 1191 × 954 px and keeps its original event caption.
+
 ## Editing and checks
 
 Install the [kit fonts](../brand/typography/README.md). In Inkscape, save a copy of the SVG, change the live text or replace the embedded website layer, and export the page at its original pixel size. The coloured plot is part of the live site. Brand text, logo and halftone stay monochrome. The [hardware drawings](../slides/artwork/) and [board artwork](../templates/social/artwork/) come from the MHHC website. New post layouts and spacing are PROPOSED – needs Gabe's approval.
 
 From the kit directory, run `python -B scripts/build_posts.py` to export the SVGs again. Add `--build` to replace the SVGs with their original designs. Run `python -B scripts/verify_posts.py` for source, placement, capture and pixel checks. For blank announcement, recruitment, event and workshop templates, use [the social templates](../templates/social/README.md).
 
-The normal build uses [frozen source screenshots and checksums](stills/sources.json) without network access. The deployed website revision was unavailable. Run `node posts/capture.mjs` to check the captures independently. The optional [capture script](capture.mjs) lists Chromium and Playwright setup steps. Its `--write` option replaces the eight local screenshots and manifest from the live site. Review the new pages, update the pinned capture digest after review, and rebuild both posts and slides if you accept the change.
+The normal build uses [frozen source screenshots and checksums](stills/sources.json) without network access. The deployed website revision was unavailable. Run `node posts/capture.mjs` to check the captures independently. The optional [capture script](capture.mjs) lists Chromium and Playwright setup steps. Its `--write` option replaces the ten local screenshots and manifest from the live site. Review the new pages, update the pinned capture digest after review, and rebuild the posts, Stories and slides if you accept the change.

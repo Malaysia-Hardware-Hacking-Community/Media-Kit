@@ -38,13 +38,13 @@ def captures(folder):
     source = folder / "sources.json"
     check(
         sha256(source.read_bytes()).hexdigest()
-        == "0f2b27ab4295974106ae9f9aa05fdff68e0c95296494cb1f5770d7c4048021e6",
+        == "95c2d03e9dbb9a00d0d5782587d099e3f0016720489ff803218bce69d89f5e6d",
         source,
         "unreviewed website capture manifest",
     )
     records = json.loads(source.read_text())["stills"]
     check(
-        len(records) == 8 and {p.name for p in folder.glob("*.png")} == {r["file"] for r in records},
+        len(records) == 10 and {p.name for p in folder.glob("*.png")} == {r["file"] for r in records},
         folder,
         "capture set",
     )
@@ -88,11 +88,11 @@ def text_bounds(svg, file, w, h):
         check(not one.intersects(two), file, f"{a} overlaps {b}")
 
 
-def post(folder, slug, still):
+def post(folder, slug, still, size=(1080, 1350)):
     file = folder / "src" / (slug + ".svg")
     svg = read_svg(file)
     template(file, svg)
-    w, h = map(int, slug.split("-")[1].split("x")) if slug in SINGLES else (1080, 1350)
+    w, h = map(int, slug.split("-")[1].split("x")) if slug in SINGLES else size
     check(svg.get("viewBox") == f"0 0 {w} {h}", file, "post dimensions")
     check(svg.xpath('//*[@id="website"]/text()') == ["myhardwarehacking.org"], file, "website missing")
     check(
@@ -109,6 +109,7 @@ def post(folder, slug, still):
     with Image.open(png) as image:
         check(image.format == "PNG" and image.size == (w, h), png, "post export dimensions")
     check(png.read_bytes() == locale_png(file, "en", w), png, "PNG does not match source")
+    return svg
 
 
 def validate(root):
@@ -146,7 +147,7 @@ def validate(root):
                 check(
                     rendered.samples == image.convert("RGB").tobytes(), pdf.name, "page mismatch " + slug
                 )
-    return "8 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages"
+    return "10 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages"
 
 
 if __name__ == "__main__":
