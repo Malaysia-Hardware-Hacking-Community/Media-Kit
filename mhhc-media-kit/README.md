@@ -14,7 +14,7 @@ Browse [65 layouts in both themes](slides/README.md#pick-a-layout) or preview th
 
 ## HackDev Convergence · 30 January 2027
 
-[BLE CTF player briefing](slides/hackdev-ble-ctf/README.md) · [PowerPoint with speaker notes](slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pptx) · [Presentation PDF](slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf)
+[BLE CTF player briefing](slides/hackdev-ble-ctf/README.md) · [PowerPoint with speaker notes](slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pptx) · [Presentation PDF](slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf) · [End card](slides/hackdev-ble-ctf/previews/slide-11.png)
 
 | [Briefing](slides/hackdev-ble-ctf/README.md) | [Starting points](slides/hackdev-ble-ctf/previews/slide-07.png) | [Competition rules](slides/hackdev-ble-ctf/previews/slide-08.png) |
 |---|---|---|

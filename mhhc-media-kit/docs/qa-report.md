@@ -41,11 +41,12 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 
 ## HackDev BLE CTF briefing
 
-- The [ten-slide player briefing](../slides/hackdev-ble-ctf/README.md) uses the [HackDev event date and venue](https://hackdev.my/convergence). The host and both setup photographs come from the supplied MHHC Canva presentation. Slides 4 and 5 show one shared ESP32. The original presentation remains unchanged.
-- The player setup follows the MHHC-BLE guide. The organizer confirmed that the documented values for eight Easy, eight Medium and four Hard challenges are **starting points** of 100, 250 and 500 respectively. [CTFd dynamic scoring](https://docs.ctfd.io/docs/custom-challenges/dynamic-value/) also updates earlier solves. The reviewed importer still specifies fixed awards. This kit does not configure CTFd or verify the live event.
-- Only toolkit help and BLE documentation are allowed. The slide 9 link and QR open the [Silicon Labs GATT reference](https://docs.silabs.com/bluetooth/4.0/bluetooth-general-gatt-protocol/). The toolkit example uses built-in help to avoid linking to challenge material. There are no answers or staff credentials in the deck.
-- The packaged PowerPoint reopened in Impress. All ten pages matched the PDF pixel for pixel at 72 dpi. PDF syntax checks passed. The QR decoded at 640 × 360, 960 × 540, 1280 × 720 and 1920 × 1080. Native PowerPoint display, Canva import and physical projector scanning remain unverified.
-- Run `python -B scripts/verify_briefing.py` to check editable fields, speaker notes, photos, eight contents links, eight return links, scoring, competition rules and QR destinations. The 21 regression tests include changed scores, omitted disqualification text, old rules in notes and missing or misplaced QR codes. The briefing adds 12 generated files. Only the slide library index changed among the earlier 804 exports.
+- The [eleven-slide player briefing](../slides/hackdev-ble-ctf/README.md) uses the [HackDev event date and venue](https://hackdev.my/convergence). The host and both setup photographs come from the supplied MHHC Canva presentation. Slides 4 and 5 show one shared ESP32. The original presentation remains unchanged.
+- The MHHC-BLE guide and local WAMBLE README at `f91ac53` informed the setup. WAMBLE supports Windows and macOS. The project reports more live testing on macOS and some challenges require Linux and BlueZ. [WHAD’s compatibility note](https://whad.io/install.html) lists macOS and Linux. WHAD also requires [compatible hardware](https://whad.readthedocs.io/en/latest/device/compat.html). No live radio or hardware test was part of this release.
+- The eight Easy, eight Medium and four Hard challenges start at 100, 250 and 500 points respectively. The organizer set a minimum of 10 points per challenge. [CTFd dynamic scoring](https://docs.ctfd.io/docs/custom-challenges/dynamic-value/) also updates earlier solves. First place on the official CTFd leaderboard wins. HackDev will confirm the first-place prize. There is no cash or board giveaway. The reviewed importer still specifies fixed awards. This kit does not configure CTFd or verify the live event.
+- Only toolkit and BLE documentation are permitted during play. The slide 9 link and QR open the [Silicon Labs GATT reference](https://docs.silabs.com/bluetooth/4.0/bluetooth-general-gatt-protocol/). The deck avoids linking players to challenge material. The end card keeps the [MHHC website](https://myhardwarehacking.org/), LinkedIn and Discord under “After the CTF”. Both social destinations match the community homepage. The Discord invite identified MHHC. LinkedIn declined the automated visit with HTTP 999, so its live page remains unverified.
+- The packaged PowerPoint reopened in Impress. All eleven pages matched the PDF pixel for pixel at 72 dpi. PDF syntax checks passed. The QR decoded at 640 × 360, 960 × 540, 1280 × 720 and 1920 × 1080. Native PowerPoint display, Canva import and physical projector scanning remain unverified.
+- Run `python -B scripts/verify_briefing.py` to check editable fields, notes, setup photos, eight contents links, nine return links, scores, rules, toolkit choices, the documentation QR and three closing links. The 22 regression tests include incorrect platform assignments, changed scores, missing winning conditions, stale rules and misplaced QR codes. The briefing adds 13 generated files. Only the slide library index changed among the earlier 804 exports.
 
 ## Reproduction
 
@@ -61,8 +62,8 @@ PASS 31 social sources and 109 PNGs, platform limits and reserved areas
 PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans
 PASS 65 layouts per theme, 130 standalone PPTX files and previews, editable tables, chart workbooks and PDF links
 PASS 8 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages
-PASS 10 HackDev slides, notes, navigation, setup photos, starting points, event rules and BLE documentation QR
-PASS 816 reviewed file hashes
+PASS 11 HackDev slides, notes, navigation, setup photos, toolkits, scores, winner, BLE documentation QR and end card
+PASS 817 reviewed file hashes
 ```
 
 The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](https://linktr.ee/qr/ebdfe52f-1db1-4280-9c43-04b14bb833bd). On 31 December 2026 a live GET returned HTTP 302 to `https://linktr.ee/myhardwarehacking?utm_source=qr_code`, followed by HTTP 200. Offline checks verify the exact encoded URL and the image bytes. A future redirect change requires a live check before printing.
