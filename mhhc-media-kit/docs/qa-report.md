@@ -1,6 +1,6 @@
 # MHHC media kit QA
 
-The release is isolated under `mhhc-media-kit/`. P01–P11 use local branches in sequence. The review branch is `media-kit/hackdev-2027`. The 19 approved corrections apply to copies inside [assets](../assets/). Every baseline path is intact. The review branch leaves main unchanged.
+The release is isolated under `mhhc-media-kit/`. P01–P11 use local branches in sequence. The review branch is `media-kit/hackdev-2027`. The 19 approved corrections apply to copies inside [assets](../assets/). Every baseline path is intact. The first kit was merged upstream at `761eca9`. The additional slide library and posts are on the review branch.
 
 ## Results
 
@@ -29,7 +29,15 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 - The A3 poster uses the new vector lockup and the original QR at 620 ppi. The TrimBox is 297 × 420 mm on a 303 × 426 mm page. Seven scans cover the two print PDFs, full preview, trimmed PNG, overview and the first two pages of the review PDF.
 - Both roll-ups use the stacked MHHC® master and `myhardwarehacking.org`. All four print PDFs have zero raster images. The source files contain no QR group. No code was detected in the four PDFs, two PNGs or two review pages. Poppler independently rendered the outlined sheets with the same scan results.
 - The [updated designs](https://github.com/Malaysia-Hardware-Hacking-Community/Media-Kit/tree/media-kit/hackdev-2027/mhhc-media-kit/designs) use a common vector halftone. The print files contain 12,414 dots on the poster and 32,796 per bunting. Bright dots appear only below the website. No text remains in the bunting footers. The poster footer and QR were pixel-identical to the first proof at commit `15934b6`.
-- The twelve regression tests include altered copy, a valid QR inserted on a bunting, a missing texture layer, unwanted footer text, changed letter spacing, a missing TrimBox, a damaged palette and a missing font dependency. A separate end-to-end repair trial restored a missing sharing image and a changed bunting PDF in a disposable copy. The backup retained the changed bytes.
+- The initial twelve regression tests include altered copy, a valid QR inserted on a bunting, a missing texture layer, unwanted footer text, changed letter spacing, a missing TrimBox, a damaged palette and a missing font dependency. A separate end-to-end repair trial restored a missing sharing image and a changed bunting PDF in a disposable copy. The backup retained the changed bytes.
+
+## Slide library and finished posts
+
+- [PowerPoint library](../slides/README.md) adds two decks, two PDFs, 130 individual presentations, 130 PNGs and a gallery. Each theme has one master with 65 layouts. The eight contents destinations work in the decks and PDFs. Graphic frames keep their native data. The five chart workbooks match the plotted values in each theme. The six editable tables include the Gantt schedule.
+- Each standalone PowerPoint opened in Impress and matched its full-deck page pixel for pixel at 72 dpi. The check uses the bundled fonts and a temporary LibreOffice profile. Only slide 65 is deliberately blank. The full image layout shows the entire homepage. Both contact slides retain six destinations.
+- [Posts](../posts/README.md) add 13 editable SVGs and matching PNGs plus a six-page website tour. All six document pages match their PNGs at 96 dpi and link to the corresponding live page. Eight original [website captures](../posts/stills/sources.json) serve as offline inputs. They matched across two consecutive Chromium captures on 31 December 2026. The production revision is unknown.
+- The first 512 output hashes stay fixed. These two collections add 292 outputs. All 18 regression tests cover the earlier cases plus a swapped slide, a zero-height screenshot, a changed chart value, a replaced site capture, text covering a screenshot and a repeated carousel export.
+- Run `python -B scripts/verify_library.py --render` to repeat the 130 individual opens. Run `python -B scripts/verify_posts.py` for stills, placement and PNG/PDF comparisons. The normal rebuild uses local captures and makes no website requests.
 
 ## Reproduction
 
@@ -43,7 +51,9 @@ PASS 45 sheets, 90 PDFs, 141 QR scans including six additional locale previews
 PASS 18 native layouts, 22 slides, 22 previews, both deck copies and ten PDF links
 PASS 31 social sources and 109 PNGs, platform limits and reserved areas
 PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans
-PASS 512 reviewed file hashes
+PASS 65 layouts per theme, 130 standalone PPTX files and previews, editable tables, chart workbooks and PDF links
+PASS 8 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages
+PASS 804 reviewed file hashes
 ```
 
 The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](https://linktr.ee/qr/ebdfe52f-1db1-4280-9c43-04b14bb833bd). On 31 December 2026 a live GET returned HTTP 302 to `https://linktr.ee/myhardwarehacking?utm_source=qr_code`, followed by HTTP 200. Offline checks verify the exact encoded URL and the image bytes. A future redirect change requires a live check before printing.

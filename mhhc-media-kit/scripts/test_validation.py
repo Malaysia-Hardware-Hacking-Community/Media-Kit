@@ -6,13 +6,19 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import build_posts
 import instantiate_fonts
 import pikepdf
+import pymupdf
 import rebuild
 import verify_brand
 import verify_deck
+import verify_library
+import verify_posts
 from artwork import ROOT
 from PIL import Image
+from pptx import Presentation
+from pptx.util import Pt
 from verify_artwork import POINTS, design_source, read_svg, scan, sheet, template
 from verify_baseline import pixels
 
@@ -36,6 +42,54 @@ class ValidationTests(unittest.TestCase):
         shutil.copytree(ROOT / "templates/slides", staged)
         with self.assertRaises(FileNotFoundError):
             verify_deck.validate(self.work)
+
+    def test_swapped_slide_download(self):
+        deck = Presentation(ROOT / "slides/mhhc-slides-16x9-dark.pptx")
+        wrong = ROOT / "slides/dark/02-table-of-contents.pptx"
+        with self.assertRaisesRegex(ValueError, "wrong individual layout"):
+            verify_library.single(wrong, deck.slides[0])
+
+    def test_empty_website_picture(self):
+        path = ROOT / "slides/light/19-full-image.pptx"
+        slide = Presentation(path).slides[0]
+        slide.shapes[0].height = Pt(0)
+        with (
+            pymupdf.open(ROOT / "slides/mhhc-slides-16x9-light.pdf") as doc,
+            self.assertRaisesRegex(ValueError, "invalid dimensions"),
+        ):
+            verify_library.page_content(slide, doc[18], path, 19)
+
+    def test_chart_workbook_drift(self):
+        slide = Presentation(ROOT / "slides/light/37-column-chart.pptx").slides[0]
+        shape = next(s for s in slide.shapes if s.has_chart)
+        shape.chart._chartSpace.xpath(".//c:ser/c:val//c:pt/c:v")[0].text = "999"
+        with self.assertRaisesRegex(ValueError, "worksheet disagree"):
+            verify_library.workbook(shape, "column chart")
+
+    def test_altered_site_capture(self):
+        folder = self.work / "stills"
+        shutil.copytree(ROOT / "posts/stills", folder)
+        shutil.copyfile(folder / "events.png", folder / "library.png")
+        with self.assertRaisesRegex(ValueError, "capture changed"):
+            verify_posts.captures(folder)
+
+    def test_text_over_site_capture(self):
+        path = ROOT / "posts/website/carousel/src/01-home-black-on-paper.svg"
+        svg = read_svg(path)
+        svg.find('.//*[@id="caption"]').set("y", "740")
+        with self.assertRaisesRegex(ValueError, "overlaps still"):
+            verify_posts.text_bounds(svg, path, 1080, 1350)
+
+    def test_repeatable_site_tour(self):
+        original = ROOT / "posts/website/carousel"
+        for image in original.glob("*.png"):
+            shutil.copyfile(image, self.work / image.name)
+        with patch.object(build_posts, "TOUR", self.work):
+            build_posts.tour_pdf()
+        self.assertEqual(
+            rebuild.checksum(self.work / "website-tour.pdf"),
+            rebuild.checksum(original / "website-tour.pdf"),
+        )
 
     def test_no_fallback_font_packing(self):
         shutil.copytree(
