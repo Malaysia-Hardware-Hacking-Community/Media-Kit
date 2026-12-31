@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" lang="en">
+  <title>MHHC typography / English</title>
+  <rect width="1600" height="1080" fill="#f4f4f4" />
+  <rect y="880" width="1600" height="200" fill="#101010" />
+  <path d="M64 115H1536 M64 404H1536 M64 591H1536" stroke="#aaaaaa" />
+  <text x="64" y="76" fill="#101010" font-family="Michroma" font-size="38" font-weight="400" letter-spacing="0">MHHC</text>
+  <text x="410" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TYPE SPECIMEN</text>
+  <text x="1280" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">EN</text>
+  <text x="1458" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">01/04</text>
+  <text x="64" y="188" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">DISPLAY</text>
+  <text x="64" y="238" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Archivo / 590</text>
+  <text x="64" y="466" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">BRAND</text>
+  <text x="64" y="516" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Michroma / 400</text>
+  <text x="64" y="658" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TEXT</text>
+  <text x="64" y="708" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Archivo / 400</text>
+  <text x="64" y="954" fill="#ececec" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">MONO</text>
+  <text x="64" y="1004" fill="#bcbcbc" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Martian Mono / 400</text>
+  <text x="410" y="315" fill="#101010" font-family="Archivo" font-size="206" font-weight="590" letter-spacing="-8.24">English</text>
+  <text x="410" y="526" fill="#101010" font-family="Michroma" font-size="72" font-weight="400" letter-spacing="0">MHHC®</text>
+  <text x="935" y="526" fill="#101010" font-family="Michroma" font-size="72" font-weight="400" letter-spacing="0">M0DUL0</text>
+  <text x="410" y="665" fill="#101010" font-family="Archivo" font-size="40" font-weight="400" letter-spacing="0">We want anyone in Malaysia to be able to hack hardware.</text>
+  <text x="410" y="727" fill="#101010" font-family="Archivo" font-size="40" font-weight="400" letter-spacing="0">Take something apart, trace how it works, change it and</text>
+  <text x="410" y="790" fill="#101010" font-family="Archivo" font-size="40" font-weight="400" letter-spacing="0">show someone else what you learned.</text>
+  <text x="410" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">0123456789</text>
+  <text x="860" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">0xFF</text>
+  <text x="1090" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">5 V</text>
+  <text x="1290" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">100 mA</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" lang="ms">
+  <title>MHHC typography / Bahasa Melayu</title>
+  <rect width="1600" height="1080" fill="#f4f4f4" />
+  <rect y="880" width="1600" height="200" fill="#101010" />
+  <path d="M64 115H1536 M64 404H1536 M64 591H1536" stroke="#aaaaaa" />
+  <text x="64" y="76" fill="#101010" font-family="Michroma" font-size="38" font-weight="400" letter-spacing="0">MHHC</text>
+  <text x="410" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TYPE SPECIMEN</text>
+  <text x="1280" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">MS</text>
+  <text x="1458" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">02/04</text>
+  <text x="64" y="188" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">DISPLAY</text>
+  <text x="64" y="238" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Archivo / 590</text>
+  <text x="64" y="466" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">BRAND</text>
+  <text x="64" y="516" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Michroma / 400</text>
+  <text x="64" y="658" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TEXT</text>
+  <text x="64" y="708" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Archivo / 400</text>
+  <text x="64" y="954" fill="#ececec" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">MONO</text>
+  <text x="64" y="1004" fill="#bcbcbc" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Martian Mono / 400</text>
+  <text x="410" y="302" fill="#101010" font-family="Archivo" font-size="158" font-weight="590" letter-spacing="-6.32">Bahasa Melayu</text>
+  <text x="410" y="526" fill="#101010" font-family="Michroma" font-size="72" font-weight="400" letter-spacing="0">MHHC®</text>
+  <text x="935" y="526" fill="#101010" font-family="Michroma" font-size="72" font-weight="400" letter-spacing="0">M0DUL0</text>
+  <text x="410" y="665" fill="#101010" font-family="Archivo" font-size="42" font-weight="400" letter-spacing="0">Sesiapa pun boleh mencuba.</text>
+  <text x="410" y="731" fill="#101010" font-family="Archivo" font-size="42" font-weight="400" letter-spacing="0">Buka, kaji dan ubah suai perkakasan.</text>
+  <text x="410" y="796" fill="#101010" font-family="Archivo" font-size="42" font-weight="400" letter-spacing="0">Kongsi apa yang anda pelajari.</text>
+  <text x="410" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">0123456789</text>
+  <text x="860" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">0xFF</text>
+  <text x="1090" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">5 V</text>
+  <text x="1290" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">100 mA</text>
+</svg>
