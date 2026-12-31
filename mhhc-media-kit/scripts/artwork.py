@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
+import pikepdf
 import pymupdf
 from lxml import etree as ET
 
@@ -149,6 +150,10 @@ def export_print(folder, dpi=96, sources=None):
 
         def convert(source):
             xml = ET.parse(source, ET.XMLParser(resolve_entities=False, no_network=True))
+            trim = xml.find('.//*[@id="guide-trim"]/{*}rect')
+            if trim is None:
+                raise ValueError(f"{source.name}: missing trim guide")
+            inset = float(trim.get("x")) * 72 / 25.4
             for guide in xml.xpath('//*[starts-with(@id,"guide-")]'):
                 guide.getparent().remove(guide)
             local = Path(tmp) / source.name
@@ -170,6 +175,13 @@ def export_print(folder, dpi=96, sources=None):
                 )
                 if result.returncode or not dest.exists():
                     raise RuntimeError(f"{source.name}: {result.stderr}")
+                if inset:
+                    with pikepdf.open(dest, allow_overwriting_input=True) as pdf:
+                        page = pdf.pages[0]
+                        w, h = map(float, page.mediabox[2:])
+                        page.trimbox = [inset, inset, w - inset, h - inset]
+                        page.bleedbox = page.mediabox
+                        pdf.save(dest, deterministic_id=True)
             return source.stem
 
         if sources is None:

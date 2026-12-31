@@ -231,3 +231,7 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 ## Guidelines
 
 [Brand guidelines](../guidelines/brand-guidelines.md) · [Eight-page PDF](../guidelines/brand-guidelines.pdf) · [Incorrect treatments](../guidelines/img/donts.png)
+
+## Finished designs
+
+[HackDev Convergence, 30 January 2027](../designs/README.md) · [A3 poster for sharing](../designs/previews/mhhc-poster-a3-hackdev-white-on-ink-share.png) · [HackDev bunting](../designs/outlined/mhhc-rollup-2131x5962pt-hackdev-white-on-ink.pdf) · [Reusable MHHC bunting](../designs/outlined/mhhc-rollup-2131x5962pt-community-white-on-ink.pdf)

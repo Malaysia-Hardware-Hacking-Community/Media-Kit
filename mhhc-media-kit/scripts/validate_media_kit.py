@@ -10,6 +10,7 @@ from PIL import Image
 from rebuild import compare, release
 from verify_artwork import (
     check,
+    designs,
     logos,
     read_svg,
     scan,
@@ -28,6 +29,7 @@ def inventory():
         "docs/asset-index.md",
         "docs/naming-convention.md",
         "docs/audit.md",
+        "designs/README.md",
         "guidelines/brand-guidelines.md",
         "brand/logo/proofs/fidelity.md",
         "brand/logo/logo-usage-specs.md",
@@ -155,6 +157,7 @@ if __name__ == "__main__":
         print_sheets,
         lambda: verify_deck.validate(ROOT),
         social,
+        designs,
         exports,
     ]
     failed = 0

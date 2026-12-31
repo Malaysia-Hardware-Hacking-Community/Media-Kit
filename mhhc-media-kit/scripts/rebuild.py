@@ -21,6 +21,7 @@ STEPS = [
     "export_banners.py",
     "export_social.py --build",
     "build_guidelines.py",
+    "export_designs.py --build",
 ]
 INPUTS = (
     "scripts/*.py",
@@ -140,7 +141,8 @@ def main():
             raise SystemExit("Working exports differ:\n" + "\n".join(map(str, drift)))
         if drift:
             restore(stage, drift)
-    subprocess.run([sys.executable, "-B", ROOT / "scripts/validate_media_kit.py"], check=True)
+    for check in ("test_validation.py", "validate_media_kit.py"):
+        subprocess.run([sys.executable, "-B", ROOT / "scripts" / check], check=True)
     print(f"PASS {len(expected)} clean build hashes match")
 
 

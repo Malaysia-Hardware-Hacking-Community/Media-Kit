@@ -6,12 +6,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import pikepdf
 import rebuild
 import verify_brand
 import verify_deck
 from artwork import ROOT
 from PIL import Image
-from verify_artwork import read_svg, scan, template
+from verify_artwork import POINTS, design_source, read_svg, scan, sheet, template
 from verify_baseline import pixels
 
 
@@ -66,6 +67,45 @@ class ValidationTests(unittest.TestCase):
         (self.work / "stale.pdf").write_bytes(b"stale")
         with self.assertRaisesRegex(ValueError, "Unreviewed output"):
             rebuild.compare({Path("first.pdf"): "missing"}, self.work)
+
+    def test_no_qr_on_bunting_even_if_valid(self):
+        source = ROOT / "designs/src"
+        poster = next(source.glob("*poster*"))
+        for path in source.glob("*rollup*"):
+            svg = read_svg(path)
+            svg.append(read_svg(poster).find('.//*[@id="qr"]'))
+            with self.assertRaisesRegex(ValueError, "QR allowed only"):
+                design_source(path, svg)
+        with (
+            Image.open(ROOT / f"designs/previews/{poster.stem}.png") as image,
+            self.assertRaisesRegex(ValueError, "unexpected QR"),
+        ):
+            scan(image, poster, has_qr=False)
+
+    def test_campaign_copy_and_weight(self):
+        path = next((ROOT / "designs/src").glob("*rollup*hackdev*"))
+        for field in ("website", "date", "venue"):
+            svg = read_svg(path)
+            svg.find(f'.//*[@id="{field}"]').text = "changed"
+            with self.assertRaisesRegex(ValueError, "copy"):
+                design_source(path, svg)
+        svg = read_svg(path)
+        svg.find('.//*[@id="hackdev"]').set("letter-spacing", "0")
+        with self.assertRaisesRegex(ValueError, "Canva"):
+            template(path, svg)
+        svg = read_svg(path)
+        svg.find('.//*[@id="date"]').set("fill", "#ececec")
+        with self.assertRaisesRegex(ValueError, "AA text"):
+            template(path, svg)
+
+    def test_missing_poster_trim(self):
+        path = next((ROOT / "designs/pdf").glob("*poster*"))
+        (self.work / "pdf").mkdir()
+        with pikepdf.open(path) as pdf:
+            del pdf.pages[0].obj["/TrimBox"]
+            pdf.save(self.work / "pdf" / path.name)
+        with self.assertRaisesRegex(ValueError, "trimbox"):
+            sheet(self.work, path.stem, (303 * POINTS, 426 * POINTS))
 
     def test_repair_only_changed_exports_and_keep_backup(self):
         target = self.work / "kit"

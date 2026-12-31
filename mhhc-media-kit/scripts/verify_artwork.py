@@ -25,9 +25,13 @@ def check(condition, path, reason):
         raise ValueError(f"{path}: {reason}")
 
 
-def scan(image, path):
+def scan(image, path, has_qr=True):
     codes = zxingcpp.read_barcodes(image, formats=zxingcpp.BarcodeFormat.QRCode)
-    check([c.text for c in codes] == [QR], path, "expected the original MHHC Linktree redirect")
+    check(
+        [c.text for c in codes] == ([QR] if has_qr else []),
+        path,
+        "expected the original MHHC Linktree redirect" if has_qr else "unexpected QR code on bunting",
+    )
 
 
 def read_svg(path):
@@ -194,11 +198,15 @@ def sheet(folder, stem, dims, has_qr=True):
         path = folder / kind / (stem + ".pdf")
         with pymupdf.open(path) as doc:
             page = doc[0]
-            check(
-                len(doc) == 1 and max(abs(x - y) for x, y in zip(page.rect[2:], dims)) < 0.1,
-                path,
-                "page size",
-            )
+            check(len(doc) == 1 and page.rotation == 0, path, "single unrotated page")
+            for box in ("mediabox", "cropbox", "bleedbox", "trimbox"):
+                inset = 3 * POINTS if poster and box == "trimbox" else 0
+                expected = (inset, inset, dims[0] - inset, dims[1] - inset)
+                check(
+                    max(abs(x - y) for x, y in zip(getattr(page, box), expected)) < 0.1,
+                    path,
+                    f"wrong {box}",
+                )
             check(
                 bool(page.get_text()) == (kind == "pdf" and "classic" not in stem),
                 path,
@@ -236,8 +244,8 @@ def sheet(folder, stem, dims, has_qr=True):
                     path,
                     "QR size or resolution",
                 )
-                pix = page.get_pixmap(dpi=96 if poster else 30)
-                scan(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), path)
+            pix = page.get_pixmap(dpi=96 if poster else 30)
+            scan(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), path, has_qr)
     preview = folder / "previews" / (stem + ".png")
     with Image.open(preview) as img:
         check(
@@ -245,8 +253,7 @@ def sheet(folder, stem, dims, has_qr=True):
             preview,
             "preview size",
         )
-        if has_qr:
-            scan(img, preview)
+        scan(img, preview, has_qr)
 
 
 def template(path, svg):
@@ -285,13 +292,23 @@ def template(path, svg):
         path,
         "background",
     )
+    panel = svg.find('./{*}g[@id="details"]')
+    if panel is not None:
+        check(panel[0].get("fill") == "#f4f4f4", path, "details panel must use paper")
     for text in svg.findall(".//{*}text"):
-        allowed = ("#ececec", "#bcbcbc") if bg == "#101010" else ("#101010", "#444444")
+        surface = bg
+        if panel is not None:
+            on_paper = float(text.get("y")) > float(panel[0].get("y"))
+            check(on_paper == (text.getparent() is panel), path, "text on wrong panel")
+            if on_paper:
+                surface = panel[0].get("fill")
+        allowed = ("#ececec", "#bcbcbc") if surface == "#101010" else ("#101010", "#444444")
         check(text.get("fill") in allowed, path, "use AA text tokens")
         if text.get("stroke"):
             check(
                 text.get("font-family") == "Michroma"
                 and text.get("stroke") == text.get("fill")
+                and abs(float(text.get("letter-spacing")) / float(text.get("font-size")) - 0.1) < 1e-6
                 and abs(float(text.get("stroke-width")) / float(text.get("font-size")) - 0.099) < 1e-6,
                 path,
                 "Canva treatment",
@@ -304,6 +321,112 @@ def template(path, svg):
             path,
             "QR backing",
         )
+
+
+def design_source(path, svg):
+    poster = "poster" in path.stem
+    event = "hackdev" in path.stem
+    check(
+        svg.xpath('./*[@id="logo"]/@data-master') == ["mhhc-logo-full-white-on-transparent.svg"],
+        path,
+        "main stacked MHHC logo required",
+    )
+    check(
+        len(svg.xpath('//*[@id="qr"]')) == len(svg.findall(".//{*}image")) == int(poster),
+        path,
+        "QR allowed only on the poster",
+    )
+    lines = svg.findall(".//{*}text")
+    copy = {t.get("id"): t.text for t in lines}
+    expected = {"website": "myhardwarehacking.org"}
+    if event:
+        expected.update(
+            version="v1.0",
+            hackdev="HACKDEV",
+            convergence="CONVERGENCE",
+            date="30 January 2027",
+            venue="Xsolla Curine Academy",
+            programme="hackdev.my/convergence",
+        )
+        if poster:
+            expected["venue"] += ", Kuala Lumpur"
+            expected["session"] = "Hands-on hardware hacking with MHHC"
+            expected["qr-label"] = "MHHC LINKS"
+        else:
+            expected["city"] = "Kuala Lumpur"
+        titles = ["hackdev", "convergence"]
+    else:
+        titles = [f"name-{i}" for i in range(4)]
+        expected.update(zip(titles, ["MALAYSIA", "HARDWARE", "HACKING", "COMMUNITY"], strict=True))
+    check(
+        expected.items() <= copy.items() and all(t.text and "[" not in t.text for t in lines),
+        path,
+        "event or community copy",
+    )
+    check([t.get("id") for t in lines if t.get("stroke")] == titles, path, "missing extra-bold lettering")
+    return [t.text for t in lines]
+
+
+def designs():
+    folder = ROOT / "designs"
+    for name in ("poster-a3-hackdev", "rollup-2131x5962pt-hackdev", "rollup-2131x5962pt-community"):
+        stem = f"mhhc-{name}-white-on-ink"
+        poster = name.startswith("poster")
+        dims = (303 * POINTS, 426 * POINTS) if poster else (2131, 5962)
+        src = folder / f"src/{stem}.svg"
+        svg = read_svg(src)
+        content = design_source(src, svg)
+        check(
+            all(
+                abs(float(svg.get(k).removesuffix("mm")) * POINTS - d) < 0.1
+                for k, d in zip(("width", "height"), dims)
+            ),
+            src,
+            "design dimensions",
+        )
+        sheet(folder, stem, dims, has_qr=poster)
+        with pymupdf.open(folder / f"pdf/{stem}.pdf") as doc:
+            check(doc[0].get_text().splitlines() == content, doc.name, "live PDF text")
+            fonts = {f[3].split("+")[-1] for f in doc[0].get_fonts()}
+            check(
+                {"Michroma-Regular", "MartianMono-Regular"} <= fonts, doc.name, "substituted display font"
+            )
+        if "hackdev" in stem:
+            with pymupdf.open(folder / f"outlined/{stem}.pdf") as doc:
+                titles = [d for d in doc[0].get_drawings() if d["type"] == "fs"]
+                check(len(titles) == 2, doc.name, "missing outlined titles")
+                for line, letters in zip(titles, ("HACKDEV", "CONVERGENCE")):
+                    pad = line["width"]
+                    clip = line["rect"] + (-pad, -pad, pad, pad)
+                    pix = doc[0].get_pixmap(
+                        clip=clip, colorspace=pymupdf.csGRAY, dpi=240 if poster else 96
+                    )
+                    ink = Image.frombytes("L", (pix.width, pix.height), pix.samples).point(
+                        lambda v: 255 if v > 128 else 0
+                    )
+                    check(
+                        sum(a != b for a, b in pairwise(ink.getprojection()[0])) == len(letters) * 2,
+                        doc.name,
+                        "touching letters in " + letters,
+                    )
+    for name, size in (
+        ("mhhc-poster-a3-hackdev-white-on-ink-share", (1485, 2100)),
+        ("overview", (1974, 1350)),
+    ):
+        path = folder / f"previews/{name}.png"
+        with Image.open(path) as image:
+            check(image.size == size, path, "proof dimensions")
+            scan(image, path)
+    with pymupdf.open(folder / "review.pdf") as proof:
+        check(
+            len(proof) == 4 and [a["page"] for a in proof[0].get_links()] == [1, 2, 3],
+            proof.name,
+            "review navigation",
+        )
+        for i, page in enumerate(proof):
+            pix = page.get_pixmap(dpi=(108, 127, 30, 30)[i])
+            scan(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), proof.name, i < 2)
+    return "HackDev poster and two QR-free roll-ups, logo, date, URL, lettering, review links and seven poster QR scans"
 
 
 def social():
