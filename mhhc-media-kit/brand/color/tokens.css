@@ -1,0 +1,19 @@
+:root {
+  --mhhc-ink: #101010;
+  --mhhc-paper: #f4f4f4;
+  --mhhc-soft: #e6e6e6;
+  --mhhc-dim: #444444;
+  --mhhc-rule: #aaaaaa;
+  --mhhc-logo-black: #000000;
+  --mhhc-logo-white: #ffffff;
+  --mhhc-observed-border: #686868;
+  --mhhc-observed-selection: #3b3b3b;
+  --mhhc-observed-favicon: #222222;
+}
+.mhhc-dark {
+  --mhhc-ink: #ececec;
+  --mhhc-paper: #101010;
+  --mhhc-soft: #202020;
+  --mhhc-dim: #bcbcbc;
+  --mhhc-rule: #787878;
+}
