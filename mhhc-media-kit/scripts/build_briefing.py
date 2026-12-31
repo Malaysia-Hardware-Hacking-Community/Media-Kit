@@ -5,7 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import zxingcpp
-from build_slides import ROOT, base_presentation, office_package, render
+from build_slides import CONTACTS, ROOT, base_presentation, office_package, render
+from export_designs import URL
 from PIL import Image
 from pptx.enum.shapes import PP_PLACEHOLDER as PH
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -26,7 +27,7 @@ TOPICS = (
     "Dynamic scoring",
     "Competition rules",
     "Allowed documentation",
-    "Quick reference",
+    "How to win",
 )
 
 
@@ -49,7 +50,7 @@ def frame(prs, palette, mode, title, section):
     s.block(48, 62)
     s.block(48, 482)
     s.mono("Event", "HACKDEV CONVERGENCE  /  BLE CTF", 48, 497, 565, 12)
-    s.mono("Page", f"{n:02} / {len(TOPICS) + 2:02}", 746, 497, 166, 12, align="r")
+    s.mono("Page", f"{n:02} / {len(TOPICS) + 3:02}", 746, 497, 166, 12, align="r")
     return s
 
 
@@ -137,15 +138,36 @@ def play(prs, palette):
     )
 
     s = frame(prs, palette, "light", "One shared ESP32 for the whole CTF", "Setup")
-    s.text("USB", "USB supplies power", 48, 173, 447, 48, 28, bold=True)
-    s.text("Cable", "Keep the board plugged into the laptop.", 48, 230, 417, 78, 22)
-    s.block(48, 317, 409)
-    s.text("Bluetooth", "BLE carries the data", 48, 338, 456, 51, 28, bold=True)
-    s.text("System", "Use Linux, BlueZ and gratttool at the station.", 48, 398, 431, 71, 21)
+    s.text(
+        "Connection",
+        "USB powers the board. Your laptop communicates with it over BLE.",
+        48,
+        153,
+        477,
+        65,
+        22,
+    )
+    for i, (system, toolkit) in enumerate(
+        [("Linux", "BlueZ and gratttool"), ("Windows", "WAMBLE"), ("macOS", "WAMBLE or WHAD")]
+    ):
+        y = 229 + 51 * i
+        s.block(48, y, 446)
+        s.mono(system, system, 48, y + 15, 131, 16)
+        s.text(system + " toolkit", toolkit, 185, y + 10, 319, 40, 23, bold=True)
+    s.block(48, 382, 446)
+    s.text(
+        "Compatibility",
+        "WHAD needs compatible hardware.\nSome challenges require Linux and BlueZ.",
+        48,
+        400,
+        485,
+        67,
+        20,
+    )
     s.mono("Board", "DEVICE   M0DUL0CTF", 499, 430, 413, 17, tone="ink", align="ctr")
     finish(
         s,
-        "Everyone uses the same physical board. The two photos show the same kind of setup from different angles. USB supplies power and the laptop communicates with the device over BLE. Look for the name M0DUL0CTF, with zeros in M0DUL0. Ask the crew if the board needs attention.",
+        "Keep the single ESP32 plugged into the station laptop for USB power. It communicates over BLE as M0DUL0CTF, with zeros in M0DUL0. Windows and macOS players can use WAMBLE. On macOS, WHAD is another option with compatible hardware. Some challenges require Linux and BlueZ. Ask the MHHC crew about equipment if you need help.",
         picture=(
             "The shared ESP32 connected by USB to a laptop",
             str(OUT / "artwork/esp32-laptop.png"),
@@ -183,11 +205,15 @@ def play(prs, palette):
     s = frame(prs, palette, "light", "Dynamic scoring", "Starting points by difficulty")
     s.text("Time", "No time limit", 627, 90, 285, 43, 24, bold=True, align="r")
     for i, (level, count, points) in enumerate([("Easy", 8, 100), ("Medium", 8, 250), ("Hard", 4, 500)]):
-        x = 48 + 295 * i
-        s.block(x, 149, 274, 2, "ink")
-        s.mono(level, f"{level.upper()}  /  {count} CHALLENGES", x, 165, 274, 14)
-        s.text(level + " points", str(points), x - 3, 192, 150, 96, 65, bold=True)
-        s.mono(level + " unit", "PTS", x + 125, 240, 112, 16, tone="ink")
+        x = 48 + 222 * i
+        s.block(x, 149, 198, 2, "ink")
+        s.mono(level, f"{level.upper()} / {count} CHALLENGES", x, 165, 198, 13)
+        s.text(level + " points", str(points), x - 3, 192, 117, 88, 60, bold=True)
+        s.mono(level + " unit", "PTS", x + 116, 234, 77, 16, tone="ink")
+    s.block(714, 149, 198, 124, "ink")
+    s.mono("Minimum label", "MINIMUM PER SOLVE", 728, 165, 173, 13, tone="paper")
+    s.text("Minimum", "10", 725, 192, 87, 88, 60, bold=True, tone="paper")
+    s.mono("Minimum unit", "PTS", 808, 234, 85, 16, tone="paper")
     s.block(48, 289)
     s.text(
         "Points",
@@ -208,20 +234,13 @@ def play(prs, palette):
         21,
     )
     s.block(48, 412)
-    s.mono("Prize label", "PRIZES", 48, 436, 143, 15)
+    s.mono("Ranking label", "WINNER", 48, 436, 143, 15)
     s.text(
-        "Prizes",
-        "No cash or hardware prizes. The ESP32 stays at the station.",
-        195,
-        427,
-        717,
-        48,
-        21,
-        bold=True,
+        "Ranking", "First place on the official CTFd leaderboard wins.", 195, 427, 717, 48, 23, bold=True
     )
     finish(
         s,
-        "There is no time limit. Easy challenges start at 100 points, Medium at 250 and Hard at 500. When the value changes in CTFd, earlier solvers also receive the updated value. Check the CTFd scoreboard for your score. There is no cash prize and nobody takes home the shared board.",
+        "There is no time limit. Each Easy challenge starts at 100 points, Medium at 250 and Hard at 500. A challenge can drop to a minimum of 10 points. Earlier solvers get the updated value too. Solve as many challenges as you can. The official CTFd leaderboard determines first place, including ties. The shared board’s counter cannot rank individual players.",
     )
 
 
@@ -261,38 +280,47 @@ def rules(prs, palette):
 
     s = frame(prs, palette, "light", "Allowed documentation", "References")
     s.mono("Toolkit number", "01   /   TOOLKIT", 48, 158, 520, 15)
-    s.text("Toolkit", "gratttool and BlueZ", 47, 198, 530, 55, 29, bold=True)
-    s.text("Toolkit docs", "Use gratttool’s built-in help and the BlueZ manuals.", 48, 257, 515, 81, 22)
+    s.text("Toolkit", "Manuals and built-in help", 47, 198, 530, 55, 29, bold=True)
+    s.text(
+        "Toolkit docs",
+        "You can look up how to use WAMBLE,\nWHAD, BlueZ or gratttool.",
+        48,
+        257,
+        515,
+        81,
+        22,
+    )
     s.block(48, 329, 515)
     s.mono("BLE number", "02   /   BLE", 48, 354, 515, 15)
     s.text("BLE docs", "Silicon Labs GATT reference", 47, 395, 538, 58, 29, bold=True, link=REFERENCE)
     s.mono("QR caption", "SCAN FOR BLE DOCS", 594, 423, 318, 14, align="ctr", tone="ink")
     ref = finish(
         s,
-        "These are the two permitted categories of reference. Use the help built into the toolkit and the BLE protocol documentation. The QR code opens the Silicon Labs GATT reference. Stay within the documentation. AI features and solution walkthroughs are off limits.",
+        "Use only the documentation or built-in help for your toolkit and the BLE protocol documentation. A write-up is off limits even if it appears alongside a manual. The QR code opens the Silicon Labs GATT reference. No AI features are allowed.",
         picture=("Open Silicon Labs BLE GATT documentation", qr_image(), (625, 149, 256, 256)),
     )
     ref.shapes[-1].click_action.hyperlink.address = REFERENCE
 
-    s = Layout(prs, "Quick reference", "dark", palette["dark"])
+    s = Layout(prs, TOPICS[-1], "dark", palette["dark"])
     s.texture()
-    s.text("Title", "BLE CTF", 45, 79, 551, 83, 53, face="Michroma")
-    s.mono("Event", "HACKDEV CONVERGENCE v1.0", 48, 30, 644, 14, tone="ink")
+    s.text("Title", "HOW TO WIN", 45, 78, 597, 81, 49, face="Michroma")
+    s.mono("Event", "HACKDEV CONVERGENCE v1.0  /  BLE CTF", 48, 30, 644, 14, tone="ink")
     s.text("MHHC", "MHHC", 721, 26, 191, 30, 17, face="Michroma", align="r")
     s.block(48, 64)
-    s.mono("Count", "20 CHALLENGES", 581, 95, 331, 15, align="r", tone="ink")
-    s.mono("Board", "1 SHARED ESP32", 581, 127, 331, 15, align="r", tone="ink")
+    s.mono("Count", "20 CHALLENGES  /  1 ESP32", 604, 88, 308, 14, align="r", tone="ink")
+    s.mono("Time", "NO TIME LIMIT", 604, 118, 308, 14, align="r", tone="ink")
     for i, (label, value) in enumerate(
         [
-            ("TIMING", "No time limit. Dynamic scoring in CTFd."),
-            ("REFERENCES", "Toolkit and BLE documentation only."),
-            ("FAIR PLAY", "No AI of any kind. No write-ups."),
+            ("GOAL", "Solve as many challenges as you can."),
+            ("FAIR PLAY", "Don’t cheat. No AI. No write-ups."),
+            ("WINNER", "First place on the CTFd leaderboard wins."),
+            ("PRIZE", "First place only. HackDev will confirm the prize."),
         ]
     ):
-        y = 182 + 68 * i
+        y = 159 + 57 * i
         s.block(48, y)
-        s.mono(f"Label {i}", label, 48, y + 24, 186, 15, tone="ink")
-        s.text(f"Summary {i}", value, 238, y + 15, 679, 47, 26, bold=True)
+        s.mono(f"Label {i}", label, 48, y + 18, 168, 15, tone="ink")
+        s.text(f"Summary {i}", value, 221, y + 12, 691, 43, 24, bold=True)
     s.block(48, 393, 864, 71, "ink")
     s.text(
         "Penalty",
@@ -306,11 +334,33 @@ def rules(prs, palette):
         tone="paper",
         align="ctr",
     )
-    s.mono("Help", "Questions? Ask the MHHC crew.", 49, 489, 526, 14, tone="ink")
-    s.mono("Device", "M0DUL0CTF", 601, 489, 311, 14, align="r", tone="ink")
+    s.mono("References", "Toolkit and BLE documentation only.", 49, 489, 485, 14, tone="ink")
+    s.mono(
+        "Prize details", "No cash prize. The board stays here.", 522, 489, 390, 14, align="r", tone="ink"
+    )
     finish(
         s,
-        "Any questions before we begin? The same ESP32 stays at the station for everyone. No cash or hardware prizes are awarded. Use CTFd to confirm each solve. Leave this slide on screen during play and return to the reference slide if someone needs the documentation.",
+        "Follow every rule and solve as many challenges as you can. Cheating or breaking any rule means immediate disqualification, no credit and no prize. Only the player in first place on the official CTFd leaderboard gets a prize. HackDev will confirm the prize. There is no cash prize and the shared ESP32 stays at the station. Leave this slide on screen during play.",
+    )
+
+
+def end_card(prs, palette):
+    s = Layout(prs, "End card", "dark", palette["dark"])
+    s.texture()
+    s.mono("Event", "HACKDEV CONVERGENCE v1.0  /  BLE CTF", 48, 30, 644, 14, tone="ink")
+    s.text("MHHC", "MHHC", 721, 26, 191, 30, 17, face="Michroma", align="r")
+    s.block(48, 64)
+    s.logo("mark", 383, 57, 194)
+    s.text("Title", "GOOD LUCK", 38, 237, 884, 107, 78, face="Michroma", align="ctr")
+    s.text("Support", "Questions? Ask the MHHC crew.", 48, 355, 864, 62, 27, bold=True, align="ctr")
+    s.block(48, 443)
+    s.mono("Contact label", "AFTER THE CTF", 48, 475, 175, 14)
+    s.mono("Website", URL, 253, 471, 339, 17, tone="ink", link="https://" + URL)
+    for name, x in [("LinkedIn", 606), ("Discord", 775)]:
+        s.mono(name, name, x, 471, 137, 17, align="r", tone="ink", link=CONTACTS[name])
+    finish(
+        s,
+        "Any last questions about the rules or equipment? Good luck, everyone. After the CTF, you can find the community through the links below. During play, use only toolkit and BLE documentation.",
     )
 
 
@@ -320,6 +370,7 @@ def presentation():
     open_briefing(prs, palette)
     play(prs, palette)
     rules(prs, palette)
+    end_card(prs, palette)
     slides = list(prs.slides)
     for shape in slides[1].placeholders:
         if shape.name in TOPICS:

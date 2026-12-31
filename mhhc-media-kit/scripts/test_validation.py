@@ -54,14 +54,41 @@ class ValidationTests(unittest.TestCase):
     def test_briefing_rules_and_points(self):
         file = ROOT / "slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf"
         with pymupdf.open(file) as pdf:
-            visible = " ".join(page.get_text() for page in pdf)
+            visible = " ".join(word for page in pdf for word in page.get_text().split())
         verify_briefing.rules(file, visible, "")
-        for original in ("250", "immediate disqualification", "one shared", "no AI", "no time limit"):
-            with self.subTest(original), self.assertRaisesRegex(ValueError, "missing briefing"):
-                verify_briefing.rules(file, visible.lower().replace(original.lower(), ""), "")
-        for note in ("30 min per batch", "Web-based AI allowed", "RM500", "M0DUL0CTF{example}"):
+        for original in (
+            "250",
+            "immediate disqualification",
+            "one shared",
+            "no AI",
+            "no time limit",
+            "10 PTS",
+            "CTFd leaderboard",
+            "first place only",
+            "HackDev will confirm",
+            "good luck",
+        ):
+            with self.subTest(original):
+                self.assertIn(original.lower(), visible.lower())
+                with self.assertRaisesRegex(ValueError, "missing briefing"):
+                    verify_briefing.rules(file, visible.lower().replace(original.lower(), ""), "")
+        for note in (
+            "30 min per batch",
+            "Web-based AI allowed",
+            "RM500",
+            "M0DUL0CTF{example}",
+            "Most solves wins",
+            "No cash or hardware prizes",
+        ):
             with self.subTest(note), self.assertRaisesRegex(ValueError, "restricted material"):
                 verify_briefing.rules(file, visible, note)
+
+    def test_briefing_toolkits(self):
+        rows = "Linux\nBlueZ and gratttool\nWindows\nWAMBLE\nmacOS\nWAMBLE or WHAD"
+        verify_briefing.toolkits("slide 5", rows)
+        for old, new in (("WAMBLE", ""), ("WHAD", "WHID"), ("WAMBLE", "WAMBLE or WHAD")):
+            with self.subTest(new), self.assertRaisesRegex(ValueError, "toolkits"):
+                verify_briefing.toolkits("slide 5", rows.replace(old, new, 1))
 
     def test_briefing_qr(self):
         png = ROOT / "slides/hackdev-ble-ctf/previews/slide-09.png"
