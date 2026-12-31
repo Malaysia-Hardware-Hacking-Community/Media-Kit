@@ -1,0 +1,165 @@
+"""Negative controls for the automated release checks. Never alter released files."""
+
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import instantiate_fonts
+import pikepdf
+import rebuild
+import verify_brand
+import verify_deck
+from artwork import ROOT
+from PIL import Image
+from verify_artwork import POINTS, design_source, read_svg, scan, sheet, template
+from verify_baseline import pixels
+
+
+class ValidationTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.work = Path(tmp.name)
+
+    def test_renamed_pixels_and_qr(self):
+        wrong = self.work / "MHHC_Logo_White_Transparent.ico"
+        shutil.copyfile(ROOT / "assets/MHHC_Favicons/MHHC_Logo_Black_Transparent.ico", wrong)
+        with self.assertRaisesRegex(ValueError, "artwork"):
+            pixels(wrong)
+        with self.assertRaisesRegex(ValueError, "Linktree"):
+            scan(Image.new("RGB", (400, 400), "white"), wrong)
+
+    def test_no_staging_fallback(self):
+        staged = self.work / ".audit/slides/templates/slides"
+        shutil.copytree(ROOT / "templates/slides", staged)
+        with self.assertRaises(FileNotFoundError):
+            verify_deck.validate(self.work)
+
+    def test_no_fallback_font_packing(self):
+        shutil.copytree(
+            instantiate_fonts.FONTS, self.work / "fonts", ignore=shutil.ignore_patterns("static")
+        )
+        with (
+            patch.object(instantiate_fonts, "FONTS", self.work / "fonts"),
+            patch("fontTools.ttLib.tables.otBase.have_uharfbuzz", False),
+            self.assertRaisesRegex(ImportError, "uharfbuzz"),
+        ):
+            instantiate_fonts.main()
+
+    def test_token_substitution_and_missing_contrast(self):
+        folder = self.work / "brand/color"
+        shutil.copytree(ROOT / "brand/color", folder)
+        chart = folder / "contrast.md"
+        chart.write_text("\n".join(chart.read_text().splitlines()[:-1]))
+        with self.assertRaisesRegex(ValueError, "contrast matrix"):
+            verify_brand.validate(self.work)
+        data = folder / "tokens.json"
+        data.write_text(data.read_text().replace("#101010", "#101011"))
+        with self.assertRaisesRegex(ValueError, "tokens.json"):
+            verify_brand.validate(self.work)
+
+    def test_logo_and_guide_changes(self):
+        original = ROOT / "templates/posters/src/mhhc-poster-a4-portrait-event-black-on-paper.svg"
+        copy = self.work / original.name
+        copy.write_text(original.read_text().replace('fill="#000000"', 'fill="#444444"', 1))
+        with self.assertRaisesRegex(ValueError, "logo geometry"):
+            read_svg(copy)
+        copy.write_text(original.read_text().replace("display:none", "display:inline", 1))
+        with self.assertRaisesRegex(ValueError, "guides"):
+            template(copy, read_svg(copy))
+        copy.write_text(
+            original.read_text().replace("data:image/png;base64,", "https://example.invalid/")
+        )
+        with self.assertRaisesRegex(ValueError, "external"):
+            read_svg(copy)
+
+    def test_orphan_exports_fail(self):
+        (self.work / "stale.pdf").write_bytes(b"stale")
+        with self.assertRaisesRegex(ValueError, "Unreviewed output"):
+            rebuild.compare({Path("first.pdf"): "missing"}, self.work)
+
+    def test_no_qr_on_bunting_even_if_valid(self):
+        source = ROOT / "designs/src"
+        poster = next(source.glob("*poster*"))
+        for path in source.glob("*rollup*"):
+            svg = read_svg(path)
+            svg.append(read_svg(poster).find('.//*[@id="qr"]'))
+            with self.assertRaisesRegex(ValueError, "QR allowed only"):
+                design_source(path, svg)
+        with (
+            Image.open(ROOT / f"designs/previews/{poster.stem}.png") as image,
+            self.assertRaisesRegex(ValueError, "unexpected QR"),
+        ):
+            scan(image, poster, has_qr=False)
+
+    def test_campaign_copy_and_weight(self):
+        path = next((ROOT / "designs/src").glob("*poster*"))
+        for field in ("website", "date", "venue"):
+            svg = read_svg(path)
+            svg.find(f'.//*[@id="{field}"]').text = "changed"
+            with self.assertRaisesRegex(ValueError, "copy"):
+                design_source(path, svg)
+        svg = read_svg(path)
+        svg.find('.//*[@id="hackdev"]').set("letter-spacing", "0")
+        with self.assertRaisesRegex(ValueError, "Canva"):
+            template(path, svg)
+        svg = read_svg(path)
+        svg.find('.//*[@id="date"]').set("fill", "#ececec")
+        with self.assertRaisesRegex(ValueError, "AA text"):
+            template(path, svg)
+
+    def test_bunting_text_and_texture(self):
+        path = next((ROOT / "designs/src").glob("*rollup*community*"))
+        svg = read_svg(path)
+        url = svg.find('.//*[@id="website"]')
+        url.text = "wrong.example"
+        with self.assertRaisesRegex(ValueError, "copy"):
+            design_source(path, svg)
+        url.text = "myhardwarehacking.org"
+        url.set("y", "1850")
+        with self.assertRaisesRegex(ValueError, "text-free"):
+            design_source(path, svg)
+        svg.remove(svg.find('./{*}g[@id="halftone"]'))
+        with self.assertRaisesRegex(ValueError, "halftone"):
+            design_source(path, svg)
+
+    def test_missing_poster_trim(self):
+        path = next((ROOT / "designs/pdf").glob("*poster*"))
+        (self.work / "pdf").mkdir()
+        with pikepdf.open(path) as pdf:
+            del pdf.pages[0].obj["/TrimBox"]
+            pdf.save(self.work / "pdf" / path.name)
+        with self.assertRaisesRegex(ValueError, "trimbox"):
+            sheet(self.work, path.stem, (303 * POINTS, 426 * POINTS))
+
+    def test_repair_only_changed_exports_and_keep_backup(self):
+        target = self.work / "kit"
+        target.mkdir()
+        first, second = Path("first.png"), Path("second.png")
+        (target / first).write_bytes(b"edited")
+        for path in (first, second):
+            (self.work / path).write_bytes(b"reviewed")
+        expected = {p: rebuild.checksum(self.work / p) for p in (first, second)}
+        diff = rebuild.compare(expected, target)
+        self.assertEqual(diff, [first, second])
+        with patch.object(rebuild, "ROOT", target):
+            rebuild.restore(self.work, diff)
+        self.assertEqual(rebuild.compare(expected, target), [])
+        self.assertEqual(next(target.glob(".audit/before-repair-*/first.png")).read_bytes(), b"edited")
+
+    def test_no_repair_when_build_differs(self):
+        with (
+            patch.object(rebuild, "release", return_value={Path("a"): "old"}),
+            patch.object(rebuild, "generate", return_value={Path("a"): "new"}),
+            patch.object(rebuild, "restore") as restore,
+            patch("sys.argv", ["check", "--repair"]),
+        ):
+            with self.assertRaisesRegex(SystemExit, "No files replaced"):
+                rebuild.main()
+            restore.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

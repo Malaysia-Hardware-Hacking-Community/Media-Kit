@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" lang="ta">
+  <title>MHHC typography / தமிழ்</title>
+  <rect width="1600" height="1080" fill="#f4f4f4" />
+  <rect y="880" width="1600" height="200" fill="#101010" />
+  <path d="M64 115H1536 M64 404H1536 M64 591H1536" stroke="#aaaaaa" />
+  <text x="64" y="76" fill="#101010" font-family="Michroma" font-size="38" font-weight="400" letter-spacing="0">MHHC</text>
+  <text x="410" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TYPE SPECIMEN</text>
+  <text x="1280" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TA</text>
+  <text x="1458" y="74" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">04/04</text>
+  <text x="64" y="188" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">DISPLAY</text>
+  <text x="64" y="238" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Noto Sans Tamil / 620</text>
+  <text x="64" y="466" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">BRAND</text>
+  <text x="64" y="516" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Michroma / 400</text>
+  <text x="64" y="658" fill="#101010" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">TEXT</text>
+  <text x="64" y="708" fill="#444444" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Noto Sans Tamil / 400</text>
+  <text x="64" y="954" fill="#ececec" font-family="Martian Mono" font-size="22" font-weight="400" letter-spacing="0">MONO</text>
+  <text x="64" y="1004" fill="#bcbcbc" font-family="Archivo" font-size="26" font-weight="400" letter-spacing="0">Martian Mono / 400</text>
+  <text x="410" y="307" fill="#101010" font-family="Noto Sans Tamil" font-size="178" font-weight="620" letter-spacing="-2.67">தமிழ்</text>
+  <text x="410" y="526" fill="#101010" font-family="Michroma" font-size="72" font-weight="400" letter-spacing="0">MHHC®</text>
+  <text x="935" y="526" fill="#101010" font-family="Michroma" font-size="72" font-weight="400" letter-spacing="0">M0DUL0</text>
+  <text x="410" y="665" fill="#101010" font-family="Noto Sans Tamil" font-size="36" font-weight="400" letter-spacing="0">மலேசியாவில் யாரும் வன்பொருளை மாற்றக் கற்கலாம்.</text>
+  <text x="410" y="731" fill="#101010" font-family="Noto Sans Tamil" font-size="36" font-weight="400" letter-spacing="0">பிரித்துப் பாருங்கள். மாற்றிச் சோதித்து,</text>
+  <text x="410" y="797" fill="#101010" font-family="Noto Sans Tamil" font-size="36" font-weight="400" letter-spacing="0">கற்றதைப் பகிருங்கள்.</text>
+  <text x="410" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">0123456789</text>
+  <text x="860" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">0xFF</text>
+  <text x="1090" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">5 V</text>
+  <text x="1290" y="1002" fill="#ececec" font-family="Martian Mono" font-size="50" font-weight="400" letter-spacing="0">100 mA</text>
+</svg>

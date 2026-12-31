@@ -1,0 +1,8 @@
+*.pdf binary
+*.pptx binary
+*.ttf binary
+*.ico binary
+*.webp binary
+
+# Keep upstream license files byte-identical.
+OFL.txt whitespace=-blank-at-eol

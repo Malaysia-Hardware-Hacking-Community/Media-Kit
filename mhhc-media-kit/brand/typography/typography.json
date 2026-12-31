@@ -1,0 +1,130 @@
+{
+  "source": "org-website@d4fa87395eed02effa80810a64bf5bfaa7930d1f/src/styles/global.css",
+  "families": {
+    "michroma": {
+      "family": "Michroma",
+      "file": "Michroma-Regular.ttf",
+      "weight": 400
+    },
+    "archivo": {
+      "family": "Archivo",
+      "file": "Archivo[wdth,wght].ttf",
+      "italic": "Archivo-Italic[wdth,wght].ttf",
+      "wdth": 100,
+      "static": [
+        400,
+        550,
+        590,
+        610,
+        700
+      ]
+    },
+    "martian-mono": {
+      "family": "Martian Mono",
+      "file": "MartianMono[wdth,wght].ttf",
+      "wdth": 100,
+      "static": [
+        400
+      ]
+    },
+    "noto-sans-tamil": {
+      "family": "Noto Sans Tamil",
+      "file": "NotoSansTamil[wdth,wght].ttf",
+      "wdth": 100,
+      "static": [
+        400,
+        620,
+        700
+      ]
+    },
+    "noto-sans-sc": {
+      "family": "Noto Sans SC",
+      "file": "NotoSansSC[wght].ttf",
+      "static": [
+        400,
+        700
+      ]
+    }
+  },
+  "roles": {
+    "brand": {
+      "family": "Michroma",
+      "weight": 400,
+      "scope": "Latin brand and project names. For Chinese or Tamil brand lines use the locale stack."
+    },
+    "display": {
+      "family": "Archivo",
+      "weight": 590,
+      "lineHeight": 0.97,
+      "trackingEm": -0.04,
+      "wordSpacingEm": 0.035
+    },
+    "opening": {
+      "family": "Archivo",
+      "weight": 610,
+      "lineHeight": 0.96
+    },
+    "h3": {
+      "family": "Archivo",
+      "weight": 550,
+      "lineHeight": 1.22,
+      "trackingEm": -0.026
+    },
+    "text": {
+      "family": "Archivo",
+      "weight": 400,
+      "lineHeight": 1.56
+    },
+    "mono": {
+      "family": "Martian Mono",
+      "weight": 400,
+      "stack": "\"Martian Mono\", monospace"
+    },
+    "canva": {
+      "family": "Michroma",
+      "weight": 400,
+      "strokeEm": 0.099,
+      "trackingEm": 0.1,
+      "scope": "Latin campaign titles. Match the weight of the historical Canva artwork."
+    }
+  },
+  "locales": {
+    "en": {
+      "name": "English",
+      "stack": "Archivo, Arial, sans-serif",
+      "family": "Archivo",
+      "displayWeight": 590,
+      "displayLineHeight": 0.97,
+      "bodyLineHeight": 1.56,
+      "trackingEm": -0.04
+    },
+    "ms": {
+      "name": "Bahasa Melayu",
+      "stack": "Archivo, Arial, sans-serif",
+      "family": "Archivo",
+      "displayWeight": 590,
+      "displayLineHeight": 0.97,
+      "bodyLineHeight": 1.56,
+      "trackingEm": -0.04
+    },
+    "zh": {
+      "name": "简体中文",
+      "stack": "Archivo, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "family": "Noto Sans SC",
+      "displayWeight": 700,
+      "displayLineHeight": 1.24,
+      "bodyLineHeight": 1.8,
+      "trackingEm": -0.015
+    },
+    "ta": {
+      "name": "தமிழ்",
+      "stack": "Archivo, \"Noto Sans Tamil\", \"Tamil Sangam MN\", sans-serif",
+      "family": "Noto Sans Tamil",
+      "displayWeight": 620,
+      "displayLineHeight": 1.42,
+      "bodyLineHeight": 1.84,
+      "trackingEm": -0.015,
+      "headingLineHeight": 1.44
+    }
+  }
+}
