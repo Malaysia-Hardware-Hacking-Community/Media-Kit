@@ -3,16 +3,16 @@ our designs and images for MHHC
 
 WE DO NOT WISH TO IMPOSE A LICENSE ON OUR WORK AND ALL WE ASK FOR IS PROPER COLLABORATION.
 
-## Up or down? · Seven MHHC Stories
+## Up or down? · Six MHHC Stories
 
-How does your mouse know which way you scroll? Follow the wheel to the MHHC Sandbox, meet the community and choose which device to explore next.
+How does your mouse know which way you scroll? Follow the wheel to the MHHC Sandbox and meet the community on Discord.
 
 [<img src="posts/website/stories/01-up-or-down-white-on-ink.png" width="202" alt="01. A mouse and two arrows. Up or down?">](posts/website/stories/README.md)
 [<img src="posts/website/stories/02-encoder-black-on-paper.png" width="202" alt="02. The wheel turns an encoder.">](posts/website/stories/README.md)
 [<img src="posts/website/stories/05-sandbox-white-on-ink.png" width="202" alt="05. A rotary encoder on the MHHC Sandbox workbench.">](posts/website/stories/README.md)
 [<img src="posts/website/stories/06-community-black-on-paper.png" width="202" alt="06. Meet MHHC at a worktable at Physical AI Malaysia 2026.">](posts/website/stories/README.md)
 
-[View all seven in order](posts/website/stories/README.md) · [Upload ZIP](posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](posts/website/stories/up-or-down-mhhc-stories.pdf)
+[View all six in order](posts/website/stories/README.md) · [Upload ZIP](posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](posts/website/stories/up-or-down-mhhc-stories.pdf)
 
 ## Presentations and posts
 

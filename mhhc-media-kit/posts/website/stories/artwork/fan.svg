@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="fan" viewBox="180 2 142 158" fill="#ffffff" stroke="#101010" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(250 56) rotate(13)">
-<rect x="-17" y="34" width="34" height="57" rx="10"/><circle cy="64" r="5"/>
-<circle r="46"/><circle r="37" stroke-width="3.5"/>
-<path d="M0 0C-23-11-13-34 4-34Q32-34 7-8M0 0C21-15 35 5 27 21Q13 43 4 10M0 0C2 26-22 28-31 13Q-44-11-11-2"/>
-<circle r="8" fill="#101010"/>
-</g>
-</svg>

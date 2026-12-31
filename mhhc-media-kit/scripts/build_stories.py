@@ -1,4 +1,4 @@
-"""Export the seven MHHC Stories in reading order. Use --build to restore their editable art."""
+"""Export the MHHC Stories in reading order. Use --build to restore their editable art."""
 
 import argparse
 from zipfile import ZipFile, ZipInfo
@@ -17,7 +17,6 @@ LINKS = (
     BUILD,
     "/sandbox/#build-rotary-encoder-input",
     "/",
-    "/resources/repair/salvage/",
 )
 
 
@@ -27,10 +26,12 @@ def frame(n, title, theme):
     halftone(p, p.h)
     p.parts.append("</g>")
     p.logo("logo-horizontal", 57, 217, 560)
-    p.text("series", 1016, 318, f"{n:02} / 07", 34, "mono", anchor="end")
-    for i in range(7):
+    p.text("series", 1016, 318, f"{n:02} / {len(LINKS):02}", 34, "mono", anchor="end")
+    gap = 14
+    step = (952 + gap) // len(LINKS)
+    for i in range(len(LINKS)):
         color = p.colors["ink" if i < n else "rule"]
-        p.parts.append(f'<path d="M{64 + i * 138} 389h124" stroke="{color}" stroke-width="6"/>')
+        p.parts.append(f'<path d="M{64 + i * step} 389h{step - gap}" stroke="{color}" stroke-width="6"/>')
     p.rule(64, 1550, 952, 2)
     p.text("website", 64, 1622, URL, 32, "mono")
     return p
@@ -129,19 +130,8 @@ def build():
         51,
         69,
     )
-    cue(p, "YOU DECIDE")
+    p.text("topic", 1016, 1621, "JOIN DISCORD", 28, "mono", anchor="end")
     save(p, OUT, "06-community")
-
-    p = frame(7, "Which device should we open next?", INK)
-    p.text("headline", 70, 551, "YOU PICK.", 119, "canva")
-    p.text("question", 64, 661, "Which one should we open next?", 57, "heading")
-    art(p, "fan", 75, 754, 440, 490)
-    art(p, "earbuds", 525, 820, 526, 408)
-    p.text("fan-label", 279, 1287, "FAN", 42, "mono", anchor="middle")
-    p.text("earbuds-label", 791, 1287, "EARBUDS", 42, "mono", anchor="middle")
-    p.text("reply", 540, 1475, "Reply with your pick.", 56, "heading", anchor="middle")
-    p.text("topic", 1016, 1621, "MHHC", 30, "mono", anchor="end")
-    save(p, OUT, "07-you-pick")
 
 
 def signals(p):

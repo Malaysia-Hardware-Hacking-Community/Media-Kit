@@ -50,11 +50,11 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 
 ## Up or down? · MHHC Stories
 
-- [Seven vertical Stories](../posts/website/stories/README.md) add 16 exports to the earlier 817. The SVGs and 1080 × 1920 PNGs pair by number. The ZIP contains just the seven PNGs in order. Each linked PDF page matches its PNG at 96 dpi.
-- The [rotary encoder workbench](../posts/stills/workbench.png) and [Physical AI Malaysia 2026 worktable](../posts/stills/worktable.png) matched across two independent captures on 31 December 2026. All eight earlier site captures remain unchanged. The embedded photo retains its original event credit. All three public pictogram sheets used here matched the website source at `4ba0376` byte for byte.
+- [Six vertical Stories](../posts/website/stories/README.md) add 14 exports to the earlier 817. The SVGs and 1080 × 1920 PNGs pair by number. The ZIP contains just the six PNGs in order, ending with Meet MHHC. Each linked PDF page matches its PNG at 96 dpi.
+- The [rotary encoder workbench](../posts/stills/workbench.png) and [Physical AI Malaysia 2026 worktable](../posts/stills/worktable.png) matched across two independent captures on 31 December 2026. All eight earlier site captures remain unchanged. The embedded photo retains its original event credit. Both public pictogram sheets used here matched the website source at `4ba0376` byte for byte.
 - `python -B scripts/verify_stories.py` checks order, headline treatment, site imagery, text collisions and foreground clearance. Each design leaves 250 px above and 280 px below the content for Story controls. These are layout margins. Actual in-app overlays vary by device.
-- The 25 regression tests include a reversed ZIP, a Sandbox link replaced with the homepage and the website address moved into the lower controls. Run `node posts/capture.mjs` to compare all ten captures against their recipes and hashes offline.
-- Inkscape reopened the seven SVGs with the kit fonts. All exports measured 1080 × 1920 px. The PDF syntax and ZIP integrity checks passed. A 390 × 844 browser loaded all five PDF destinations, the encoder’s 3D view and both follow-up guides.
+- The 26 regression tests check the six-frame ending and include a reversed ZIP, a Sandbox link replaced with the homepage and the website address moved into the lower controls. Run `node posts/capture.mjs` to compare all ten captures against their recipes and hashes offline.
+- Inkscape reopened the six SVGs with the kit fonts. All exports measured 1080 × 1920 px. The PDF syntax and ZIP integrity checks passed. A 390 × 844 browser loaded all four PDF destinations, including the encoder’s 3D view.
 
 ## Reproduction
 
@@ -71,8 +71,8 @@ PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL,
 PASS 65 layouts per theme, 130 standalone PPTX files and previews, editable tables, chart workbooks and PDF links
 PASS 10 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages
 PASS 11 HackDev slides, notes, navigation, setup photos, toolkits, scores, winner, BLE documentation QR and end card
-PASS seven ordered Stories, mobile margins, linked PDF pages and matching upload ZIP
-PASS 833 reviewed file hashes
+PASS six ordered Stories, mobile margins, linked PDF pages and matching upload ZIP
+PASS 831 reviewed file hashes
 ```
 
 The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](https://linktr.ee/qr/ebdfe52f-1db1-4280-9c43-04b14bb833bd). On 31 December 2026 a live GET returned HTTP 302 to `https://linktr.ee/myhardwarehacking?utm_source=qr_code`, followed by HTTP 200. Offline checks verify the exact encoded URL and the image bytes. A future redirect change requires a live check before printing.

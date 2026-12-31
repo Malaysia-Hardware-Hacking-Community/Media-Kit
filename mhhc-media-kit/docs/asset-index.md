@@ -234,7 +234,7 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 
 [Website and community posts with captions](../posts/README.md) · [Website tour PDF](../posts/website/carousel/website-tour.pdf) · [Website stills](../posts/stills/) · [Standalone images](../posts/website/singles/) · [Community posts](../posts/community/)
 
-[Up or down? · Seven Stories in order](../posts/website/stories/README.md) · [PNG upload ZIP](../posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](../posts/website/stories/up-or-down-mhhc-stories.pdf) · [Editable SVGs](../posts/website/stories/src/) · [Mouse and device drawings](../posts/website/stories/artwork/)
+[Up or down? · Six Stories in order](../posts/website/stories/README.md) · [PNG upload ZIP](../posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](../posts/website/stories/up-or-down-mhhc-stories.pdf) · [Editable SVGs](../posts/website/stories/src/) · [Mouse and encoder drawings](../posts/website/stories/artwork/)
 
 ## Guidelines
 
