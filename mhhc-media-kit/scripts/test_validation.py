@@ -95,7 +95,7 @@ class ValidationTests(unittest.TestCase):
             scan(image, poster, has_qr=False)
 
     def test_campaign_copy_and_weight(self):
-        path = next((ROOT / "designs/src").glob("*rollup*hackdev*"))
+        path = next((ROOT / "designs/src").glob("*poster*"))
         for field in ("website", "date", "venue"):
             svg = read_svg(path)
             svg.find(f'.//*[@id="{field}"]').text = "changed"
@@ -109,6 +109,21 @@ class ValidationTests(unittest.TestCase):
         svg.find('.//*[@id="date"]').set("fill", "#ececec")
         with self.assertRaisesRegex(ValueError, "AA text"):
             template(path, svg)
+
+    def test_bunting_text_and_texture(self):
+        path = next((ROOT / "designs/src").glob("*rollup*community*"))
+        svg = read_svg(path)
+        url = svg.find('.//*[@id="website"]')
+        url.text = "wrong.example"
+        with self.assertRaisesRegex(ValueError, "copy"):
+            design_source(path, svg)
+        url.text = "myhardwarehacking.org"
+        url.set("y", "1850")
+        with self.assertRaisesRegex(ValueError, "text-free"):
+            design_source(path, svg)
+        svg.remove(svg.find('./{*}g[@id="halftone"]'))
+        with self.assertRaisesRegex(ValueError, "halftone"):
+            design_source(path, svg)
 
     def test_missing_poster_trim(self):
         path = next((ROOT / "designs/pdf").glob("*poster*"))

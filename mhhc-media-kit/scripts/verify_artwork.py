@@ -191,7 +191,7 @@ def sheet_matrix():
         )
 
 
-def sheet(folder, stem, dims, has_qr=True):
+def sheet(folder, stem, dims, has_qr=True, dots=0):
     poster = "poster" in stem
     stand = "rollup" in stem
     for kind in ("pdf", "outlined"):
@@ -224,7 +224,22 @@ def sheet(folder, stem, dims, has_qr=True):
             )
             images = page.get_image_info()
             bounds = [b[:4] for b in page.get_text("blocks")]
-            bounds.extend(d["rect"] for d in drawings if d["rect"].width < page.rect.width * 0.99)
+            dot_count = 0
+            for d in drawings:
+                if dots and d["type"] == "s" and d["lineCap"] == (1, 1, 1):
+                    grey = round(255 * d["color"][0])
+                    check(
+                        grey in (68, 120, 188)
+                        and (grey != 188 or (stand and d["rect"].y0 > page.rect.height * 0.73))
+                        and 0.4 * POINTS <= d["width"] <= 6 * POINTS
+                        and all(i[0] == "l" and abs(i[2] - i[1]) < 0.02 for i in d["items"]),
+                        path,
+                        "invalid halftone dots",
+                    )
+                    dot_count += len(d["items"])
+                elif d["rect"].width < page.rect.width * 0.99:
+                    bounds.append(d["rect"])
+            check(dot_count == dots, path, "missing or changed printed halftone")
             bounds.extend(im["bbox"] for im in images)
             side = (13 if poster else 50) * POINTS
             bottom = 100 * POINTS if stand else side
@@ -336,6 +351,15 @@ def design_source(path, svg):
         path,
         "QR allowed only on the poster",
     )
+    layer = svg.find('./{*}g[@id="halftone"]')
+    check(
+        layer is not None
+        and layer.get("stroke-linecap") == "round"
+        and svg.index(layer) < svg.index(svg.find('./{*}g[@id="logo"]'))
+        and sum(p.get("d", "").count("h.002") for p in layer) == (12414 if poster else 32796),
+        path,
+        "missing vector halftone",
+    )
     lines = svg.findall(".//{*}text")
     copy = {t.get("id"): t.text for t in lines}
     expected = {"website": "myhardwarehacking.org"}
@@ -345,24 +369,29 @@ def design_source(path, svg):
             hackdev="HACKDEV",
             convergence="CONVERGENCE",
             date="30 January 2027",
-            venue="Xsolla Curine Academy",
-            programme="hackdev.my/convergence",
         )
         if poster:
-            expected["venue"] += ", Kuala Lumpur"
+            expected["kicker"] = "MALAYSIA HARDWARE HACKING COMMUNITY"
+            expected["venue"] = "Xsolla Curine Academy, Kuala Lumpur"
+            expected["programme"] = "hackdev.my/convergence"
             expected["session"] = "Hands-on hardware hacking with MHHC"
             expected["qr-label"] = "MHHC LINKS"
-        else:
-            expected["city"] = "Kuala Lumpur"
         titles = ["hackdev", "convergence"]
     else:
-        titles = [f"name-{i}" for i in range(4)]
-        expected.update(zip(titles, ["MALAYSIA", "HARDWARE", "HACKING", "COMMUNITY"], strict=True))
-    check(
-        expected.items() <= copy.items() and all(t.text and "[" not in t.text for t in lines),
-        path,
-        "event or community copy",
-    )
+        titles = []
+        check(
+            svg.xpath('./*[@id="masthead"]/@data-master')
+            == ["mhhc-logo-horizontal-white-on-transparent.svg"],
+            path,
+            "missing official masthead",
+        )
+    if not poster:
+        check(
+            svg.find('./{*}g[@id="details"]') is None and all(float(t.get("y")) < 1500 for t in lines),
+            path,
+            "bunting footer must be text-free",
+        )
+    check(copy == expected, path, "event or community copy")
     check([t.get("id") for t in lines if t.get("stroke")] == titles, path, "missing extra-bold lettering")
     return [t.text for t in lines]
 
@@ -384,13 +413,14 @@ def designs():
             src,
             "design dimensions",
         )
-        sheet(folder, stem, dims, has_qr=poster)
+        sheet(folder, stem, dims, has_qr=poster, dots=12414 if poster else 32796)
         with pymupdf.open(folder / f"pdf/{stem}.pdf") as doc:
             check(doc[0].get_text().splitlines() == content, doc.name, "live PDF text")
             fonts = {f[3].split("+")[-1] for f in doc[0].get_fonts()}
-            check(
-                {"Michroma-Regular", "MartianMono-Regular"} <= fonts, doc.name, "substituted display font"
-            )
+            required = {"MartianMono-Regular"}
+            if "hackdev" in stem:
+                required.add("Michroma-Regular")
+            check(required <= fonts, doc.name, "substituted display font")
         if "hackdev" in stem:
             with pymupdf.open(folder / f"outlined/{stem}.pdf") as doc:
                 titles = [d for d in doc[0].get_drawings() if d["type"] == "fs"]
@@ -426,7 +456,7 @@ def designs():
         for i, page in enumerate(proof):
             pix = page.get_pixmap(dpi=(108, 127, 30, 30)[i])
             scan(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), proof.name, i < 2)
-    return "HackDev poster and two QR-free roll-ups, logo, date, URL, lettering, review links and seven poster QR scans"
+    return "HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans"
 
 
 def social():

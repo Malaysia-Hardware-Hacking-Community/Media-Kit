@@ -28,8 +28,8 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 
 - The A3 poster uses the new vector lockup and the original QR at 620 ppi. The TrimBox is 297 × 420 mm on a 303 × 426 mm page. Seven scans cover the two print PDFs, full preview, trimmed PNG, overview and the first two pages of the review PDF.
 - Both roll-ups use the stacked MHHC® master and `myhardwarehacking.org`. All four print PDFs have zero raster images. The source files contain no QR group. No code was detected in the four PDFs, two PNGs or two review pages. Poppler independently rendered the outlined sheets with the same scan results.
-- The eleven regression tests include altered copy, a valid QR inserted on a bunting, changed letter spacing, a missing TrimBox, a damaged palette and a missing font dependency. A separate end-to-end repair trial restored a missing sharing image and a changed bunting PDF in a disposable copy. The backup retained the changed bytes.
-- The [GitHub review gallery](https://github.com/Malaysia-Hardware-Hacking-Community/Media-Kit/tree/media-kit/hackdev-2027/mhhc-media-kit/designs) returned HTTP 200. The downloaded overview, review PDF, sharing PNG and two bunting previews matched the reviewed bytes at commit `15934b6`.
+- The [updated designs](https://github.com/Malaysia-Hardware-Hacking-Community/Media-Kit/tree/media-kit/hackdev-2027/mhhc-media-kit/designs) use a common vector halftone. The print files contain 12,414 dots on the poster and 32,796 per bunting. Bright dots appear only below the website. No text remains in the bunting footers. The poster footer and QR were pixel-identical to the first proof at commit `15934b6`.
+- The twelve regression tests include altered copy, a valid QR inserted on a bunting, a missing texture layer, unwanted footer text, changed letter spacing, a missing TrimBox, a damaged palette and a missing font dependency. A separate end-to-end repair trial restored a missing sharing image and a changed bunting PDF in a disposable copy. The backup retained the changed bytes.
 
 ## Reproduction
 
@@ -42,7 +42,7 @@ PASS 15 tokens, 225 contrast pairs, five licensed families and 11 desktop faces
 PASS 45 sheets, 90 PDFs, 141 QR scans including six additional locale previews
 PASS 18 native layouts, 22 slides, 22 previews, both deck copies and ten PDF links
 PASS 31 social sources and 109 PNGs, platform limits and reserved areas
-PASS HackDev poster and two QR-free roll-ups, logo, date, URL, lettering, review links and seven poster QR scans
+PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans
 PASS 512 reviewed file hashes
 ```
 

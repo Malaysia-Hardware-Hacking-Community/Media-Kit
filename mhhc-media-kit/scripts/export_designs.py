@@ -1,6 +1,8 @@
 """Export the poster and QR-free buntings. Use --build to recreate their editable sources."""
 
 import argparse
+from collections import defaultdict
+from math import cos, exp, sin
 
 import pymupdf
 from artwork import ROOT, TOKENS, Page, export_print
@@ -15,6 +17,56 @@ EVENT_STAND = "mhhc-rollup-2131x5962pt-hackdev-white-on-ink"
 COMMUNITY_STAND = "mhhc-rollup-2131x5962pt-community-white-on-ink"
 
 
+def halftone(p, height):
+    poster = height < p.h
+    columns = 102
+    pitch = p.w / columns
+    ratio = height / p.w
+    paths = defaultdict(list)
+    dim = TOKENS["light"]["dim"]["$value"]["hex"]
+    for row in range(-20, int(height / pitch / 0.866) + 22):
+        for col in range(-8, columns + 9):
+            x = (col + (0.5 if row % 2 else 0)) / columns
+            y = row * 0.866 / columns
+            y += 0.12 * cos(4 * x - y * 1.2)
+            x += 0.04 * sin(6 * y + 2 * x)
+            if not (-0.006 < x < 1.006 and -0.006 < y < ratio + 0.006):
+                continue
+            edge = exp(-(((abs(x - 0.5) - 0.55) / 0.22) ** 2))
+            wave = cos(9 * (y - 0.2 * x + 0.12 * cos(2 * x + 4 * y)))
+            shade = (0.13 + 0.86 * edge) * (0.78 + 0.22 * wave)
+            if poster:
+                level = shade * (1 - 0.42 * exp(-(((y - 0.12) / 0.18) ** 2)))
+            else:
+                t = ratio - y
+                foot = max(0, min(1, (0.94 - t) / 0.29))
+                phase = t - 0.18 * cos(3.5 * x + 0.35) - 0.1 * sin(4 * x + 3 * t) - 0.51
+                rib = exp(-((phase / 0.14) ** 2)) + 0.53 * exp(-(((phase + 0.27) / 0.17) ** 2))
+                level = (1 - foot) * shade + foot * (0.16 + 0.75 * rib + 0.19 * sin(phase * 55))
+                level *= (
+                    1 - 0.67 * exp(-(((y - 1.86) / 0.14) ** 2)) - 0.33 * exp(-(((y - 0.13) / 0.1) ** 2))
+                )
+            size = round(max(0, min(1, level)) * 12)
+            if not size:
+                continue
+            if not poster and size >= 10 and foot > 0.8:
+                ink, scale = p.colors["dim"], (size - 4) / 11
+            elif size >= 9:
+                ink, scale = p.colors["rule"], (size - 3) / 12
+            else:
+                ink, scale = dim, (size + 1) / 12
+            # Round caps on short segments keep thousands of dots in a few editable paths.
+            paths[ink, scale].append(f"M{x * p.w:.2f} {y * p.w:.2f}h.002")
+    p.parts.append(
+        '<g id="halftone" inkscape:label="Halftone" inkscape:groupmode="layer" fill="none" stroke-linecap="round">'
+    )
+    for (ink, scale), segments in sorted(paths.items()):
+        p.parts.append(
+            f'<path stroke="{ink}" stroke-width="{scale * pitch:.3f}" d="{"".join(segments)}"/>'
+        )
+    p.parts.append("</g>")
+
+
 def paper(p, y):
     p.colors = {k: v["$value"]["hex"] for k, v in TOKENS["light"].items()}
     p.parts.append(
@@ -25,6 +77,7 @@ def paper(p, y):
 def poster():
     p = Page(303, 426, "white-on-ink", "HackDev Convergence v1.0 / Hardware hacking with MHHC")
     p.guides(3, 13)
+    halftone(p, 326)
     p.text("kicker", 18, 24, "MALAYSIA HARDWARE HACKING COMMUNITY", 5, "mono")
     p.text("version", 285, 24, "v1.0", 5, "mono", anchor="end")
     p.rule(18, 32, 267, 0.35)
@@ -54,28 +107,17 @@ def rollup(event):
         "MHHC / " + ("HackDev Convergence v1.0" if event else "Malaysia Hardware Hacking Community"),
     )
     p.guides(0, 50, 100)
+    halftone(p, h)
     if event:
-        p.text("type", 56, 101, "HARDWARE HACKING", 20, "mono")
+        p.text("date", 56, 101, DATE, 20, "mono")
         p.text("version", w - 56, 101, "v1.0", 20, "mono", anchor="end")
         p.rule(56, 145, w - 112, 1.5)
         p.text("hackdev", 53, 279, "HACKDEV", 82.72, "canva")
         p.text("convergence", 54, 356, "CONVERGENCE", 52.85, "canva")
-        p.logo("logo-full", x - 404, 462, 780)
-        p.text("website", x, 1345, URL, 41, "mono", anchor="middle")
-        paper(p, 1480)
-        p.text("date", x, 1640, DATE, 59, "mono", anchor="middle")
-        p.text("venue", x, 1735, "Xsolla Curine Academy", 49, "heading", anchor="middle")
-        p.text("city", x, 1798, "Kuala Lumpur", 45, "heading", anchor="middle")
-        p.rule(56, 1860, w - 112, 1.5)
-        p.text("programme", x, 1950, EVENT, 30, "mono", anchor="middle")
     else:
         p.logo("logo-horizontal", 52, 63, w - 104, "masthead")
-        p.logo("logo-full", x - 404, 373, 780)
-        p.text("website", x, 1290, URL, 41, "mono", anchor="middle")
-        paper(p, 1440)
-        for i, line in enumerate(["MALAYSIA", "HARDWARE", "HACKING", "COMMUNITY"]):
-            p.text(f"name-{i}", x, 1590 + 110 * i, line, 62, "canva", anchor="middle")
-    p.parts.append("</g>")
+    p.logo("logo-full", x - 404, 558 if event else 484, 780)
+    p.text("website", x, 1450 if event else 1390, URL, 41, "mono", anchor="middle")
     p.save(OUT / f"src/{EVENT_STAND if event else COMMUNITY_STAND}.svg")
 
 
