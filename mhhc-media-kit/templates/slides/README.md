@@ -2,6 +2,8 @@
 
 [PowerPoint deck](mhhc-slides-16x9.pptx) · [Google Slides import](mhhc-slides-16x9-google-slides.pptx) · [PDF](mhhc-slides-16x9.pdf) · [PNG previews](previews/)
 
+For the [full PowerPoint library](../../slides/README.md), choose from 65 layouts in each theme. Each layout has a one-slide download and a PNG preview.
+
 ## Start a talk
 
 1. Install [the five font families](../../brand/typography/README.md) before opening the deck. The PPTX files do not embed fonts. Use the [static weights and Michroma](../../brand/typography/fonts/) on desktop systems.

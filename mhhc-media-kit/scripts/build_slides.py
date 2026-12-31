@@ -104,12 +104,16 @@ def style(shape, role, text, palette):
     align = "r" if role in ("date", "brand") else "l"
     bold = int(role in ("title", "heading", "quote"))
     tracking = -round(size * 3) if bold else 0
+    font_style(shape, text, palette[tone], face, size, align, bold, tracking)
+
+
+def font_style(shape, text, color, face, size, align="l", bold=0, tracking=0):
     tx = parse_xml(f"""<p:txBody {nsdecls("p", "a")}>
       <a:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" wrap="square"><a:noAutofit/></a:bodyPr>
       <a:lstStyle><a:lvl1pPr marL="0" indent="0" algn="{align}">
         <a:spcBef><a:spcPts val="0"/></a:spcBef><a:buNone/>
         <a:defRPr sz="{size * 100}" b="{bold}" spc="{tracking}">
-          <a:solidFill><a:srgbClr val="{palette[tone]}"/></a:solidFill>
+          <a:solidFill><a:srgbClr val="{color}"/></a:solidFill>
           <a:latin typeface="{face}"/><a:ea typeface="Noto Sans SC"/><a:cs typeface="Noto Sans Tamil"/>
         </a:defRPr>
       </a:lvl1pPr></a:lstStyle>
@@ -118,7 +122,7 @@ def style(shape, role, text, palette):
     shape.element.replace(shape.element.txBody, tx)
 
 
-def create_layout(master, name, mode, colors):
+def empty_layout(master, name, mode, colors):
     number = len(master.slide_layouts) + 1
     part = SlideLayoutPart(
         PackURI(f"/ppt/slideLayouts/slideLayout{number}.xml"),
@@ -147,6 +151,11 @@ def create_layout(master, name, mode, colors):
         ET.SubElement(override, qn("a:overrideClrMapping"), mapping)
     layout.background.fill.solid()
     layout.background.fill.fore_color.rgb = RGBColor.from_string(colors["paper"])
+    return layout
+
+
+def create_layout(master, name, mode, colors):
+    layout = empty_layout(master, name, mode, colors)
     shapes = SlideShapes(layout.shapes._spTree, layout)
 
     def block(x, y, w=864, h=0.8, color="rule"):
@@ -240,7 +249,7 @@ def sample(prs, layout, lang=None):
                 ET.SubElement(props, qn("a:cs"), typeface="Noto Sans Tamil")
 
 
-def presentation():
+def base_presentation():
     data = json.loads((ROOT / "brand/color/tokens.json").read_text())
     palette = {
         key: {k: v["$value"]["hex"][1:].upper() for k, v in data[key].items()}
@@ -294,6 +303,12 @@ def presentation():
         for script, face in [("latin", ARCHIVO), ("ea", "Noto Sans SC"), ("cs", "Noto Sans Tamil")]:
             ET.SubElement(group, qn("a:" + script), typeface=face)
     theme_part.blob = ET.tostring(theme)
+    return prs, palette
+
+
+def presentation():
+    prs, palette = base_presentation()
+    master = prs.slide_master
     for mode, colors in palette.items():
         for name in LAYOUTS:
             sample(prs, create_layout(master, name, mode, colors))
@@ -302,10 +317,7 @@ def presentation():
     return prs
 
 
-def build(tmp):
-    prs = presentation()
-    source = tmp / (STEM + ".pptx")
-    prs.save(source)
+def impress_pdfs(tmp, sources):
     fonts = ROOT / "brand/typography/fonts"
     config = tmp / "fonts.conf"
     config.write_text(f"""<fontconfig>
@@ -322,18 +334,34 @@ def build(tmp):
             "pdf:impress_pdf_Export",
             "--outdir",
             tmp,
-            source,
+            *sources,
         ],
         check=True,
         env=env,
     )
-    preview = OUT / "previews"
-    preview.mkdir(exist_ok=True, parents=True)
-    pdf_path = OUT / (STEM + ".pdf")
+
+
+def render(source, pdf_path, target, count, contacts=(), actions=()):
+    impress_pdfs(source.parent, [source])
     with pikepdf.open(source.with_suffix(".pdf")) as pdf:
-        assert len(pdf.pages) == len(prs.slides)
-        for page in (pdf.pages[8], pdf.pages[17]):
+        if len(pdf.pages) != count:
+            raise ValueError(f"Expected {count} slides, rendered {len(pdf.pages)}")
+        for i in contacts:
+            page = pdf.pages[i]
             assert {str(link.A.URI) for link in page.Annots} == set(CONTACTS.values())
+        # Impress exports text hyperlinks but omits shape actions.
+        for index, rect, dest in actions:
+            page = pdf.pages[index]
+            link = pikepdf.Dictionary(
+                Type=pikepdf.Name.Annot, Subtype=pikepdf.Name.Link, Rect=rect, Border=[0, 0, 0]
+            )
+            if isinstance(dest, int):
+                link.Dest = pikepdf.Array([pdf.pages[dest].obj, pikepdf.Name.Fit])
+            else:
+                link.A = pikepdf.Dictionary(S=pikepdf.Name.URI, URI=dest)
+            if "/Annots" not in page:
+                page.Annots = pikepdf.Array()
+            page.Annots.append(pdf.make_indirect(link))
         del pdf.docinfo
         pdf.docinfo.Title = "MHHC slide templates"
         pdf.docinfo.Author = "MHHC"
@@ -342,26 +370,50 @@ def build(tmp):
                 del record[key]
         pdf.save(pdf_path, deterministic_id=True)
     subprocess.run(
-        ["pdftoppm", "-png", "-scale-to-x", "1280", "-scale-to-y", "720", pdf_path, preview / "slide"],
+        ["pdftoppm", "-png", "-scale-to-x", "1280", "-scale-to-y", "720", pdf_path, target],
         check=True,
     )
+    return sorted(target.parent.glob(target.name + "-*.png"), key=lambda p: int(p.stem.split("-")[-1]))
+
+
+def office_package(source, thumbnail=None, count=1):
+    """Fix timestamps throughout the Office package, including chart workbooks."""
+    result = BytesIO()
+    with ZipFile(source) as src, ZipFile(result, "w") as out:
+        for entry in sorted(src.namelist()):
+            data = src.read(entry)
+            if entry.endswith(".xlsx"):
+                data = office_package(BytesIO(data))
+            elif entry == "docProps/core.xml" and not thumbnail:
+                core = ET.fromstring(data)
+                for stamp in core.findall("{http://purl.org/dc/terms/}*"):
+                    core.remove(stamp)
+                data = ET.tostring(core, encoding="UTF-8", xml_declaration=True, standalone=True)
+            elif thumbnail and entry == "docProps/thumbnail.jpeg":
+                data = thumbnail
+            elif thumbnail and entry == "docProps/app.xml":
+                data = (
+                    '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
+                    "<Application>python-pptx</Application><PresentationFormat>16:9</PresentationFormat>"
+                    f"<Slides>{count}</Slides></Properties>"
+                ).encode()
+            out.writestr(ZipInfo(entry), data, compress_type=ZIP_DEFLATED)
+    return result.getvalue()
+
+
+def build(tmp):
+    prs = presentation()
+    source = tmp / (STEM + ".pptx")
+    prs.save(source)
+    preview = OUT / "previews"
+    preview.mkdir(exist_ok=True, parents=True)
+    render(source, OUT / (STEM + ".pdf"), preview / "slide", len(prs.slides), (8, 17))
     thumbnail = BytesIO()
     with Image.open(preview / "slide-01.png") as cover:
         cover.thumbnail((320, 180))
         cover.convert("RGB").save(thumbnail, "JPEG", quality=94)
     deck = OUT / source.name
-    with ZipFile(source) as src, ZipFile(deck, "w") as target:
-        for entry in sorted(src.namelist()):
-            data = src.read(entry)
-            if entry == "docProps/thumbnail.jpeg":
-                data = thumbnail.getvalue()
-            elif entry == "docProps/app.xml":
-                data = (
-                    f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-                    f"<Application>python-pptx</Application><PresentationFormat>16:9</PresentationFormat>"
-                    f"<Slides>{len(prs.slides)}</Slides></Properties>"
-                ).encode()
-            target.writestr(ZipInfo(entry), data, compress_type=ZIP_DEFLATED)
+    deck.write_bytes(office_package(source, thumbnail.getvalue(), len(prs.slides)))
     copyfile(deck, OUT / (STEM + "-google-slides.pptx"))
     result = Presentation(deck)
     assert len(result.slide_layouts) == 18 and len(result.slides) == 22
