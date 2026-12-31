@@ -110,6 +110,13 @@ class Page:
             weight, spacing = loc["displayWeight"], loc["trackingEm"] * size
         elif role == "heading":
             weight, spacing = 550, -0.026 * size
+        elif role in ("native", "native-display"):
+            # Selecting Noto directly keeps the display weight when a line mixes scripts.
+            family = loc["family"]
+            if role == "native-display":
+                weight = loc["displayWeight"]
+                if self.lang != "ta":
+                    spacing = loc["trackingEm"] * size
         elif role == "mono":
             family = "Martian Mono, monospace"
         elif role == "brand":

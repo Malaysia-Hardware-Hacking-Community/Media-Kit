@@ -1,14 +1,17 @@
 """Check the upload order and linked PDF against the Story PNGs."""
 
+from functools import cache
 from io import BytesIO
 from zipfile import ZipFile
 
 import pymupdf
-from artwork import ROOT
+from artwork import FONT, LOCALES, ROOT
+from fontTools.ttLib import TTFont
 from lxml import etree as ET
 from lxml import html
 from PIL import Image
 from resvg_py import svg_to_bytes
+from story_copy import COPY
 from verify_artwork import FACES, check, read_svg
 from verify_posts import post
 
@@ -35,9 +38,11 @@ def clearance(svg, file):
     check(bounds and bounds in pymupdf.Rect(48, 250, 1032, 1640), file, "content under Story controls")
 
 
-def distribution(folder):
-    names = [slug + ".png" for slug in STORIES]
-    links = ["https://myhardwarehacking.org" + path for _, _, path in STORIES.values()]
+def distribution(folder, lang="en"):
+    suffix = "" if lang == "en" else "-" + lang
+    home = "https://myhardwarehacking.org" + ("" if lang == "en" else "/" + lang)
+    names = [slug + suffix + ".png" for slug in STORIES]
+    links = [home + path for _, _, path in STORIES.values()]
     check(
         sorted(p.name for p in folder.glob("*.png", case_sensitive=False)) == names
         and all(name.startswith(f"{i:02}-") for i, name in enumerate(names, 1)),
@@ -45,8 +50,8 @@ def distribution(folder):
         "incorrect Story PNG set or order",
     )
     with (
-        ZipFile(folder / "up-or-down-mhhc-stories.zip") as archive,
-        pymupdf.open(folder / "up-or-down-mhhc-stories.pdf") as pdf,
+        ZipFile(folder / f"up-or-down-mhhc-stories{suffix}.zip") as archive,
+        pymupdf.open(folder / f"up-or-down-mhhc-stories{suffix}.pdf") as pdf,
     ):
         check(archive.namelist() == names, archive.filename, "incorrect ZIP contents or order")
         check(len(pdf) == len(names), pdf.name, "incorrect Story page count")
@@ -71,41 +76,87 @@ def distribution(folder):
                 )
 
 
-def validate(root):
-    folder = root / "posts/website/stories"
-    distribution(folder)
+@cache
+def glyphs(family, weight):
+    key = family.replace(" ", "")
+    path = next((FONT / "static").glob(f"*/{key}-{weight}.ttf"))
+    with TTFont(path) as font:
+        return set(font.getBestCmap())
+
+
+def native_text(svg, slug, lang):
+    family = LOCALES[lang]["family"]
+    for node in svg.findall(".//{*}text"):
+        if node.get("font-family") == "Martian Mono, monospace" and node.text.isascii():
+            continue
+        check(
+            node.get("font-family") == family
+            and node.get("font-weight") in ("400", str(LOCALES[lang]["displayWeight"]))
+            and set(map(ord, node.text)) <= glyphs(family, node.get("font-weight")),
+            slug,
+            "wrong font or missing glyph in " + node.get("id"),
+        )
+
+
+def sequence(folder, lang):
+    distribution(folder, lang)
+    suffix = "" if lang == "en" else "-" + lang
+    stems = [slug + suffix for slug in STORIES]
     check(
-        {p.stem for p in (folder / "src").glob("*.svg")} == set(STORIES),
+        {p.stem for p in (folder / "src").glob("*.svg")} == set(stems),
         folder,
         "incorrect Story sources",
     )
     gallery = html.fromstring((folder / "README.md").read_text())
     check(
-        gallery.xpath("//img[normalize-space(@alt)]/@src") == [slug + ".png" for slug in STORIES],
+        gallery.xpath("//img[normalize-space(@alt)]/@src") == [slug + ".png" for slug in stems],
         folder,
         "Story gallery order or alt text",
     )
-    artwork = {drawing.stem for drawing in (folder / "artwork").glob("*.svg")}
-    check(artwork == {"mouse", "wheel", "dial"}, folder, "incorrect Story artwork")
-    for name in sorted(artwork):
-        read_svg(folder / f"artwork/{name}.svg")
-    for i, (slug, (headline, still, _)) in enumerate(STORIES.items(), 1):
-        svg = post(folder, slug, still, (1080, 1920))
+    for i, (slug, (headline, still, _), copy) in enumerate(
+        zip(stems, STORIES.values(), COPY[lang], strict=True), 1
+    ):
+        svg = post(folder, slug, still + suffix if still else None, (1080, 1920), lang)
         check(
             svg.xpath('//*[@id="series"]/text()') == [f"{i:02} / {len(STORIES):02}"],
             slug,
             "wrong sequence number",
         )
-        if i == len(STORIES):
+        if lang != "en":
             check(
-                svg.xpath('//*[@id="topic"]/text()') == ["JOIN DISCORD"],
+                svg.xpath('//*[starts-with(@id, "locale-")]/@xml:lang') == [lang],
                 slug,
-                "wrong Story closing invitation",
+                "wrong Story language",
             )
-        title = " ".join(svg.xpath('//*[starts-with(@id,"headline") and @stroke]/text()'))
-        check(title == headline, slug, "wrong Story headline")
+        if lang in ("zh", "ta"):
+            native_text(svg, slug, lang)
+        title = svg.xpath('//*[starts-with(@id,"headline")]/text()')
+        check(
+            title == copy.headline.splitlines() and (lang != "en" or " ".join(title) == headline),
+            slug,
+            "wrong Story headline",
+        )
+        check(
+            svg.xpath('//*[starts-with(@id,"caption")]/text()') == copy.caption.splitlines(),
+            slug,
+            "wrong Story caption",
+        )
+        check(svg.xpath(f'//*[@id="topic{suffix}"]/text()') == [copy.cue], slug, "wrong Story cue")
+        if i == len(STORIES):
+            check("discord" in copy.cue.lower(), slug, "wrong Story closing invitation")
         clearance(svg, slug)
-    return "six ordered Stories, mobile margins, linked PDF pages and matching upload ZIP"
+
+
+def validate(root):
+    folder = root / "posts/website/stories"
+    artwork = {drawing.stem for drawing in (folder / "artwork").glob("*.svg")}
+    check(artwork == {"mouse", "wheel", "dial"}, folder, "incorrect Story artwork")
+    for name in sorted(artwork):
+        read_svg(folder / f"artwork/{name}.svg")
+    check(COPY.keys() == LOCALES.keys(), folder, "missing Story language")
+    for lang in LOCALES:
+        sequence(folder if lang == "en" else folder / lang, lang)
+    return "six ordered Stories in four languages, glyphs, mobile margins, linked PDFs and matching upload ZIPs"
 
 
 if __name__ == "__main__":

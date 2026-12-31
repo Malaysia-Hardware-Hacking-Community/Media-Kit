@@ -48,13 +48,17 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 - The packaged PowerPoint reopened in Impress. All eleven pages matched the PDF pixel for pixel at 72 dpi. PDF syntax checks passed. The QR decoded at 640 × 360, 960 × 540, 1280 × 720 and 1920 × 1080. Native PowerPoint display, Canva import and physical projector scanning remain unverified.
 - Run `python -B scripts/verify_briefing.py` to check editable fields, notes, setup photos, eight contents links, nine return links, scores, rules, toolkit choices, the documentation QR and three closing links. The 22 regression tests include incorrect platform assignments, changed scores, missing winning conditions, stale rules and misplaced QR codes. The briefing adds 13 generated files. Only the slide library index changed among the earlier 804 exports.
 
+## Blank post and Story backgrounds
+
+The [background pack](../posts/backgrounds/README.md) adds 17 exports. The eight opaque PNGs match their editable SVGs. The ZIP contains exactly those eight PNGs. Each SVG contains a title, a solid surface and a halftone. The tests also compare the ink and paper Story and portrait PNGs with the corresponding layers in the published artwork.
+
 ## Up or down? · MHHC Stories
 
-- [Six vertical Stories](../posts/website/stories/README.md) add 14 exports to the earlier 817. The SVGs and 1080 × 1920 PNGs pair by number. The ZIP contains just the six PNGs in order, ending with Meet MHHC. Each linked PDF page matches its PNG at 96 dpi.
-- The [rotary encoder workbench](../posts/stills/workbench.png) and [CyberDSA 2026 booth photo](../posts/stills/booth.png) matched across two independent captures on 31 December 2026. All eight earlier site captures remain unchanged. The embedded photo retains its original event credit. Both public pictogram sheets used here matched the website source at `4ba0376` byte for byte.
-- `python -B scripts/verify_stories.py` checks order, headline treatment, site imagery, text collisions and foreground clearance. Each design leaves 250 px above and 280 px below the content for Story controls. These are layout margins. Actual in-app overlays vary by device.
-- The 26 regression tests check the six-frame ending and include a reversed ZIP, a Sandbox link replaced with the homepage and the website address moved into the lower controls. Run `node posts/capture.mjs` to compare all ten captures against their recipes and hashes offline.
-- Inkscape reopened the six SVGs with the kit fonts. All exports measured 1080 × 1920 px. The PDF syntax and ZIP integrity checks passed. A 390 × 844 browser loaded all four PDF destinations, including the encoder’s 3D view.
+- The [four editions](../posts/README.md#up-or-down--six-stories) each contain six 1080 × 1920 PNGs, six editable SVGs, a PNG-only ZIP and a PDF. The original English files retain their checksums. The Malay, Simplified Chinese and Tamil editions add 42 exports. Each ZIP ends with the CyberDSA booth photo on frame 06. Each PDF page matches its PNG at 96 dpi.
+- The [rotary encoder bench and booth card](../posts/stills/sources.json) matched across two Chromium captures per language on 31 December 2026. The eight earlier website images remain unchanged. All four booth cards retain the event credit and number 6041. Both pictogram sheets matched the website source at `4ba0376`.
+- Inkscape opened the editable frames with the kit fonts. Selecting Noto Sans SC and Noto Sans Tamil directly preserved their display weights. The Tamil signal headline starts with Tamil text to avoid a collision in the mixed-script raster rendering. The tests check font coverage, headline treatment, 12 px of space around the diagrams, and 250 px above and 280 px below the content. In-app controls can vary by device.
+- The ZIP and PDF syntax checks passed. A 390 × 844 browser loaded all 16 distinct PDF destinations in the intended language. Each Sandbox opened the encoder build in 3D. Each homepage displayed the booth card and a Discord invitation. These checks cover rendering and destinations. A native-speaker review of the copy is still open.
+- The 31 regression tests include a reversed ZIP, links to the wrong page or language, misplaced labels, missing glyphs and unwanted content on a blank background. Run `node posts/capture.mjs` to check 16 captures offline and `python -B scripts/verify_stories.py` to check the rendered sequences.
 
 ## Reproduction
 
@@ -69,10 +73,10 @@ PASS 18 native layouts, 22 slides, 22 previews, both deck copies and ten PDF lin
 PASS 31 social sources and 109 PNGs, platform limits and reserved areas
 PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans
 PASS 65 layouts per theme, 130 standalone PPTX files and previews, editable tables, chart workbooks and PDF links
-PASS 10 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages
+PASS 16 website captures, eight blank backgrounds, 13 editable posts, 13 PNGs and six carousel PDF pages
 PASS 11 HackDev slides, notes, navigation, setup photos, toolkits, scores, winner, BLE documentation QR and end card
-PASS six ordered Stories, mobile margins, linked PDF pages and matching upload ZIP
-PASS 831 reviewed file hashes
+PASS six ordered Stories in four languages, glyphs, mobile margins, linked PDFs and matching upload ZIPs
+PASS 890 reviewed file hashes
 ```
 
 The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](https://linktr.ee/qr/ebdfe52f-1db1-4280-9c43-04b14bb833bd). On 31 December 2026 a live GET returned HTTP 302 to `https://linktr.ee/myhardwarehacking?utm_source=qr_code`, followed by HTTP 200. Offline checks verify the exact encoded URL and the image bytes. A future redirect change requires a live check before printing.

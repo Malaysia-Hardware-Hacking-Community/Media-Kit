@@ -7,19 +7,27 @@ WE DO NOT WISH TO IMPOSE A LICENSE ON OUR WORK AND ALL WE ASK FOR IS PROPER COLL
 
 How does your mouse know which way you scroll? Follow the wheel to the MHHC Sandbox and meet the community on Discord.
 
-[<img src="posts/website/stories/01-up-or-down-white-on-ink.png" width="202" alt="01. A mouse and two arrows. Up or down?">](posts/website/stories/README.md)
-[<img src="posts/website/stories/02-encoder-black-on-paper.png" width="202" alt="02. The wheel turns an encoder.">](posts/website/stories/README.md)
-[<img src="posts/website/stories/05-sandbox-white-on-ink.png" width="202" alt="05. A rotary encoder on the MHHC Sandbox workbench.">](posts/website/stories/README.md)
-[<img src="posts/website/stories/06-community-black-on-paper.png" width="202" alt="06. Meet MHHC at CyberDSA 2026, Booth 6041.">](posts/website/stories/README.md)
+Choose a language to preview the six frames, download a ZIP or open the linked PDF.
 
-[View all six in order](posts/website/stories/README.md) · [Upload ZIP](posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](posts/website/stories/up-or-down-mhhc-stories.pdf)
+[<img src="posts/website/stories/01-up-or-down-white-on-ink.png" width="194" alt="English · Up or down?">](posts/website/stories/README.md)
+[<img src="posts/website/stories/ms/01-up-or-down-white-on-ink-ms.png" width="194" alt="Bahasa Melayu · Atas atau bawah?">](posts/website/stories/ms/README.md)
+[<img src="posts/website/stories/zh/01-up-or-down-white-on-ink-zh.png" width="194" alt="简体中文 · 往上滚，还是往下滚？">](posts/website/stories/zh/README.md)
+[<img src="posts/website/stories/ta/01-up-or-down-white-on-ink-ta.png" width="194" alt="தமிழ் · மேலா, கீழா?">](posts/website/stories/ta/README.md)
+
+[English](posts/website/stories/README.md) · [Bahasa Melayu](posts/website/stories/ms/README.md) · [简体中文](posts/website/stories/zh/README.md) · [தமிழ்](posts/website/stories/ta/README.md) · [All Story downloads](posts/README.md#up-or-down--six-stories)
+
+## Blank backgrounds for posts and Stories
+
+[Preview all eight backgrounds](posts/backgrounds/README.md) · [Download the PNG pack](posts/backgrounds/mhhc-backgrounds-neutral.zip) · [Edit the SVGs](posts/backgrounds/src/)
+
+Use the ink or paper halftone on a Story, portrait, square or wide canvas. Each background is free of text, logos and guides.
 
 ## Presentations and posts
 
 | [PowerPoint library](slides/README.md) | [Website tour](posts/README.md) | [Community posts](posts/README.md#community-posts) |
 |---|---|---|
 | [![Dark main slide with the MHHC logo](slides/dark/previews/01-main-slide.png)](slides/README.md) | [![MHHC online with a desktop view of the website](posts/website/carousel/01-home-black-on-paper.png)](posts/website/carousel/website-tour.pdf) | [![Show your build with an Arduino Uno illustration](posts/community/show-your-build-white-on-ink.png)](posts/README.md#community-posts) |
-| [Dark deck](slides/mhhc-slides-16x9-dark.pptx) · [Light deck](slides/mhhc-slides-16x9-light.pptx) | [Six-page PDF](posts/website/carousel/website-tour.pdf) · [Ten stills](posts/stills/) | [Editable graphics](posts/community/src/) |
+| [Dark deck](slides/mhhc-slides-16x9-dark.pptx) · [Light deck](slides/mhhc-slides-16x9-light.pptx) | [Six-page PDF](posts/website/carousel/website-tour.pdf) · [16 stills](posts/stills/) | [Editable graphics](posts/community/src/) |
 
 Browse [65 layouts in both themes](slides/README.md#pick-a-layout) or preview the [dark PDF](slides/mhhc-slides-16x9-dark.pdf) and [light PDF](slides/mhhc-slides-16x9-light.pdf). For a single website feature, choose a [square, portrait, wide or story post](posts/README.md#standalone-website-posts).
 

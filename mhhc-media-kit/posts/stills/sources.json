@@ -158,6 +158,102 @@
       "selector": "a.people.selfie[href=\"/events/cyberdsa-2026/\"]",
       "title": "Malaysia Hardware Hacking Community (MHHC)",
       "sha256": "f4df530786a459e421a5deb5b1ab7ce7659c40e7e03b84ce40e248e8d6043725"
+    },
+    {
+      "file": "workbench-ms.png",
+      "label": "Pengekod putar dalam kotak pasir MHHC",
+      "url": "https://myhardwarehacking.org/ms/sandbox/#build-rotary-encoder-input",
+      "width": 1266,
+      "height": 942,
+      "viewport": {
+        "width": 460,
+        "height": 750
+      },
+      "deviceScaleFactor": 3,
+      "mobile": true,
+      "selector": "canvas.mujoco-canvas",
+      "title": "Kotak pasir · MHHC",
+      "sha256": "6986d5184153d4316b19c53f440fee041dd614c89a12efbafc4ce4965a34269b"
+    },
+    {
+      "file": "booth-ms.png",
+      "label": "MHHC di CyberDSA 2026 · Reruai 6041",
+      "url": "https://myhardwarehacking.org/ms/",
+      "width": 1113,
+      "height": 894,
+      "viewport": {
+        "width": 680,
+        "height": 878
+      },
+      "deviceScaleFactor": 3,
+      "mobile": false,
+      "selector": "a.people.selfie[href=\"/ms/events/cyberdsa-2026/\"]",
+      "title": "Komuniti Penggodaman Perkakasan Malaysia · Malaysia Hardware Hacking Community",
+      "sha256": "bca5aa66ee23b37cb8395b96d348be1c805efb385487ce1d73204c343f672e79"
+    },
+    {
+      "file": "workbench-zh.png",
+      "label": "MHHC 实验台上的旋转编码器",
+      "url": "https://myhardwarehacking.org/zh/sandbox/#build-rotary-encoder-input",
+      "width": 1266,
+      "height": 942,
+      "viewport": {
+        "width": 460,
+        "height": 750
+      },
+      "deviceScaleFactor": 3,
+      "mobile": true,
+      "selector": "canvas.mujoco-canvas",
+      "title": "实验台 · MHHC",
+      "sha256": "596246b9b6e8417a912a66f4e493dd2e82a01f64bf282dfdc998e6397daea74d"
+    },
+    {
+      "file": "booth-zh.png",
+      "label": "MHHC 在 CyberDSA 2026 · 展台 6041",
+      "url": "https://myhardwarehacking.org/zh/",
+      "width": 1113,
+      "height": 894,
+      "viewport": {
+        "width": 680,
+        "height": 876
+      },
+      "deviceScaleFactor": 3,
+      "mobile": false,
+      "selector": "a.people.selfie[href=\"/zh/events/cyberdsa-2026/\"]",
+      "title": "马来西亚硬件探索社群 · Malaysia Hardware Hacking Community",
+      "sha256": "0f9015fd2782195d22f90b16d91ee7b26f847026de1b7dcfbca98725c8aff6d0"
+    },
+    {
+      "file": "workbench-ta.png",
+      "label": "MHHC ஆய்வகக் களத்தில் சுழல் குறியாக்கி",
+      "url": "https://myhardwarehacking.org/ta/sandbox/#build-rotary-encoder-input",
+      "width": 1266,
+      "height": 942,
+      "viewport": {
+        "width": 460,
+        "height": 750
+      },
+      "deviceScaleFactor": 3,
+      "mobile": true,
+      "selector": "canvas.mujoco-canvas",
+      "title": "ஆய்வகக் களம் · MHHC",
+      "sha256": "c999fe245b8edb8ba2614b324048614c40f6db7d6dc30eae292dfa59a851ceda"
+    },
+    {
+      "file": "booth-ta.png",
+      "label": "CyberDSA 2026 இல் MHHC · அரங்கு 6041",
+      "url": "https://myhardwarehacking.org/ta/",
+      "width": 1113,
+      "height": 894,
+      "viewport": {
+        "width": 680,
+        "height": 912
+      },
+      "deviceScaleFactor": 3,
+      "mobile": false,
+      "selector": "a.people.selfie[href=\"/ta/events/cyberdsa-2026/\"]",
+      "title": "மலேசிய வன்பொருள் ஆய்வுச் சமூகம் · Malaysia Hardware Hacking Community",
+      "sha256": "45d6c5830f272fbe2a60ce8e0e807ddc89101ad3a956ea249731006925511bcf"
     }
   ]
 }

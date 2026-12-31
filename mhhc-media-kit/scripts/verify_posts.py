@@ -5,9 +5,11 @@ from hashlib import sha256
 from io import BytesIO
 from itertools import combinations
 from pathlib import Path
+from zipfile import ZipFile
 
 import pymupdf
-from artwork import ROOT, locale_png
+from artwork import LOCALES, ROOT, locale_png
+from build_posts import SIZES
 from lxml import etree as ET
 from PIL import Image
 from resvg_py import svg_to_bytes
@@ -38,13 +40,13 @@ def captures(folder):
     source = folder / "sources.json"
     check(
         sha256(source.read_bytes()).hexdigest()
-        == "8171dc02c7141c317a47ca35e03f18d9f8164afe084c4f97a3f18ade41835f32",
+        == "9116748bfcda51537394f435366a3ad51a1ff8cea9d272c4c94967fb8329913d",
         source,
         "unreviewed website capture manifest",
     )
     records = json.loads(source.read_text())["stills"]
     check(
-        len(records) == 10 and {p.name for p in folder.glob("*.png")} == {r["file"] for r in records},
+        len(records) == 16 and {p.name for p in folder.glob("*.png")} == {r["file"] for r in records},
         folder,
         "capture set",
     )
@@ -60,12 +62,58 @@ def captures(folder):
             im.verify()
 
 
+def backgrounds(folder):
+    expected = {
+        f"{kind}-{w}x{h}-{tone}-neutral": (w, h, tone)
+        for kind, (w, h) in SIZES.items()
+        for tone in ("ink", "paper")
+    }
+    check(
+        {p.stem for p in folder.glob("*.png")}
+        == {p.stem for p in (folder / "src").glob("*.svg")}
+        == set(expected),
+        folder,
+        "incorrect blank background set",
+    )
+    with ZipFile(folder / "mhhc-backgrounds-neutral.zip") as archive:
+        check(
+            archive.namelist() == sorted(s + ".png" for s in expected), folder, "background ZIP contents"
+        )
+        for slug, (w, h, tone) in expected.items():
+            source = folder / f"src/{slug}.svg"
+            svg = read_svg(source)
+            check(
+                svg.get("viewBox") == f"0 0 {w} {h}"
+                and [ET.QName(el).localname for el in svg] == ["title", "rect", "g"]
+                and svg[1].get("id") == "background"
+                and svg[1].get("fill") == ("#101010" if tone == "ink" else "#f4f4f4")
+                and svg[2].get("opacity")
+                == ("0.19" if tone == "paper" else "0.4" if h == 1920 else "0.38")
+                and len(svg[2]) == 1
+                and svg[2][0].get("id") == "halftone"
+                and len(svg[2][0]) > 0
+                and all(ET.QName(el).localname == "path" for el in svg[2][0].iterdescendants()),
+                source,
+                "expected only a blank canvas and halftone",
+            )
+            png = folder / (slug + ".png")
+            with Image.open(png) as image:
+                check(
+                    image.size == (w, h) and image.convert("RGBA").getextrema()[3] == (255, 255),
+                    png,
+                    "background size or transparency",
+                )
+            check(
+                archive.read(png.name) == png.read_bytes() == locale_png(source, "en", w),
+                png,
+                "background mismatch",
+            )
+
+
 def text_bounds(svg, file, w, h):
     # Render the glyphs separately so the bounds include tracking and the Michroma outline.
     boxes = {}
-    for node in svg.findall(".//{*}text"):
-        if not node.text:
-            continue
+    for node in svg.xpath('.//*[local-name()="text" and text() or local-name()="svg"]'):
         body = ET.tostring(node, encoding="unicode")
         raw = svg_to_bytes(
             svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>',
@@ -79,7 +127,9 @@ def text_bounds(svg, file, w, h):
             file,
             "cropped text " + node.get("id"),
         )
-        boxes[node.get("id")] = pymupdf.Rect(box)
+        # At half size a six-pixel margin reserves 12 px around the illustrations.
+        pad = 6 if ET.QName(node).localname == "svg" else 0
+        boxes[node.get("id")] = pymupdf.Rect(box) + (-pad, -pad, pad, pad)
     for img in svg.findall(".//{*}image"):
         x, y, width, height = (float(img.get(k)) / 2 for k in ("x", "y", "width", "height"))
         boxes["still"] = pymupdf.Rect(x, y, x + width, y + height)
@@ -88,15 +138,25 @@ def text_bounds(svg, file, w, h):
         check(not one.intersects(two), file, f"{a} overlaps {b}")
 
 
-def post(folder, slug, still, size=(1080, 1350)):
+def post(folder, slug, still, size=(1080, 1350), lang="en"):
     file = folder / "src" / (slug + ".svg")
     svg = read_svg(file)
     template(file, svg)
     w, h = map(int, slug.split("-")[1].split("x")) if slug in SINGLES else size
     check(svg.get("viewBox") == f"0 0 {w} {h}", file, "post dimensions")
     check(svg.xpath('//*[@id="website"]/text()') == ["myhardwarehacking.org"], file, "website missing")
+    headlines = svg.xpath('//*[local-name()="text" and starts-with(@id, "headline")]')
     check(
-        svg.xpath('//*[@id="halftone"]/*') and svg.xpath('//*[local-name()="text" and @stroke]'),
+        svg.xpath('//*[@id="halftone"]/*')
+        and headlines
+        and all(
+            n.get("font-family") == LOCALES[lang]["family"]
+            and n.get("font-weight") == str(LOCALES[lang]["displayWeight"])
+            and not n.get("stroke")
+            if lang in ("zh", "ta")
+            else n.get("stroke")
+            for n in headlines
+        ),
         file,
         "texture or display type missing",
     )
@@ -108,13 +168,14 @@ def post(folder, slug, still, size=(1080, 1350)):
     check(png.stat().st_size < 5_000_000, png, "post exceeds 5 MB")
     with Image.open(png) as image:
         check(image.format == "PNG" and image.size == (w, h), png, "post export dimensions")
-    check(png.read_bytes() == locale_png(file, "en", w), png, "PNG does not match source")
+    check(png.read_bytes() == locale_png(file, lang, w), png, "PNG does not match source")
     return svg
 
 
 def validate(root):
     posts = root / "posts"
     captures(posts / "stills")
+    backgrounds(posts / "backgrounds")
     for path, items in [
         ("website/carousel", TOUR),
         ("website/singles", SINGLES),
@@ -147,7 +208,7 @@ def validate(root):
                 check(
                     rendered.samples == image.convert("RGB").tobytes(), pdf.name, "page mismatch " + slug
                 )
-    return "10 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages"
+    return "16 website captures, eight blank backgrounds, 13 editable posts, 13 PNGs and six carousel PDF pages"
 
 
 if __name__ == "__main__":

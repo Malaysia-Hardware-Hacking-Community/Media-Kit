@@ -1,6 +1,6 @@
 # LinkedIn and Discord
 
-[Editable SVGs](src/) · [PNG exports](png/) · [Dimensions and file sizes](sizes.csv)
+[Blank post and Story backgrounds](../../posts/backgrounds/README.md) · [Editable SVGs](src/) · [PNG exports](png/) · [Dimensions and file sizes](sizes.csv)
 
 | Use | Pixels | Source and limits |
 |---|---|---|
