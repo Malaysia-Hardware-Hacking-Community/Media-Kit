@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="part-led-red-5" viewBox="0 0 160 112" fill="#ffffff" stroke="#101010" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">
+<g transform="translate(13 -10)scale(.74)"><path d="M84 75V118H87V75 M98 75V134H101V75"/>
+<path d="M76 73V45A16 16 0 0 1 108 45V73Z"/>
+<path d="M85 71V55L91 58V67M99 72V61H95V58H103M81 52V45Q81 39 87 36" fill="none" stroke-width="1.5"/>
+<path d="M75 71H110V78H75Z"/>
+<path d="M78 72V77" fill="none" stroke-width="1.3"/>
+</g>
+</svg>
