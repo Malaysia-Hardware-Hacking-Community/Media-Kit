@@ -13,6 +13,7 @@ import pikepdf
 import pymupdf
 import rebuild
 import verify_brand
+import verify_briefing
 import verify_deck
 import verify_library
 import verify_posts
@@ -49,6 +50,25 @@ class ValidationTests(unittest.TestCase):
         wrong = ROOT / "slides/dark/02-table-of-contents.pptx"
         with self.assertRaisesRegex(ValueError, "wrong individual layout"):
             verify_library.single(wrong, deck.slides[0])
+
+    def test_briefing_rules_and_points(self):
+        file = ROOT / "slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf"
+        with pymupdf.open(file) as pdf:
+            visible = " ".join(page.get_text() for page in pdf)
+        verify_briefing.rules(file, visible, "")
+        for original in ("250", "immediate disqualification", "one shared", "no AI", "no time limit"):
+            with self.subTest(original), self.assertRaisesRegex(ValueError, "missing briefing"):
+                verify_briefing.rules(file, visible.lower().replace(original.lower(), ""), "")
+        for note in ("30 min per batch", "Web-based AI allowed", "RM500", "M0DUL0CTF{example}"):
+            with self.subTest(note), self.assertRaisesRegex(ValueError, "restricted material"):
+                verify_briefing.rules(file, visible, note)
+
+    def test_briefing_qr(self):
+        png = ROOT / "slides/hackdev-ble-ctf/previews/slide-09.png"
+        with Image.open(png) as image, self.assertRaisesRegex(ValueError, "unexpected or missing QR"):
+            verify_briefing.qr(image, png, 8)
+        with self.assertRaisesRegex(ValueError, "unexpected or missing QR"):
+            verify_briefing.qr(Image.new("RGB", (1280, 720), "white"), png, 9)
 
     def test_missing_slide_image(self):
         path = self.work / "broken.pptx"

@@ -218,6 +218,8 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 
 ## Slides
 
+[HackDev BLE CTF briefing and ten previews](../slides/hackdev-ble-ctf/README.md) · [PowerPoint with speaker notes](../slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pptx) · [Presentation PDF](../slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf) · [Setup photos](../slides/hackdev-ble-ctf/artwork/)
+
 [65 layouts in each theme and individual PowerPoints](../slides/README.md) · [Dark deck](../slides/mhhc-slides-16x9-dark.pptx) · [Light deck](../slides/mhhc-slides-16x9-light.pptx) · [Dark PDF](../slides/mhhc-slides-16x9-dark.pdf) · [Light PDF](../slides/mhhc-slides-16x9-light.pdf)
 
 [18 starter layouts, sample deck and import notes](../templates/slides/README.md) · [PPTX](../templates/slides/mhhc-slides-16x9.pptx) · [PDF](../templates/slides/mhhc-slides-16x9.pdf)

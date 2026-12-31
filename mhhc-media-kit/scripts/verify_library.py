@@ -187,35 +187,16 @@ def single(path, slide):
             )
 
 
-def page_content(slide, page, path, i):
+def editable_content(slide, page, path):
     def compact(text):
         return "".join(text.split())
 
     check(abs(page.rect.width - 960) < 0.1 and abs(page.rect.height - 540) < 0.1, path, "wrong PDF size")
-    check(bool(page.get_text().strip()) == (i not in (19, 65)), path, "unexpected empty or nonempty page")
     check(
         len(slide.shapes) == len(slide.placeholders) == len(slide.slide_layout.placeholders),
         path,
         "expected native placeholders",
     )
-    if i not in (19, 65):
-        check(slide.shapes.title is not None, path, "missing title")
-    if i in (21, 28, 50) or 30 <= i <= 42:
-        check("SAMPLE DATA" in page.get_text(), path, "missing example data label")
-    if i in (18, 19):
-        still = "library" if i == 18 else "home"
-        images = [
-            s.image.blob
-            for s in slide.shapes
-            if s.shape_type == MSO_SHAPE_TYPE.PLACEHOLDER and s.element.tag.endswith("}pic")
-        ]
-        check(
-            images == [(ROOT / f"posts/stills/{still}.png").read_bytes()] and page.get_images(),
-            path,
-            "incorrect website picture",
-        )
-    check(sum(s.has_chart for s in slide.shapes) == int(i in CHARTS), path, "expected native chart")
-    check(sum(s.has_table for s in slide.shapes) == int(i in TABLES), path, "expected native table")
     text = page.get_textpage()
     for shape in slide.shapes:
         x, y = shape.left.pt, shape.top.pt
@@ -239,6 +220,29 @@ def page_content(slide, page, path, i):
             )
         if shape.has_chart:
             workbook(shape, path)
+
+
+def page_content(slide, page, path, i):
+    editable_content(slide, page, path)
+    check(bool(page.get_text().strip()) == (i not in (19, 65)), path, "unexpected empty or nonempty page")
+    if i not in (19, 65):
+        check(slide.shapes.title is not None, path, "missing title")
+    if i in (21, 28, 50) or 30 <= i <= 42:
+        check("SAMPLE DATA" in page.get_text(), path, "missing example data label")
+    if i in (18, 19):
+        still = "library" if i == 18 else "home"
+        images = [
+            s.image.blob
+            for s in slide.shapes
+            if s.shape_type == MSO_SHAPE_TYPE.PLACEHOLDER and s.element.tag.endswith("}pic")
+        ]
+        check(
+            images == [(ROOT / f"posts/stills/{still}.png").read_bytes()] and page.get_images(),
+            path,
+            "incorrect website picture",
+        )
+    check(sum(s.has_chart for s in slide.shapes) == int(i in CHARTS), path, "expected native chart")
+    check(sum(s.has_table for s in slide.shapes) == int(i in TABLES), path, "expected native table")
     links = page.get_links()
     if i == 2:
         jumps = [

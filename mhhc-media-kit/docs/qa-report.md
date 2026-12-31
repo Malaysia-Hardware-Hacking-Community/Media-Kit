@@ -36,8 +36,16 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 - [PowerPoint library](../slides/README.md) adds two decks, two PDFs, 130 individual presentations, 130 PNGs and a gallery. Each theme has one master with 65 layouts. The eight contents destinations work in the decks and PDFs. The validator checks Office part references and external link preservation in individual slides. Graphic frames keep their native data. The five chart workbooks match the plotted values in each theme. The six editable tables include the Gantt schedule.
 - Each standalone PowerPoint opened in Impress and matched its full-deck page pixel for pixel at 72 dpi. The check uses the bundled fonts and a temporary LibreOffice profile. Only slide 65 is deliberately blank. The full image layout shows the entire homepage. Both contact slides retain six destinations.
 - [Posts](../posts/README.md) add 13 editable SVGs and matching PNGs plus a six-page website tour. All six document pages match their PNGs at 96 dpi and link to the corresponding live page. Eight original [website captures](../posts/stills/sources.json) serve as offline inputs. They matched across two consecutive Chromium captures on 31 December 2026. The production revision is unknown.
-- The first 512 output hashes stay fixed. These two collections add 292 outputs. The 19 regression tests cover the earlier cases plus a swapped slide, a missing PowerPoint image, a zero-height screenshot, a changed chart value, a replaced site capture, text covering a screenshot and a repeated carousel export.
+- The first 512 output hashes stay fixed. These two collections add 292 outputs. The first 19 regression tests cover the earlier cases plus a swapped slide, a missing PowerPoint image, a zero-height screenshot, a changed chart value, a replaced site capture, text covering a screenshot and a repeated carousel export.
 - Run `python -B scripts/verify_library.py --render` to repeat the 130 individual opens. Run `python -B scripts/verify_posts.py` for stills, placement and PNG/PDF comparisons. The normal rebuild uses local captures and makes no website requests.
+
+## HackDev BLE CTF briefing
+
+- The [ten-slide player briefing](../slides/hackdev-ble-ctf/README.md) uses the [HackDev event date and venue](https://hackdev.my/convergence). The host and both setup photographs come from the supplied MHHC Canva presentation. Slides 4 and 5 show one shared ESP32. The original presentation remains unchanged.
+- The player setup follows the MHHC-BLE guide. The organizer confirmed that the documented values for eight Easy, eight Medium and four Hard challenges are **starting points** of 100, 250 and 500 respectively. [CTFd dynamic scoring](https://docs.ctfd.io/docs/custom-challenges/dynamic-value/) also updates earlier solves. The reviewed importer still specifies fixed awards. This kit does not configure CTFd or verify the live event.
+- Only toolkit help and BLE documentation are allowed. The slide 9 link and QR open the [Silicon Labs GATT reference](https://docs.silabs.com/bluetooth/4.0/bluetooth-general-gatt-protocol/). The toolkit example uses built-in help to avoid linking to challenge material. There are no answers or staff credentials in the deck.
+- The packaged PowerPoint reopened in Impress. All ten pages matched the PDF pixel for pixel at 72 dpi. PDF syntax checks passed. The QR decoded at 640 × 360, 960 × 540, 1280 × 720 and 1920 × 1080. Native PowerPoint display, Canva import and physical projector scanning remain unverified.
+- Run `python -B scripts/verify_briefing.py` to check editable fields, speaker notes, photos, eight contents links, eight return links, scoring, competition rules and QR destinations. The 21 regression tests include changed scores, omitted disqualification text, old rules in notes and missing or misplaced QR codes. The briefing adds 12 generated files. Only the slide library index changed among the earlier 804 exports.
 
 ## Reproduction
 
@@ -53,7 +61,8 @@ PASS 31 social sources and 109 PNGs, platform limits and reserved areas
 PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans
 PASS 65 layouts per theme, 130 standalone PPTX files and previews, editable tables, chart workbooks and PDF links
 PASS 8 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages
-PASS 804 reviewed file hashes
+PASS 10 HackDev slides, notes, navigation, setup photos, starting points, event rules and BLE documentation QR
+PASS 816 reviewed file hashes
 ```
 
 The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](https://linktr.ee/qr/ebdfe52f-1db1-4280-9c43-04b14bb833bd). On 31 December 2026 a live GET returned HTTP 302 to `https://linktr.ee/myhardwarehacking?utm_source=qr_code`, followed by HTTP 200. Offline checks verify the exact encoded URL and the image bytes. A future redirect change requires a live check before printing.
