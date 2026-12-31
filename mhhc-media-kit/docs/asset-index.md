@@ -223,3 +223,7 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 ## Banners
 
 [Classic and event roll-ups, alternates and horizontal placeholders](../templates/banners/PRINT-NOTES.md)
+
+## Social
+
+[LinkedIn and Discord templates](../templates/social/README.md) · [Dimensions and sizes](../templates/social/sizes.csv)
