@@ -37,7 +37,7 @@ class Page:
         self.lang = 'en'
 
     def guides(self, trim, safe, stand=0):
-        for name, offset in [('bleed', 3 if stand else 0), ('trim', trim), ('safe', safe),
+        for name, offset in [('bleed', 0 if trim else 3), ('trim', trim), ('safe', safe),
                              *([('stand-overlap', 0)] if stand else [])]:
             y = self.h - stand if name == 'stand-overlap' else offset
             height = self.h - y - (stand if name == 'safe' and stand else offset)
