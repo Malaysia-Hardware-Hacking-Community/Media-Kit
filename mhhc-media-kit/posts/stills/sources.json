@@ -1,0 +1,131 @@
+{
+  "origin": "https://myhardwarehacking.org",
+  "capturedOn": "2026-12-31",
+  "revision": null,
+  "provenance": "Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu.",
+  "limits": "The live site can change. Its deployed Git revision is unknown. Counts and event listings reflect the capture date. Browser builds and installed math fonts can affect recaptures. Keep the original page photos in context.",
+  "browser": "Chromium 159.0.8154.6",
+  "playwright": "1.66.1",
+  "stills": [
+    {
+      "file": "home.png",
+      "label": "MHHC home",
+      "url": "https://myhardwarehacking.org/",
+      "width": 1920,
+      "height": 1200,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1.5,
+      "mobile": false,
+      "title": "Malaysia Hardware Hacking Community (MHHC)",
+      "sha256": "dfb97b382e677d6d96d47d95c77587a6641f01c81da6a607cd98f79bf58ccacc"
+    },
+    {
+      "file": "library.png",
+      "label": "Open library",
+      "url": "https://myhardwarehacking.org/resources/library/",
+      "width": 1920,
+      "height": 1200,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1.3333333333333333,
+      "mobile": false,
+      "title": "Library · MHHC",
+      "sha256": "3ebd8a0c6e32dfff6a8d3a229fbad95e78190aa1a860d2ee1dccc4f18b38dd22"
+    },
+    {
+      "file": "signals.png",
+      "label": "Pulse-width modulation",
+      "url": "https://myhardwarehacking.org/resources/library/signals/#pwm",
+      "width": 1920,
+      "height": 1200,
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "deviceScaleFactor": 1.411764705882353,
+      "mobile": false,
+      "title": "Signals, sampling and control · MHHC",
+      "sha256": "9281eb107e161a47a9e32ea1f88eaf37bd081f1a48fd2420eb701e3dd0f79e87"
+    },
+    {
+      "file": "events.png",
+      "label": "Events",
+      "url": "https://myhardwarehacking.org/events/",
+      "width": 1920,
+      "height": 1200,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1.5,
+      "mobile": false,
+      "title": "Events · MHHC",
+      "sha256": "4aa096d3679c84db4b2c7a0d8909fac44e06621a2e7fde4b422e8dbf01deca88"
+    },
+    {
+      "file": "roadmaps.png",
+      "label": "Learning paths",
+      "url": "https://myhardwarehacking.org/resources/roadmaps/",
+      "width": 1920,
+      "height": 1200,
+      "viewport": {
+        "width": 1240,
+        "height": 775
+      },
+      "deviceScaleFactor": 1.5483870967741935,
+      "mobile": false,
+      "title": "Learning paths · MHHC",
+      "sha256": "e7ff2e130ab14a5e0d23c2f2781bb008fa6cdf096256c578d00d04f1dd062169"
+    },
+    {
+      "file": "languages.png",
+      "label": "Bahasa Melayu and the language menu",
+      "url": "https://myhardwarehacking.org/ms/",
+      "width": 1920,
+      "height": 1200,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1.5,
+      "mobile": false,
+      "title": "Komuniti Penggodaman Perkakasan Malaysia · Malaysia Hardware Hacking Community",
+      "sha256": "70b779404496af3f895c425c2d126b2472bdb4cac6e9928b5399e63f79f2a0a9"
+    },
+    {
+      "file": "home-mobile.png",
+      "label": "MHHC home on mobile",
+      "url": "https://myhardwarehacking.org/",
+      "width": 1170,
+      "height": 2532,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 3,
+      "mobile": true,
+      "title": "Malaysia Hardware Hacking Community (MHHC)",
+      "sha256": "30b139b81fbc1d878d9eb4b39c962c2513ba65164996001f5f55b0a5d10dd961"
+    },
+    {
+      "file": "signals-mobile.png",
+      "label": "Pulse-width modulation on mobile",
+      "url": "https://myhardwarehacking.org/resources/library/signals/#pwm",
+      "width": 1170,
+      "height": 2532,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 3,
+      "mobile": true,
+      "title": "Signals, sampling and control · MHHC",
+      "sha256": "a8d19cf68e6173c74391e1dfa6a8425f7e57f4cd56009eb9cad3a6ea103bd5bc"
+    }
+  ]
+}

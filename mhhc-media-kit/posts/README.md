@@ -1,0 +1,61 @@
+# MHHC posts
+
+[Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
+
+Use a PNG for a single post. For the tour, share the PDF as a document or upload the six numbered PNGs in order. The editable SVGs contain the screenshots and vector artwork, so you can take one file into Inkscape. The captions below are ready to adapt.
+
+## Website tour
+
+**Suggested caption**
+
+What would you like to build? Find a guide, follow a learning path or try the pulse-width demo in your browser. If you get stuck, bring your question to the MHHC Discord. Start at [myhardwarehacking.org](https://myhardwarehacking.org/).
+
+| 01 · Home | 02 · Library | 03 · Learning paths |
+|---|---|---|
+| [![MHHC Online. The homepage shows members at community events and small interactive electronics demos.](website/carousel/01-home-black-on-paper.png)](website/carousel/01-home-black-on-paper.png) | [![Find a guide. The library offers a search box and filters for level, subject and language.](website/carousel/02-library-white-on-ink.png)](website/carousel/02-library-white-on-ink.png) | [![Learning paths. A diagram shows a learner moving from a reading to a working LED.](website/carousel/03-learning-paths-white-on-ink.png)](website/carousel/03-learning-paths-white-on-ink.png) |
+| [Edit home](website/carousel/src/01-home-black-on-paper.svg) | [Edit library](website/carousel/src/02-library-white-on-ink.svg) | [Edit learning paths](website/carousel/src/03-learning-paths-white-on-ink.svg) |
+| **04 · Signals** | **05 · Languages** | **06 · Community** |
+| [![A phone displays a square wave and a slider for changing the duty cycle.](website/carousel/04-signals-black-on-paper.png)](website/carousel/04-signals-black-on-paper.png) | [![The Malay homepage with a menu for English, Bahasa Melayu, Simplified Chinese and Tamil.](website/carousel/05-languages-black-on-paper.png)](website/carousel/05-languages-black-on-paper.png) | [![Join MHHC. The phone homepage has a Join Discord button. Bring a project or a question.](website/carousel/06-community-white-on-ink.png)](website/carousel/06-community-white-on-ink.png) |
+| [Edit signals](website/carousel/src/04-signals-black-on-paper.svg) | [Edit languages](website/carousel/src/05-languages-black-on-paper.svg) | [Edit community](website/carousel/src/06-community-white-on-ink.svg) |
+
+The six images are 1080 × 1350 px. Each PDF page links to the section it shows. For a link in the post text, use the [library](https://myhardwarehacking.org/resources/library/), [learning paths](https://myhardwarehacking.org/resources/roadmaps/) or [pulse-width demo](https://myhardwarehacking.org/resources/library/signals/#pwm).
+
+## Standalone website posts
+
+| Square · 1080 × 1080 | Portrait · 1080 × 1350 |
+|---|---|
+| [![The desktop homepage with community photographs and hardware demos.](website/singles/home-1080x1080-black-on-paper.png)](website/singles/home-1080x1080-black-on-paper.png) | [![Pulse width. A 50 percent duty cycle gives an average of 2.5 volts in the website demo.](website/singles/signals-1080x1350-white-on-ink.png)](website/singles/signals-1080x1350-white-on-ink.png) |
+| [Edit homepage](website/singles/src/home-1080x1080-black-on-paper.svg) | [Edit demo](website/singles/src/signals-1080x1350-white-on-ink.svg) |
+| **Wide · 1200 × 627** | **Story · 1080 × 1920** |
+| [![MHHC Online. The library homepage includes search and subject filters.](website/singles/library-1200x627-white-on-ink.png)](website/singles/library-1200x627-white-on-ink.png) | [![MHHC on a phone, with community photos, Join Discord and Explore the library.](website/singles/mobile-1080x1920-white-on-ink.png)](website/singles/mobile-1080x1920-white-on-ink.png) |
+| [Edit wide post](website/singles/src/library-1200x627-white-on-ink.svg) | [Edit story](website/singles/src/mobile-1080x1920-white-on-ink.svg) |
+
+## Community posts
+
+Each 1080 × 1350 px graphic stands on its own. The text beneath each one is a suggested caption.
+
+| Project showcase | Bench notes | First project |
+|---|---|---|
+| [![Show your build. A line drawing of an Arduino Uno appears above an invitation to share a photo and a lesson.](community/show-your-build-white-on-ink.png)](community/show-your-build-white-on-ink.png) | [![Read the meter. A digital multimeter illustrates the difference between volts and millivolts.](community/bench-notes-black-on-paper.png)](community/bench-notes-black-on-paper.png) | [![Your first project. A breadboard sits above an invitation to try an LED exercise.](community/first-project-white-on-ink.png)](community/first-project-white-on-ink.png) |
+| What’s on your bench? Show us a photo and tell us one thing you learned. [Join the conversation](https://discord.gg/MngQ7NM4b2). | A reading of 500 mV is half a volt. What unit does your display show? | Start with one LED. Pick a [learning path](https://myhardwarehacking.org/resources/roadmaps/) and try the first task. |
+| [Edit showcase](community/src/show-your-build-white-on-ink.svg) | [Edit meter](community/src/bench-notes-black-on-paper.svg) | [Edit first project](community/src/first-project-white-on-ink.svg) |
+
+## Website stills
+
+The captures show the public site on 31 December 2026. Use these unframed PNGs in a slide or a custom post. Check counts, dates and listings before posting. The events screenshot is time-sensitive and sits outside the carousel.
+
+| Page | Desktop · 1920 × 1200 | Phone · 1170 × 2532 |
+|---|---|---|
+| Home | [Homepage](stills/home.png) | [Mobile homepage](stills/home-mobile.png) |
+| Signals | [Pulse-width demo](stills/signals.png) | [Mobile demo](stills/signals-mobile.png) |
+| Resources | [Library](stills/library.png) · [Learning paths](stills/roadmaps.png) | |
+| Languages | [Malay homepage and language menu](stills/languages.png) | |
+| Events | [Dated event listings](stills/events.png) | |
+
+## Editing and checks
+
+Install the [kit fonts](../brand/typography/README.md). In Inkscape, save a copy of the SVG, change the live text or replace the embedded website layer, and export the page at its original pixel size. The coloured plot is part of the live site. Brand text, logo and halftone stay monochrome. The [hardware drawings](../slides/artwork/) and [board artwork](../templates/social/artwork/) come from the MHHC website. New post layouts and spacing are PROPOSED – needs Gabe's approval.
+
+From the kit directory, run `python -B scripts/build_posts.py` to export the SVGs again. Add `--build` to replace the SVGs with their original designs. Run `python -B scripts/verify_posts.py` for source, placement, capture and pixel checks. For blank announcement, recruitment, event and workshop templates, use [the social templates](../templates/social/README.md).
+
+The normal build uses [frozen source screenshots and checksums](stills/sources.json) without network access. The deployed website revision was unavailable. Run `node posts/capture.mjs` to check the captures independently. The optional [capture script](capture.mjs) lists Chromium and Playwright setup steps. Its `--write` option replaces the eight local screenshots and manifest from the live site. Review the new pages, update the pinned capture digest after review, and rebuild both posts and slides if you accept the change.

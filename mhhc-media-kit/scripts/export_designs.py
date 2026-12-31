@@ -121,6 +121,21 @@ def rollup(event):
     p.save(OUT / f"src/{EVENT_STAND if event else COMMUNITY_STAND}.svg")
 
 
+def stable_resources(page):
+    """MuPDF generates new resource names for placed pages and images on each run."""
+    doc = page.parent
+    page.clean_contents()
+    _, resources = doc.xref_get_key(page.xref, "Resources")
+    content = page.read_contents()
+    placed = [(ref, name) for ref, name, parent, _ in page.get_xobjects() if not parent]
+    placed.extend((img[0], img[7]) for img in page.get_images())
+    for ref, name in placed:
+        resources = resources.replace(f"/{name} ", f"/Sheet{ref} ")
+        content = content.replace(f"/{name} ".encode(), f"/Sheet{ref} ".encode())
+    doc.xref_set_key(page.xref, "Resources", resources)
+    doc.update_stream(page.get_contents()[0], content)
+
+
 def proofs():
     with pymupdf.open() as proof:
         canvas = proof.new_page(width=1316, height=900)
@@ -138,16 +153,7 @@ def proofs():
                 canvas.show_pdf_page(links[-1], pdf, 0, clip=clip)
                 x += width + 30
         canvas.get_pixmap(dpi=108).save(OUT / "previews/overview.png")
-        # MuPDF gives placed pages a different resource name on each run.
-        canvas.clean_contents()
-        _, resources = proof.xref_get_key(canvas.xref, "Resources")
-        content = canvas.read_contents()
-        for ref, name, parent, _ in canvas.get_xobjects():
-            if not parent:
-                resources = resources.replace(f"/{name} ", f"/Sheet{ref} ")
-                content = content.replace(f"/{name} ".encode(), f"/Sheet{ref} ".encode())
-        proof.xref_set_key(canvas.xref, "Resources", resources)
-        proof.update_stream(canvas.get_contents()[0], content)
+        stable_resources(canvas)
         for index, stem in enumerate(stems, 1):
             with pymupdf.open(OUT / f"outlined/{stem}.pdf") as pdf:
                 proof.insert_pdf(pdf)

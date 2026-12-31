@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="part-resistor" viewBox="0 0 160 112" fill="#ffffff" stroke="#101010" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">
+<g transform="rotate(-24 80 56)"><path d="M13 55H47V57H13ZM113 55H147V57H113Z"/>
+<path d="M49 43Q41 44 41 56Q41 67 49 69H57L65 66H95L103 69H111Q119 67 119 56Q119 44 111 43H103L96 46H64L57 43Z"/>
+<path d="M51 44V68M56 44V67M66 47V65M71 47V65M82 47V65M87 47V65M104 44V68M109 44V68" fill="none" stroke-width="2"/>
+</g>
+</svg>

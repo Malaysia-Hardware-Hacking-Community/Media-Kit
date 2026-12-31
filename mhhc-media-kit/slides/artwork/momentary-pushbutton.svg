@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="part-momentary-pushbutton" viewBox="0 0 160 112" fill="#ffffff" stroke="#101010" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="80" cy="22" rx="22" ry="7.5" fill="#101010"/>
+<path d="M58 22V32A22 7.5 0 0 0 102 32V22"/>
+<ellipse cx="80" cy="22" rx="18" ry="5.2" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+<path d="M52 34A28 9 0 0 0 108 34V43A28 9 0 0 1 52 43Z"/>
+<ellipse cx="80" cy="34" rx="28" ry="9"/>
+<path d="M58 34V31A22 7 0 0 0 102 31V34"/>
+<path d="M62 43V50M72 45V52M88 45V52M98 43V50" fill="none" stroke-width="1.15"/>
+<path d="M48 48H112V78H48Z"/>
+<path d="M112 48L124 41V71L112 78Z"/>
+<path d="M48 48L60 41H124L112 48Z"/>
+<rect x="54" y="55" width="16" height="14" rx="1.5" stroke-width="1.2"/>
+<path d="M78 58H104M78 65H96" fill="none" stroke-width="1.15"/>
+<rect x="55" y="78" width="9" height="17" rx="1" fill="#101010"/>
+<rect x="76" y="78" width="9" height="17" rx="1"/>
+<circle cx="80.5" cy="90" r="1.8" fill="#101010"/>
+<rect x="97" y="78" width="9" height="17" rx="1"/>
+<circle cx="101.5" cy="90" r="1.8" fill="#101010"/>
+</svg>

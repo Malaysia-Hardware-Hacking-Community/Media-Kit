@@ -22,6 +22,9 @@ STEPS = [
     "export_social.py --build",
     "build_guidelines.py",
     "export_designs.py --build",
+    "build_slide_library.py",
+    "build_posts.py --build",
+    "verify_library.py --render",
 ]
 INPUTS = (
     "scripts/*.py",
@@ -32,6 +35,8 @@ INPUTS = (
     "brand/typography/fonts/SHA256SUMS",
     "brand/typography/fonts/*/*",
     "templates/social/artwork/*.svg",
+    "slides/artwork/*.svg",
+    "posts/stills/*",
     "guidelines/brand-guidelines.md",
 )
 

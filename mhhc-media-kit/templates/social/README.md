@@ -23,4 +23,4 @@ PROPOSED – needs Gabe's approval. Keep the left quarter of the LinkedIn cover 
 
 The Discord banner reserves the upper 96 px at double resolution. The invite leaves the centre clear. Use only when the server already has the appropriate perk, typically Level 2 for the banner and Level 1 for invites. Both use monochrome hardware illustrations from the [website parts sheet](https://github.com/Malaysia-Hardware-Hacking-Community/org-website/blob/d4fa87395eed02effa80810a64bf5bfaa7930d1f/src/assets/pictograms/parts.svg), with [local copies](artwork/) and no logo or wording. MISSING – decision needed on a separate branded server banner.
 
-Discord icon and scheduled event dimensions remain UNVERIFIED and are omitted. The optional LinkedIn carousel is omitted. No platform upload was made.
+Discord icon and scheduled event dimensions remain UNVERIFIED and are omitted. The [website tour](../../posts/README.md) provides a six-page document carousel, individual stills and editable post sources. No platform upload was made.

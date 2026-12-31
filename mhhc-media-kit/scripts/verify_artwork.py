@@ -49,13 +49,24 @@ def read_svg(path):
                 check(c in COLORS, path, "unrecognised colour " + value)
             if ET.QName(attr).localname == "href":
                 if value.startswith("data:image/png;base64,"):
+                    check(tag == "image", path, "unexpected embedded image")
+                    if node.get("data-still"):
+                        key = node.get("data-still")
+                        check(
+                            path.is_relative_to(ROOT / "posts/website")
+                            and re.fullmatch(r"[a-z]+(?:-mobile)?", key)
+                            and node.getparent().get("id") == f"screenshot-{key}",
+                            path,
+                            "unauthorised still",
+                        )
+                        expected = ROOT / f"posts/stills/{key}.png"
+                    else:
+                        check(node.getparent().get("id") == "qr", path, "unexpected image")
+                        expected = ROOT / "assets/malaysiahardwarehacking.png"
                     check(
-                        tag == "image"
-                        and node.getparent().get("id") == "qr"
-                        and base64.b64decode(value.split(",")[1], validate=True)
-                        == (ROOT / "assets/malaysiahardwarehacking.png").read_bytes(),
+                        base64.b64decode(value.split(",")[1], validate=True) == expected.read_bytes(),
                         path,
-                        "unexpected image",
+                        "unexpected image content",
                     )
                 else:
                     check(

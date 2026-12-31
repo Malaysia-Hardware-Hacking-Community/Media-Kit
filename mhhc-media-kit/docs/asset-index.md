@@ -218,7 +218,9 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 
 ## Slides
 
-[18 layouts, sample deck and import notes](../templates/slides/README.md) · [PPTX](../templates/slides/mhhc-slides-16x9.pptx) · [PDF](../templates/slides/mhhc-slides-16x9.pdf)
+[65 layouts in each theme and individual PowerPoints](../slides/README.md) · [Dark deck](../slides/mhhc-slides-16x9-dark.pptx) · [Light deck](../slides/mhhc-slides-16x9-light.pptx) · [Dark PDF](../slides/mhhc-slides-16x9-dark.pdf) · [Light PDF](../slides/mhhc-slides-16x9-light.pdf)
+
+[18 starter layouts, sample deck and import notes](../templates/slides/README.md) · [PPTX](../templates/slides/mhhc-slides-16x9.pptx) · [PDF](../templates/slides/mhhc-slides-16x9.pdf)
 
 ## Banners
 
@@ -227,6 +229,8 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 ## Social
 
 [LinkedIn and Discord templates](../templates/social/README.md) · [Dimensions and sizes](../templates/social/sizes.csv)
+
+[Website and community posts with captions](../posts/README.md) · [Website tour PDF](../posts/website/carousel/website-tour.pdf) · [Website stills](../posts/stills/) · [Standalone images](../posts/website/singles/) · [Community posts](../posts/community/)
 
 ## Guidelines
 

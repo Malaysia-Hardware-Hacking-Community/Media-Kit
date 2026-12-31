@@ -1,0 +1,153 @@
+"""Validate the offline website capture set, editable posts and carousel PDF."""
+
+import json
+from hashlib import sha256
+from io import BytesIO
+from itertools import combinations
+from pathlib import Path
+
+import pymupdf
+from artwork import ROOT, locale_png
+from lxml import etree as ET
+from PIL import Image
+from resvg_py import svg_to_bytes
+from verify_artwork import FACES, check, read_svg, template
+
+TOUR = {
+    "01-home-black-on-paper": "home",
+    "02-library-white-on-ink": "library",
+    "03-learning-paths-white-on-ink": "roadmaps",
+    "04-signals-black-on-paper": "signals-mobile",
+    "05-languages-black-on-paper": "languages",
+    "06-community-white-on-ink": "home-mobile",
+}
+SINGLES = {
+    "home-1080x1080-black-on-paper": "home",
+    "library-1200x627-white-on-ink": "library",
+    "mobile-1080x1920-white-on-ink": "home-mobile",
+    "signals-1080x1350-white-on-ink": "signals",
+}
+COMMUNITY = {
+    "bench-notes-black-on-paper": None,
+    "show-your-build-white-on-ink": None,
+    "first-project-white-on-ink": None,
+}
+
+
+def captures(folder):
+    source = folder / "sources.json"
+    check(
+        sha256(source.read_bytes()).hexdigest()
+        == "0f2b27ab4295974106ae9f9aa05fdff68e0c95296494cb1f5770d7c4048021e6",
+        source,
+        "unreviewed website capture manifest",
+    )
+    records = json.loads(source.read_text())["stills"]
+    check(
+        len(records) == 8 and {p.name for p in folder.glob("*.png")} == {r["file"] for r in records},
+        folder,
+        "capture set",
+    )
+    for r in records:
+        file = folder / r["file"]
+        check(sha256(file.read_bytes()).hexdigest() == r["sha256"], file, "capture changed")
+        with Image.open(file) as im:
+            check(
+                im.format == "PNG" and im.size == (r["width"], r["height"]),
+                file,
+                "wrong capture dimensions",
+            )
+            im.verify()
+
+
+def text_bounds(svg, file, w, h):
+    # Render the glyphs separately so the bounds include tracking and the Michroma outline.
+    boxes = {}
+    for node in svg.findall(".//{*}text"):
+        if not node.text:
+            continue
+        body = ET.tostring(node, encoding="unicode")
+        raw = svg_to_bytes(
+            svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>',
+            font_files=FACES,
+            skip_system_fonts=True,
+            width=w // 2,
+        )
+        box = Image.open(BytesIO(raw)).getbbox()
+        check(
+            box and min(box[0], box[1], w // 2 - box[2], h // 2 - box[3]) >= 16,
+            file,
+            "cropped text " + node.get("id"),
+        )
+        boxes[node.get("id")] = pymupdf.Rect(box)
+    for img in svg.findall(".//{*}image"):
+        x, y, width, height = (float(img.get(k)) / 2 for k in ("x", "y", "width", "height"))
+        boxes["still"] = pymupdf.Rect(x, y, x + width, y + height)
+        check(boxes["still"] in pymupdf.Rect(0, 0, w / 2, h / 2), file, "clipped screenshot")
+    for (a, one), (b, two) in combinations(boxes.items(), 2):
+        check(not one.intersects(two), file, f"{a} overlaps {b}")
+
+
+def post(folder, slug, still):
+    file = folder / "src" / (slug + ".svg")
+    svg = read_svg(file)
+    template(file, svg)
+    w, h = map(int, slug.split("-")[1].split("x")) if slug in SINGLES else (1080, 1350)
+    check(svg.get("viewBox") == f"0 0 {w} {h}", file, "post dimensions")
+    check(svg.xpath('//*[@id="website"]/text()') == ["myhardwarehacking.org"], file, "website missing")
+    check(
+        svg.xpath('//*[@id="halftone"]/*') and svg.xpath('//*[local-name()="text" and @stroke]'),
+        file,
+        "texture or display type missing",
+    )
+    check(svg.xpath("//@data-still") == ([still] if still else []), file, "unexpected screenshot")
+    if slug in TOUR:
+        check(svg.xpath('//*[@id="series"]/text()') == [slug[:2] + " / 06"], file, "tour order")
+    text_bounds(svg, file, w, h)
+    png = folder / (slug + ".png")
+    check(png.stat().st_size < 5_000_000, png, "post exceeds 5 MB")
+    with Image.open(png) as image:
+        check(image.format == "PNG" and image.size == (w, h), png, "post export dimensions")
+    check(png.read_bytes() == locale_png(file, "en", w), png, "PNG does not match source")
+
+
+def validate(root):
+    posts = root / "posts"
+    captures(posts / "stills")
+    for path, items in [
+        ("website/carousel", TOUR),
+        ("website/singles", SINGLES),
+        ("community", COMMUNITY),
+    ]:
+        folder = posts / path
+        check(
+            {p.stem for p in folder.glob("*.png")}
+            == {p.stem for p in (folder / "src").glob("*.svg")}
+            == set(items),
+            folder,
+            "missing or extra post",
+        )
+        for slug, still in items.items():
+            post(folder, slug, still)
+    base = posts / "website/carousel"
+    records = json.loads((posts / "stills/sources.json").read_text())["stills"]
+    links = {Path(item["file"]).stem: item["url"] for item in records}
+    with pymupdf.open(base / "website-tour.pdf") as pdf:
+        check(len(pdf) == len(TOUR), pdf.name, "carousel length")
+        for page, slug in zip(pdf, TOUR, strict=True):
+            check(page.rect == pymupdf.Rect(0, 0, 810, 1012.5), pdf.name, "carousel aspect ratio")
+            check(
+                [a.get("uri") for a in page.get_links()] == [links[TOUR[slug]]],
+                pdf.name,
+                "wrong tour link " + slug,
+            )
+            with Image.open(base / (slug + ".png")) as image:
+                rendered = page.get_pixmap(matrix=pymupdf.Matrix(4 / 3, 4 / 3))
+                check(
+                    rendered.samples == image.convert("RGB").tobytes(), pdf.name, "page mismatch " + slug
+                )
+    return "8 website captures, 13 editable posts, 13 PNGs and six carousel PDF pages"
+
+
+if __name__ == "__main__":
+    print("PASS", validate(ROOT))

@@ -30,6 +30,8 @@ def inventory():
         "docs/naming-convention.md",
         "docs/audit.md",
         "designs/README.md",
+        "slides/README.md",
+        "posts/README.md",
         "guidelines/brand-guidelines.md",
         "brand/logo/proofs/fidelity.md",
         "brand/logo/logo-usage-specs.md",
@@ -111,7 +113,7 @@ def inventory():
 
 def vectors():
     count = 0
-    for directory in ("brand", "templates", "guidelines", "designs"):
+    for directory in ("brand", "templates", "guidelines", "designs", "slides"):
         for path in sorted((ROOT / directory).rglob("*.svg")):
             svg = read_svg(path)
             if directory in ("templates", "designs") and path.parent.name == "src":
@@ -147,6 +149,8 @@ if __name__ == "__main__":
     import verify_baseline
     import verify_brand
     import verify_deck
+    import verify_library
+    import verify_posts
 
     tests = [
         lambda: verify_baseline.validate(ROOT),
@@ -156,6 +160,8 @@ if __name__ == "__main__":
         vectors,
         print_sheets,
         lambda: verify_deck.validate(ROOT),
+        lambda: verify_library.validate(ROOT),
+        lambda: verify_posts.validate(ROOT),
         social,
         designs,
         exports,
