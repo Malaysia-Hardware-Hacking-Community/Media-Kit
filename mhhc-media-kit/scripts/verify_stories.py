@@ -21,7 +21,6 @@ STORIES = {
     "04-volume-black-on-paper": ("TURN IT UP", None, ENCODER),
     "05-sandbox-white-on-ink": ("TRY IT OUT", "workbench", "/sandbox/#build-rotary-encoder-input"),
     "06-community-black-on-paper": ("MEET MHHC", "worktable", "/"),
-    "07-you-pick-white-on-ink": ("YOU PICK.", None, "/resources/repair/salvage/"),
 }
 
 
@@ -39,7 +38,6 @@ def clearance(svg, file):
 def distribution(folder):
     names = [slug + ".png" for slug in STORIES]
     links = ["https://myhardwarehacking.org" + path for _, _, path in STORIES.values()]
-    check(len(names) == len(links) == 7, folder, "expected seven Stories and links")
     check(
         sorted(p.name for p in folder.glob("*.png", case_sensitive=False)) == names
         and all(name.startswith(f"{i:02}-") for i, name in enumerate(names, 1)),
@@ -88,16 +86,26 @@ def validate(root):
         "Story gallery order or alt text",
     )
     artwork = {drawing.stem for drawing in (folder / "artwork").glob("*.svg")}
-    check(artwork == {"mouse", "wheel", "dial", "fan", "earbuds"}, folder, "incorrect Story artwork")
+    check(artwork == {"mouse", "wheel", "dial"}, folder, "incorrect Story artwork")
     for name in sorted(artwork):
         read_svg(folder / f"artwork/{name}.svg")
     for i, (slug, (headline, still, _)) in enumerate(STORIES.items(), 1):
         svg = post(folder, slug, still, (1080, 1920))
-        check(svg.xpath('//*[@id="series"]/text()') == [f"{i:02} / 07"], slug, "wrong sequence number")
+        check(
+            svg.xpath('//*[@id="series"]/text()') == [f"{i:02} / {len(STORIES):02}"],
+            slug,
+            "wrong sequence number",
+        )
+        if i == len(STORIES):
+            check(
+                svg.xpath('//*[@id="topic"]/text()') == ["JOIN DISCORD"],
+                slug,
+                "wrong Story closing invitation",
+            )
         title = " ".join(svg.xpath('//*[starts-with(@id,"headline") and @stroke]/text()'))
         check(title == headline, slug, "wrong Story headline")
         clearance(svg, slug)
-    return "seven ordered Stories, mobile margins, linked PDF pages and matching upload ZIP"
+    return "six ordered Stories, mobile margins, linked PDF pages and matching upload ZIP"
 
 
 if __name__ == "__main__":

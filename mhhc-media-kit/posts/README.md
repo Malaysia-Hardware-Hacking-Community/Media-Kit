@@ -1,16 +1,16 @@
 # MHHC posts
 
-[Seven Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
+[Six Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
 
 Use a PNG for a single post. For the tour, share the PDF as a document or upload the six numbered PNGs in order. The editable SVGs contain the screenshots and vector artwork, so you can take one file into Inkscape. The captions below are ready to adapt.
 
-## Up or down? · Seven Stories
+## Up or down? · Six Stories
 
-How does your mouse know which way you scroll? Start with a familiar object, show what makes it work, then let viewers pick the next one. Upload the 1080 × 1920 PNGs in order from **01** to **07**.
+How does your mouse know which way you scroll? Start with a familiar object, show what makes it work, then invite viewers to join MHHC. Upload the 1080 × 1920 PNGs in order from **01** to **06**.
 
-| 01 · Ask | 03 · Explain | 07 · Invite a reply |
+| 01 · Ask | 03 · Explain | 06 · Meet MHHC |
 |---|---|---|
-| [![Up or down? How does your mouse know which way you scroll?](website/stories/01-up-or-down-white-on-ink.png)](website/stories/01-up-or-down-white-on-ink.png) | [![Signals A and B swap their order when the wheel turns the other way.](website/stories/03-signals-white-on-ink.png)](website/stories/03-signals-white-on-ink.png) | [![You pick. A handheld fan or a pair of earbuds?](website/stories/07-you-pick-white-on-ink.png)](website/stories/07-you-pick-white-on-ink.png) |
+| [![Up or down? How does your mouse know which way you scroll?](website/stories/01-up-or-down-white-on-ink.png)](website/stories/01-up-or-down-white-on-ink.png) | [![Signals A and B swap their order when the wheel turns the other way.](website/stories/03-signals-white-on-ink.png)](website/stories/03-signals-white-on-ink.png) | [![Meet MHHC. Builders gather at the Physical AI Malaysia 2026 worktable.](website/stories/06-community-black-on-paper.png)](website/stories/06-community-black-on-paper.png) |
 
 [See the full sequence with sticker links](website/stories/README.md) · [Upload ZIP](website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](website/stories/up-or-down-mhhc-stories.pdf) · [Editable Stories](website/stories/src/)
 

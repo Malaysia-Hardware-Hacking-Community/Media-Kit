@@ -149,6 +149,13 @@ class ValidationTests(unittest.TestCase):
             rebuild.checksum(original / "website-tour.pdf"),
         )
 
+    def test_story_upload_ends_with_community(self):
+        with ZipFile(ROOT / "posts/website/stories/up-or-down-mhhc-stories.zip") as archive:
+            frames = archive.namelist()
+        self.assertEqual(len(frames), 6)
+        self.assertTrue(all(name.endswith(".png") for name in frames))
+        self.assertEqual(frames[-1], "06-community-black-on-paper.png")
+
     def test_story_order(self):
         folder = self.work / "stories"
         shutil.copytree(
