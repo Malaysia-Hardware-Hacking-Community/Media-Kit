@@ -211,3 +211,7 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 ## Typography
 
 [Five families and four specimens](../brand/typography/README.md) · [Type scale](../brand/typography/type-scale.md) · [Originals and desktop fonts](../brand/typography/fonts/) · [Locale stacks](../brand/typography/typography.json)
+
+## Posters
+
+[36 sheets and editing instructions](../templates/posters/README.md) · [Printer notes](../templates/posters/PRINT-NOTES.md)

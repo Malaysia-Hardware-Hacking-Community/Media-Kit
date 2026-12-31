@@ -58,3 +58,9 @@ The [Google Fonts snapshot](https://github.com/google/fonts/tree/d50d12f162efc7b
 All five families include the SIL Open Font License, Version 1.1. Keep each copyright notice and its OFL.txt with any redistributed copy. Static instances retain the family names. The Noto Sans SC licence reserves the name “Source”, which the desktop faces do not use.
 
 The [website stylesheet](https://github.com/Malaysia-Hardware-Hacking-Community/org-website/blob/d4fa87395eed02effa80810a64bf5bfaa7930d1f/src/styles/global.css) defines the roles. [Opening.astro](https://github.com/Malaysia-Hardware-Hacking-Community/org-website/blob/d4fa87395eed02effa80810a64bf5bfaa7930d1f/src/components/Opening.astro) supplies the four sample passages. [i18n.ts](https://github.com/Malaysia-Hardware-Hacking-Community/org-website/blob/d4fa87395eed02effa80810a64bf5bfaa7930d1f/src/lib/i18n.ts) supplies the language names.
+
+## Match the Canva lettering
+
+The existing stacked logo is the reference for the extra-bold appearance. Keep the logo intact. For Latin campaign titles, the kit uses editable Michroma Regular with a matching fill and stroke. The [upstream Michroma files](https://github.com/google/fonts/tree/main/ofl/michroma) provide weight 400 only.
+
+PROPOSED – needs Gabe's approval. On the first H, the corrected 2048 px reference shows a 64 px stem and a 281 px cap at alpha 128. In the font these measure 192 and 1536 units on a 2048-unit em. A centred stroke of 0.099 em gives a stem-to-cap ratio of 0.227, close to 64/281. Add 0.045 em of tracking. This approximates the exported artwork. The original Canva settings are unknown. Use Michroma for Latin lettering only. For translated headings choose the local display family and remove the stroke.
