@@ -215,3 +215,7 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 ## Posters
 
 [36 sheets and editing instructions](../templates/posters/README.md) · [Printer notes](../templates/posters/PRINT-NOTES.md)
+
+## Slides
+
+[18 layouts, sample deck and import notes](../templates/slides/README.md) · [PPTX](../templates/slides/mhhc-slides-16x9.pptx) · [PDF](../templates/slides/mhhc-slides-16x9.pdf)
