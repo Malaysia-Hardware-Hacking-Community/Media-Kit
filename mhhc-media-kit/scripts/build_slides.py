@@ -1,21 +1,24 @@
 """Build the MHHC 16:9 master, editable samples, and previews."""
-from io import BytesIO
+
 import json
 import os
+import subprocess
+from io import BytesIO
 from pathlib import Path
 from shutil import copyfile
-import subprocess
 from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+import pikepdf
 from lxml import etree as ET
 from PIL import Image
-import pikepdf
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE, PP_PLACEHOLDER as PH
-from pptx.opc.constants import CONTENT_TYPE as CT, RELATIONSHIP_TYPE as RT
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import PP_PLACEHOLDER as PH
+from pptx.opc.constants import CONTENT_TYPE as CT
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.opc.packuri import PackURI
 from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
@@ -61,20 +64,19 @@ LAYOUTS = {
         ("body", "[CAPTION]", 660, 229, 252, 192),
         ("label", "[CREDIT]", 660, 455, 252, 37),
     ],
-    "Agenda": [TITLE] + [
-        ("item", f"[TOPIC {n+1}]", 149, 193 + 79*n, 763, 57) for n in range(4)
-    ],
+    "Agenda": [TITLE] + [("item", f"[TOPIC {n + 1}]", 149, 193 + 79 * n, 763, 57) for n in range(4)],
     "Quote": [
         ("title", "[QUOTATION]", 48, 195, 864, 219),
         ("label", "[ATTRIBUTION]", 48, 464, 864, 35),
     ],
     "Code or terminal": [
-        TITLE, ("code", "[CODE OR COMMAND]", 72, 199, 816, 150),
+        TITLE,
+        ("code", "[CODE OR COMMAND]", 72, 199, 816, 150),
         ("output", "[OUTPUT]", 72, 379, 816, 101),
     ],
     "Closing and contact": [
         ("title", "[CONTACT]", 48, 181, 864, 80),
-        *[("url", url, 224, 286 + 44*n, 688, 36) for n, url in enumerate(CONTACTS.values())],
+        *[("url", url, 224, 286 + 44 * n, 688, 36) for n, url in enumerate(CONTACTS.values())],
     ],
 }
 ARCHIVO = "Archivo"
@@ -101,12 +103,12 @@ def style(shape, role, text, palette):
     face, size, tone = STYLES[role]
     align = "r" if role in ("date", "brand") else "l"
     bold = int(role in ("title", "heading", "quote"))
-    tracking = -round(size*3) if bold else 0
-    tx = parse_xml(f"""<p:txBody {nsdecls('p', 'a')}>
+    tracking = -round(size * 3) if bold else 0
+    tx = parse_xml(f"""<p:txBody {nsdecls("p", "a")}>
       <a:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" wrap="square"><a:noAutofit/></a:bodyPr>
       <a:lstStyle><a:lvl1pPr marL="0" indent="0" algn="{align}">
         <a:spcBef><a:spcPts val="0"/></a:spcBef><a:buNone/>
-        <a:defRPr sz="{size*100}" b="{bold}" spc="{tracking}">
+        <a:defRPr sz="{size * 100}" b="{bold}" spc="{tracking}">
           <a:solidFill><a:srgbClr val="{palette[tone]}"/></a:solidFill>
           <a:latin typeface="{face}"/><a:ea typeface="Noto Sans SC"/><a:cs typeface="Noto Sans Tamil"/>
         </a:defRPr>
@@ -119,17 +121,23 @@ def style(shape, role, text, palette):
 def create_layout(master, name, mode, colors):
     number = len(master.slide_layouts) + 1
     part = SlideLayoutPart(
-        PackURI(f"/ppt/slideLayouts/slideLayout{number}.xml"), CT.PML_SLIDE_LAYOUT,
-        master.part.package, parse_xml(f"""<p:sldLayout {nsdecls('a', 'r', 'p')} type="cust" preserve="1">
+        PackURI(f"/ppt/slideLayouts/slideLayout{number}.xml"),
+        CT.PML_SLIDE_LAYOUT,
+        master.part.package,
+        parse_xml(f"""<p:sldLayout {nsdecls("a", "r", "p")} type="cust" preserve="1">
           <p:cSld><p:spTree>
             <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
             <p:grpSpPr/>
           </p:spTree></p:cSld>
-        </p:sldLayout>"""))
+        </p:sldLayout>"""),
+    )
     part.relate_to(master.part, RT.SLIDE_MASTER)
     rel = master.part.relate_to(part, RT.SLIDE_LAYOUT)
-    ET.SubElement(master._element.sldLayoutIdLst, qn("p:sldLayoutId"),
-                  {"id": str(2147483648 + number), qn("r:id"): rel})
+    ET.SubElement(
+        master._element.sldLayoutIdLst,
+        qn("p:sldLayoutId"),
+        {"id": str(2147483648 + number), qn("r:id"): rel},
+    )
     layout = part.slide_layout
     layout.name = f"{mode.title()} / {name}"
     if mode == "dark":
@@ -172,8 +180,8 @@ def create_layout(master, name, mode, colors):
         label("label", "[IMAGE]", 300, 290, 120)
     if name == "Agenda":
         for n in range(4):
-            label("label", f"{n+1:02}", 48, 202 + n*79, 90)
-            block(48, 178 + n*79)
+            label("label", f"{n + 1:02}", 48, 202 + n * 79, 90)
+            block(48, 178 + n * 79)
     if name == "Quote":
         label("quote", "“", 44, 81, 165, 130)
         block(48, 434)
@@ -182,16 +190,22 @@ def create_layout(master, name, mode, colors):
         block(72, 358, 816)
     if name == "Closing and contact":
         for n, channel in enumerate(CONTACTS):
-            label("label", channel, 48, 286 + n*44, 169)
-            block(48, 273 + n*44)
+            label("label", channel, 48, 286 + n * 44, 169)
+            block(48, 273 + n * 44)
 
     fields = LAYOUTS[name]
     if name not in ("Title slide", "Closing and contact"):
         fields = [*fields, ("label", "[SECTION]", 48, 30, 618, 32)]
     for idx, (role, text, x, y, w, h) in enumerate(fields):
-        kind = PH.TITLE if idx == 0 else {
-            "subtitle": PH.SUBTITLE, "picture": PH.PICTURE, "content": PH.OBJECT,
-        }.get(role, PH.BODY)
+        kind = (
+            PH.TITLE
+            if idx == 0
+            else {
+                "subtitle": PH.SUBTITLE,
+                "picture": PH.PICTURE,
+                "content": PH.OBJECT,
+            }.get(role, PH.BODY)
+        )
         tree = shapes._spTree
         ph_name = f"Contact {idx}" if role == "url" else text
         tree.add_placeholder(tree._next_shape_id, ph_name, kind, "horz", "full", idx)
@@ -228,8 +242,10 @@ def sample(prs, layout, lang=None):
 
 def presentation():
     data = json.loads((ROOT / "brand/color/tokens.json").read_text())
-    palette = {key: {k: v["$value"]["hex"][1:].upper() for k, v in data[key].items()}
-               for key in ("light", "dark")}
+    palette = {
+        key: {k: v["$value"]["hex"][1:].upper() for k, v in data[key].items()}
+        for key in ("light", "dark")
+    }
     prs = Presentation()
     prs.slide_width, prs.slide_height = Pt(960), Pt(540)
     prs._element.sldSz.set("type", "screen16x9")
@@ -254,9 +270,20 @@ def presentation():
     scheme = theme.find(".//" + qn("a:clrScheme"))
     theme.set("name", "MHHC")
     scheme.set("name", "MHHC")
-    values = [light["ink"], light["paper"], dark["soft"], dark["ink"],
-              light["dim"], dark["dim"], light["rule"], dark["rule"],
-              light["soft"], dark["soft"], light["ink"], light["dim"]]
+    values = [
+        light["ink"],
+        light["paper"],
+        dark["soft"],
+        dark["ink"],
+        light["dim"],
+        dark["dim"],
+        light["rule"],
+        dark["rule"],
+        light["soft"],
+        dark["soft"],
+        light["ink"],
+        light["dim"],
+    ]
     for color, value in zip(scheme, values, strict=True):
         color.clear()
         ET.SubElement(color, qn("a:srgbClr"), val=value)
@@ -282,12 +309,24 @@ def build(tmp):
     fonts = ROOT / "brand/typography/fonts"
     config = tmp / "fonts.conf"
     config.write_text(f"""<fontconfig>
-        <dir>{escape(str(fonts / 'static'))}</dir><dir>{escape(str(fonts / 'michroma'))}</dir>
-        <cachedir>{escape(str(tmp / 'cache'))}</cachedir>
+        <dir>{escape(str(fonts / "static"))}</dir><dir>{escape(str(fonts / "michroma"))}</dir>
+        <cachedir>{escape(str(tmp / "cache"))}</cachedir>
     </fontconfig>""")
     env = dict(os.environ, FONTCONFIG_FILE=str(config), SAL_DISABLE_OPENCL="1", TZ="UTC")
-    subprocess.run(["soffice", "-env:UserInstallation=" + (tmp / "profile").as_uri(), "--headless",
-                    "--convert-to", "pdf:impress_pdf_Export", "--outdir", tmp, source], check=True, env=env)
+    subprocess.run(
+        [
+            "soffice",
+            "-env:UserInstallation=" + (tmp / "profile").as_uri(),
+            "--headless",
+            "--convert-to",
+            "pdf:impress_pdf_Export",
+            "--outdir",
+            tmp,
+            source,
+        ],
+        check=True,
+        env=env,
+    )
     preview = OUT / "previews"
     preview.mkdir(exist_ok=True, parents=True)
     pdf_path = OUT / (STEM + ".pdf")
@@ -302,8 +341,10 @@ def build(tmp):
             if key in record:
                 del record[key]
         pdf.save(pdf_path, deterministic_id=True)
-    subprocess.run(["pdftoppm", "-png", "-scale-to-x", "1280", "-scale-to-y", "720",
-                    pdf_path, preview / "slide"], check=True)
+    subprocess.run(
+        ["pdftoppm", "-png", "-scale-to-x", "1280", "-scale-to-y", "720", pdf_path, preview / "slide"],
+        check=True,
+    )
     thumbnail = BytesIO()
     with Image.open(preview / "slide-01.png") as cover:
         cover.thumbnail((320, 180))
@@ -315,9 +356,11 @@ def build(tmp):
             if entry == "docProps/thumbnail.jpeg":
                 data = thumbnail.getvalue()
             elif entry == "docProps/app.xml":
-                data = (f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-                        f'<Application>python-pptx</Application><PresentationFormat>16:9</PresentationFormat>'
-                        f'<Slides>{len(prs.slides)}</Slides></Properties>').encode()
+                data = (
+                    f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
+                    f"<Application>python-pptx</Application><PresentationFormat>16:9</PresentationFormat>"
+                    f"<Slides>{len(prs.slides)}</Slides></Properties>"
+                ).encode()
             target.writestr(ZipInfo(entry), data, compress_type=ZIP_DEFLATED)
     copyfile(deck, OUT / (STEM + "-google-slides.pptx"))
     result = Presentation(deck)

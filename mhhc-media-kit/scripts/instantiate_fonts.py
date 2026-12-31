@@ -1,4 +1,5 @@
 """Build desktop fonts from the pinned Google Fonts originals."""
+
 import hashlib
 import json
 import shutil
@@ -17,9 +18,13 @@ def name_instance(font, family, weight):
     postscript = family.replace(" ", "") + "-" + style
     names = font["name"]
     fields = {
-        1: desktop, 2: "Bold" if weight == 700 else "Regular",
+        1: desktop,
+        2: "Bold" if weight == 700 else "Regular",
         3: f"{names.getDebugName(5)};MHHC;{postscript}",
-        4: f"{family} {style}", 6: postscript, 16: family, 17: style,
+        4: f"{family} {style}",
+        6: postscript,
+        16: family,
+        17: style,
     }
     names.removeNames(nameID=25)
     for key, value in fields.items():
@@ -31,11 +36,17 @@ def name_instance(font, family, weight):
 
 
 def main():
-    originals = {p.relative_to(FONTS).as_posix() for p in FONTS.glob("*/*")
-                 if p.suffix == ".ttf" or p.name == "OFL.txt"}
+    originals = {
+        p.relative_to(FONTS).as_posix()
+        for p in FONTS.glob("*/*")
+        if p.suffix == ".ttf" or p.name == "OFL.txt"
+    }
     for row in (FONTS / "SHA256SUMS").read_text().splitlines():
         digest, filename = row.split("  ")
-        if filename not in originals or hashlib.sha256((FONTS / filename).read_bytes()).hexdigest() != digest:
+        if (
+            filename not in originals
+            or hashlib.sha256((FONTS / filename).read_bytes()).hexdigest() != digest
+        ):
             raise ValueError(f"Missing, changed or duplicate original: {filename}")
         originals.remove(filename)
     if originals:
