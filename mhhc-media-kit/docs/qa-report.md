@@ -28,7 +28,8 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 
 - The A3 poster uses the new vector lockup and the original QR at 620 ppi. The TrimBox is 297 × 420 mm on a 303 × 426 mm page. Seven scans cover the two print PDFs, full preview, trimmed PNG, overview and the first two pages of the review PDF.
 - Both roll-ups use the stacked MHHC® master and `myhardwarehacking.org`. All four print PDFs have zero raster images. The source files contain no QR group. No code was detected in the four PDFs, two PNGs or two review pages. Poppler independently rendered the outlined sheets with the same scan results.
-- The ten regression tests include invalid copy, the wrong QR policy, changed letter spacing, a missing TrimBox and a damaged palette. A separate end-to-end repair trial restored a missing sharing image and a changed bunting PDF in a disposable copy. The backup retained the changed bytes.
+- The eleven regression tests include altered copy, a valid QR inserted on a bunting, changed letter spacing, a missing TrimBox, a damaged palette and a missing font dependency. A separate end-to-end repair trial restored a missing sharing image and a changed bunting PDF in a disposable copy. The backup retained the changed bytes.
+- The [GitHub review gallery](https://github.com/Malaysia-Hardware-Hacking-Community/Media-Kit/tree/media-kit/hackdev-2027/mhhc-media-kit/designs) returned HTTP 200. The downloaded overview, review PDF, sharing PNG and two bunting previews matched the reviewed bytes at commit `15934b6`.
 
 ## Reproduction
 
@@ -57,6 +58,7 @@ The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](htt
 - Medium. Parallel Inkscape jobs failed on the shared desktop bus. Each headless process now runs without that bus. One thread renders the PDF previews. A clean build reproduced all 497 kit files.
 - Medium. At 0.045 em tracking the extra-bold E and V touched. The final proof uses 0.10 em across Latin campaign titles. The validator checks the ink gaps between all seven HACKDEV letters and all eleven CONVERGENCE letters in both outlined event sheets.
 - Medium. The initial poster TrimBox included bleed. The exporter now derives it from the trim guide and checks four page boxes on each PDF.
+- Medium. A clean install without uharfbuzz packed the GPOS and GSUB tables differently in all eleven desktop fonts. The build now pins uharfbuzz 0.57.0 and explicitly requires the HarfBuzz repacker. The artwork and reviewed hashes were unchanged.
 - Low. Random names for the placed PDF pages changed otherwise identical proofs. Stable resource names fixed repeatability without changing the rendered overview.
 - Medium. The locale preview renderer needed explicit 96 dpi for millimetres. The brand checker now tests Chinese and Tamil coverage directly. The Discord background was moved clear of the top overlay.
 - Low. LibreOffice emitted tagging diagnostics on both the sample and a stock deck. PDF syntax, visible content and links passed. Accessibility tagging was not certified.

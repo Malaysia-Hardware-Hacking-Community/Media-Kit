@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables.otBase import USE_HARFBUZZ_REPACKER
 from fontTools.varLib.instancer import instantiateVariableFont
 
 TYPE = Path(__file__).resolve().parents[1] / "brand/typography"
@@ -69,6 +70,7 @@ def main():
         shutil.copyfile(folder / "OFL.txt", target / "OFL.txt")
         for weight in spec["static"]:
             font = TTFont(folder / spec["file"], recalcTimestamp=False)
+            font.cfg[USE_HARFBUZZ_REPACKER] = True
             axes = {"wght": weight}
             if "wdth" in spec:
                 axes["wdth"] = spec["wdth"]

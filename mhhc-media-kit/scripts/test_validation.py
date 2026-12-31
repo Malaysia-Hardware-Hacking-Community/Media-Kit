@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import instantiate_fonts
 import pikepdf
 import rebuild
 import verify_brand
@@ -35,6 +36,17 @@ class ValidationTests(unittest.TestCase):
         shutil.copytree(ROOT / "templates/slides", staged)
         with self.assertRaises(FileNotFoundError):
             verify_deck.validate(self.work)
+
+    def test_no_fallback_font_packing(self):
+        shutil.copytree(
+            instantiate_fonts.FONTS, self.work / "fonts", ignore=shutil.ignore_patterns("static")
+        )
+        with (
+            patch.object(instantiate_fonts, "FONTS", self.work / "fonts"),
+            patch("fontTools.ttLib.tables.otBase.have_uharfbuzz", False),
+            self.assertRaisesRegex(ImportError, "uharfbuzz"),
+        ):
+            instantiate_fonts.main()
 
     def test_token_substitution_and_missing_contrast(self):
         folder = self.work / "brand/color"

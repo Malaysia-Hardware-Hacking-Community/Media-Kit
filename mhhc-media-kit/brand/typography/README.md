@@ -45,7 +45,7 @@ python3 scripts/instantiate_fonts.py
 python3 scripts/export_specimens.py
 ```
 
-The build uses fontTools 4.69.1 and resvg-py 0.6.0. The font script checks the source hashes and licence text before instancing. The specimen script checks character coverage, then renders only with the bundled faces. The SVGs keep live text. Use the PNGs to compare line breaks and glyph shapes after installation.
+The build uses fontTools 4.69.1, uharfbuzz 0.57.0 and resvg-py 0.6.0. The font script checks the source hashes and licence text before instancing. It requires HarfBuzz to pack the OpenType layout tables consistently. The specimen script checks character coverage, then renders only with the bundled faces. The SVGs keep live text. Use the PNGs to compare line breaks and glyph shapes after installation.
 
 All width axes use `wdth=100`. Noto Sans SC has no width axis. Martian Mono's original default is 112.5. At width 100, all 224 shared glyph advances at weight 400 matched the site's pinned Fontsource 5.3.1 Latin file. Only six matched at 112.5. A side-by-side comparison with the site's web fonts also confirmed the proportions of the five families.
 
