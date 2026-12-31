@@ -10,7 +10,7 @@ How does your mouse know which way you scroll? Follow the wheel to the MHHC Sand
 [<img src="posts/website/stories/01-up-or-down-white-on-ink.png" width="202" alt="01. A mouse and two arrows. Up or down?">](posts/website/stories/README.md)
 [<img src="posts/website/stories/02-encoder-black-on-paper.png" width="202" alt="02. The wheel turns an encoder.">](posts/website/stories/README.md)
 [<img src="posts/website/stories/05-sandbox-white-on-ink.png" width="202" alt="05. A rotary encoder on the MHHC Sandbox workbench.">](posts/website/stories/README.md)
-[<img src="posts/website/stories/06-community-black-on-paper.png" width="202" alt="06. Meet MHHC at a worktable at Physical AI Malaysia 2026.">](posts/website/stories/README.md)
+[<img src="posts/website/stories/06-community-black-on-paper.png" width="202" alt="06. Meet MHHC at CyberDSA 2026, Booth 6041.">](posts/website/stories/README.md)
 
 [View all six in order](posts/website/stories/README.md) · [Upload ZIP](posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](posts/website/stories/up-or-down-mhhc-stories.pdf)
 

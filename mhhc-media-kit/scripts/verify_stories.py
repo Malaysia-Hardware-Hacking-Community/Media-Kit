@@ -20,7 +20,7 @@ STORIES = {
     "03-signals-white-on-ink": ("A OR B?", None, ENCODER),
     "04-volume-black-on-paper": ("TURN IT UP", None, ENCODER),
     "05-sandbox-white-on-ink": ("TRY IT OUT", "workbench", "/sandbox/#build-rotary-encoder-input"),
-    "06-community-black-on-paper": ("MEET MHHC", "worktable", "/"),
+    "06-community-black-on-paper": ("MEET MHHC", "booth", "/"),
 }
 
 

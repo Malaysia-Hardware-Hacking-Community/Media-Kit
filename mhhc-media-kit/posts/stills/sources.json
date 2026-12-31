@@ -2,7 +2,7 @@
   "origin": "https://myhardwarehacking.org",
   "capturedOn": "2026-12-31",
   "revision": null,
-  "provenance": "Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu. Story details show the 3D encoder bench and the Physical AI worktable card.",
+  "provenance": "Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu. Story details show the 3D encoder bench and the CyberDSA 2026 booth card.",
   "limits": "The live site can change. Its deployed Git revision is unknown. Counts and event listings reflect the capture date. Browser builds and installed math fonts can affect recaptures. Keep the original page photos in context.",
   "browser": "Chromium 159.0.8154.6",
   "playwright": "1.66.1",
@@ -144,20 +144,20 @@
       "sha256": "b56f5041878a8a4093b50b2f2ab9fc5da4eb56e1486b84f5ba5ac1fe9f1183c3"
     },
     {
-      "file": "worktable.png",
-      "label": "Builders at Physical AI Malaysia 2026",
+      "file": "booth.png",
+      "label": "MHHC at CyberDSA 2026 · Booth 6041",
       "url": "https://myhardwarehacking.org/",
-      "width": 1191,
-      "height": 954,
+      "width": 1113,
+      "height": 894,
       "viewport": {
-        "width": 1400,
-        "height": 1000
+        "width": 680,
+        "height": 916
       },
       "deviceScaleFactor": 3,
       "mobile": false,
-      "selector": "a.worktable",
+      "selector": "a.people.selfie[href=\"/events/cyberdsa-2026/\"]",
       "title": "Malaysia Hardware Hacking Community (MHHC)",
-      "sha256": "43cdc10a5a55a95b4bf9c3708d97986048193e1c4d14d630c6c152970a038c8c"
+      "sha256": "f4df530786a459e421a5deb5b1ab7ce7659c40e7e03b84ce40e248e8d6043725"
     }
   ]
 }

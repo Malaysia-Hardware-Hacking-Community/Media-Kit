@@ -38,7 +38,7 @@ def captures(folder):
     source = folder / "sources.json"
     check(
         sha256(source.read_bytes()).hexdigest()
-        == "95c2d03e9dbb9a00d0d5782587d099e3f0016720489ff803218bce69d89f5e6d",
+        == "8171dc02c7141c317a47ca35e03f18d9f8164afe084c4f97a3f18ade41835f32",
         source,
         "unreviewed website capture manifest",
     )
