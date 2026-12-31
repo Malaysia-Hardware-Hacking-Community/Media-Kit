@@ -2,7 +2,7 @@
   "origin": "https://myhardwarehacking.org",
   "capturedOn": "2026-12-31",
   "revision": null,
-  "provenance": "Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu.",
+  "provenance": "Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu. Story details show the 3D encoder bench and the Physical AI worktable card.",
   "limits": "The live site can change. Its deployed Git revision is unknown. Counts and event listings reflect the capture date. Browser builds and installed math fonts can affect recaptures. Keep the original page photos in context.",
   "browser": "Chromium 159.0.8154.6",
   "playwright": "1.66.1",
@@ -126,6 +126,38 @@
       "mobile": true,
       "title": "Signals, sampling and control · MHHC",
       "sha256": "a8d19cf68e6173c74391e1dfa6a8425f7e57f4cd56009eb9cad3a6ea103bd5bc"
+    },
+    {
+      "file": "workbench.png",
+      "label": "Rotary encoder build in the MHHC Sandbox",
+      "url": "https://myhardwarehacking.org/sandbox/#build-rotary-encoder-input",
+      "width": 1266,
+      "height": 942,
+      "viewport": {
+        "width": 460,
+        "height": 750
+      },
+      "deviceScaleFactor": 3,
+      "mobile": true,
+      "selector": "canvas.mujoco-canvas",
+      "title": "Sandbox · MHHC",
+      "sha256": "b56f5041878a8a4093b50b2f2ab9fc5da4eb56e1486b84f5ba5ac1fe9f1183c3"
+    },
+    {
+      "file": "worktable.png",
+      "label": "Builders at Physical AI Malaysia 2026",
+      "url": "https://myhardwarehacking.org/",
+      "width": 1191,
+      "height": 954,
+      "viewport": {
+        "width": 1400,
+        "height": 1000
+      },
+      "deviceScaleFactor": 3,
+      "mobile": false,
+      "selector": "a.worktable",
+      "title": "Malaysia Hardware Hacking Community (MHHC)",
+      "sha256": "43cdc10a5a55a95b4bf9c3708d97986048193e1c4d14d630c6c152970a038c8c"
     }
   ]
 }

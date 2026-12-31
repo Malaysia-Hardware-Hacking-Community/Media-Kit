@@ -246,14 +246,18 @@ def tour_pdf():
     records = json.loads((POSTS / "stills/sources.json").read_text())["stills"]
     urls = {Path(record["file"]).stem: record["url"] for record in records}
     order = ("home", "library", "roadmaps", "signals-mobile", "languages", "home-mobile")
+    linked_pdf(TOUR / "website-tour.pdf", "MHHC online", 1012.5, [urls[key] for key in order])
+
+
+def linked_pdf(path, title, height, urls):
     with pymupdf.open() as doc:
-        for png, source in zip(sorted(TOUR.glob("*.png")), order, strict=True):
-            page = doc.new_page(width=810, height=1012.5)
+        for png, url in zip(sorted(path.parent.glob("*.png")), urls, strict=True):
+            page = doc.new_page(width=810, height=height)
             page.insert_image(page.rect, stream=png.read_bytes())
             stable_resources(page)
-            page.insert_link({"kind": pymupdf.LINK_URI, "from": page.rect, "uri": urls[source]})
-        doc.set_metadata({"title": "MHHC online", "author": "Malaysia Hardware Hacking Community"})
-        doc.save(TOUR / "website-tour.pdf", garbage=4, deflate=True, no_new_id=True)
+            page.insert_link({"kind": pymupdf.LINK_URI, "from": page.rect, "uri": url})
+        doc.set_metadata({"title": title, "author": "Malaysia Hardware Hacking Community"})
+        doc.save(path, garbage=4, deflate=True, no_new_id=True)
 
 
 if __name__ == "__main__":

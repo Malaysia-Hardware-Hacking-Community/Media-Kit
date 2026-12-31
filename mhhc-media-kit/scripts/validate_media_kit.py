@@ -33,6 +33,7 @@ def inventory():
         "slides/README.md",
         "slides/hackdev-ble-ctf/README.md",
         "posts/README.md",
+        "posts/website/stories/README.md",
         "guidelines/brand-guidelines.md",
         "brand/logo/proofs/fidelity.md",
         "brand/logo/logo-usage-specs.md",
@@ -153,6 +154,7 @@ if __name__ == "__main__":
     import verify_deck
     import verify_library
     import verify_posts
+    import verify_stories
 
     tests = [
         lambda: verify_baseline.validate(ROOT),
@@ -165,6 +167,7 @@ if __name__ == "__main__":
         lambda: verify_library.validate(ROOT),
         lambda: verify_briefing.validate(ROOT),
         lambda: verify_posts.validate(ROOT),
+        lambda: verify_stories.validate(ROOT),
         social,
         designs,
         exports,

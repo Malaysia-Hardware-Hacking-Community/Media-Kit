@@ -17,6 +17,7 @@ import verify_briefing
 import verify_deck
 import verify_library
 import verify_posts
+import verify_stories
 from artwork import ROOT
 from PIL import Image
 from pptx import Presentation
@@ -147,6 +148,39 @@ class ValidationTests(unittest.TestCase):
             rebuild.checksum(self.work / "website-tour.pdf"),
             rebuild.checksum(original / "website-tour.pdf"),
         )
+
+    def test_story_order(self):
+        folder = self.work / "stories"
+        shutil.copytree(
+            ROOT / "posts/website/stories", folder, ignore=shutil.ignore_patterns("src", "artwork")
+        )
+        pngs = sorted(folder.glob("*.png"))
+        with ZipFile(next(folder.glob("*.zip")), "w") as archive:
+            for png in reversed(pngs):
+                archive.write(png, png.name)
+        with self.assertRaisesRegex(ValueError, "incorrect ZIP contents or order"):
+            verify_stories.distribution(folder)
+
+    def test_story_sandbox_link(self):
+        folder = self.work / "stories"
+        shutil.copytree(
+            ROOT / "posts/website/stories", folder, ignore=shutil.ignore_patterns("src", "artwork")
+        )
+        with pymupdf.open(next(folder.glob("*.pdf"))) as doc:
+            page = doc[4]
+            link = page.get_links()[0]
+            link["uri"] = "https://myhardwarehacking.org/"
+            page.update_link(link)
+            doc.saveIncr()
+        with self.assertRaisesRegex(ValueError, "wrong full-page link 05"):
+            verify_stories.distribution(folder)
+
+    def test_story_control_clearance(self):
+        path = next((ROOT / "posts/website/stories/src").glob("01-*.svg"))
+        svg = read_svg(path)
+        svg.find('.//*[@id="website"]').set("y", "1770")
+        with self.assertRaisesRegex(ValueError, "Story controls"):
+            verify_stories.clearance(svg, path)
 
     def test_no_fallback_font_packing(self):
         shutil.copytree(

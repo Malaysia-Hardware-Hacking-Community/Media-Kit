@@ -33,6 +33,21 @@ const views = [
   };
 });
 
+views.push(
+  {
+    file: 'workbench.png', label: 'Rotary encoder build in the MHHC Sandbox',
+    url: origin + '/sandbox/#build-rotary-encoder-input', width: 1266, height: 942,
+    viewport: { width: 460, height: 750 }, deviceScaleFactor: 3, mobile: true,
+    selector: 'canvas.mujoco-canvas',
+  },
+  {
+    file: 'worktable.png', label: 'Builders at Physical AI Malaysia 2026',
+    url: origin + '/', width: 1191, height: 954,
+    viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 3, mobile: false,
+    selector: 'a.worktable',
+  },
+);
+
 function digest(png, view) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', view.file);
   assert.equal(png.readUInt32BE(16), view.width, view.file + ' width');
@@ -59,7 +74,13 @@ async function capture(browser, view) {
     const title = await page.title();
     assert.match(title, /MHHC|Malaysia Hardware Hacking Community/);
     await page.evaluate(() => document.fonts.ready);
-    if (url === origin + pwm) {
+    const target = view.selector ? page.locator(view.selector) : page;
+    if (view.file === 'workbench.png') {
+      await page.getByText(/Turn .* on a 20-cycle encoder/).first().waitFor();
+      await page.getByRole('button', { name: '3D view', exact: true }).click();
+      await target.waitFor();
+      await page.getByRole('button', { name: 'Fit all', exact: true }).click();
+    } else if (url === origin + pwm) {
       // Missing MathML glyphs appeared as identical boxes in minimal Linux images.
       const math = await page.evaluate(() => {
         const ctx = new OffscreenCanvas(1, 1).getContext('2d');
@@ -90,7 +111,8 @@ async function capture(browser, view) {
     for (const family of ['Michroma', 'Archivo', 'Martian Mono']) {
       assert(fonts.includes(family), view.file + ' missing ' + family);
     }
-    const png = await page.screenshot({ animations: 'disabled' });
+    if (view.selector) await target.scrollIntoViewIfNeeded();
+    const png = await target.screenshot({ animations: 'disabled' });
     const sha256 = digest(png, view);
     console.log(view.file, sha256);
     return { png, record: { ...view, title, sha256 } };
@@ -114,7 +136,7 @@ async function refresh() {
     for (const view of views) captures.push(await capture(browser, view));
     const sources = {
       origin, capturedOn: new Date().toISOString().slice(0, 10), revision: null,
-      provenance: 'Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu.',
+      provenance: 'Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu. Story details show the 3D encoder bench and the Physical AI worktable card.',
       limits: 'The live site can change. Its deployed Git revision is unknown. Counts and event listings reflect the capture date. Browser builds and installed math fonts can affect recaptures. Keep the original page photos in context.',
       browser: 'Chromium ' + browser.version(), playwright: require('playwright/package.json').version,
       stills: captures.map(item => item.record),
