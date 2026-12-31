@@ -23,6 +23,7 @@ STEPS = [
     "build_guidelines.py",
     "export_designs.py --build",
     "build_slide_library.py",
+    "build_briefing.py",
     "build_posts.py --build",
     "verify_library.py --render",
 ]
@@ -36,6 +37,7 @@ INPUTS = (
     "brand/typography/fonts/*/*",
     "templates/social/artwork/*.svg",
     "slides/artwork/*.svg",
+    "slides/hackdev-ble-ctf/artwork/*.png",
     "posts/stills/*",
     "guidelines/brand-guidelines.md",
 )

@@ -69,6 +69,9 @@ def actions(prs):
             if link.action == PP_ACTION.NAMED_SLIDE:
                 dest = pages[link.target_slide.slide_id]
             elif link.action == PP_ACTION.HYPERLINK:
+                # Impress already exports the link for a picture placeholder.
+                if shape.element.tag == qn("p:pic"):
+                    continue
                 dest = link.hyperlink.address
             else:
                 continue

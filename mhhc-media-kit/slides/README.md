@@ -1,5 +1,7 @@
 # MHHC PowerPoint slides
 
+[HackDev BLE CTF player briefing](hackdev-ble-ctf/README.md) · [PowerPoint with speaker notes](hackdev-ble-ctf/hackdev-ble-ctf-briefing.pptx) · [Presentation PDF](hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf)
+
 Choose a 16∶9 deck with 65 named PowerPoint layouts. Open the PDF for a quick look in a browser.
 
 | Theme | Edit in PowerPoint | View all slides | Individual files |

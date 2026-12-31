@@ -14,6 +14,12 @@ Browse [65 layouts in both themes](slides/README.md#pick-a-layout) or preview th
 
 ## HackDev Convergence · 30 January 2027
 
+[BLE CTF player briefing](slides/hackdev-ble-ctf/README.md) · [PowerPoint with speaker notes](slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pptx) · [Presentation PDF](slides/hackdev-ble-ctf/hackdev-ble-ctf-briefing.pdf)
+
+| [Briefing](slides/hackdev-ble-ctf/README.md) | [Starting points](slides/hackdev-ble-ctf/previews/slide-07.png) | [Competition rules](slides/hackdev-ble-ctf/previews/slide-08.png) |
+|---|---|---|
+| [![HackDev BLE CTF cover](slides/hackdev-ble-ctf/previews/slide-01.png)](slides/hackdev-ble-ctf/README.md) | [![Dynamic scores for Easy, Medium and Hard](slides/hackdev-ble-ctf/previews/slide-07.png)](slides/hackdev-ble-ctf/previews/slide-07.png) | [![No AI or write-ups. Any breach means immediate disqualification](slides/hackdev-ble-ctf/previews/slide-08.png)](slides/hackdev-ble-ctf/previews/slide-08.png) |
+
 [![A3 HackDev poster, event bunting and reusable MHHC bunting](designs/previews/overview.png)](designs/previews/overview.png)
 
 [Zoomable proof PDF](designs/review.pdf) · [Poster](designs/previews/mhhc-poster-a3-hackdev-white-on-ink-share.png) · [HackDev bunting](designs/previews/mhhc-rollup-2131x5962pt-hackdev-white-on-ink.png) · [MHHC bunting](designs/previews/mhhc-rollup-2131x5962pt-community-white-on-ink.png) · [Print files and editable sources](designs/README.md)
@@ -22,7 +28,7 @@ Browse [65 layouts in both themes](slides/README.md#pick-a-layout) or preview th
 
 Start with the [asset index](docs/asset-index.md). The [audit](docs/audit.md) records the 53 original files at commit `47add2a`. The [naming convention](docs/naming-convention.md) applies to new work.
 
-The build order is filename corrections, logos, colour, typography, posters, slides, banners, social graphics, guidelines, finished designs, slide library, posts and validation.
+The build order is filename corrections, logos, colour, typography, posters, slides, banners, social graphics, guidelines, finished designs, slide library, HackDev briefing, posts and validation.
 
 See [filename corrections](RENAMES.md) before copying any transparent logo.
 

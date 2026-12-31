@@ -341,7 +341,7 @@ def impress_pdfs(tmp, sources):
     )
 
 
-def render(source, pdf_path, target, count, contacts=(), actions=()):
+def render(source, pdf_path, target, count, contacts=(), actions=(), title="MHHC slide templates"):
     impress_pdfs(source.parent, [source])
     with pikepdf.open(source.with_suffix(".pdf")) as pdf:
         if len(pdf.pages) != count:
@@ -363,7 +363,7 @@ def render(source, pdf_path, target, count, contacts=(), actions=()):
                 page.Annots = pikepdf.Array()
             page.Annots.append(pdf.make_indirect(link))
         del pdf.docinfo
-        pdf.docinfo.Title = "MHHC slide templates"
+        pdf.docinfo.Title = title
         pdf.docinfo.Author = "MHHC"
         for record, key in ((pdf.Root, "/Metadata"), (pdf.trailer, "/ID"), (pdf.trailer, "/DocChecksum")):
             if key in record:

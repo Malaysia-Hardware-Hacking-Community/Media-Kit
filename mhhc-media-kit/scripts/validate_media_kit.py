@@ -31,6 +31,7 @@ def inventory():
         "docs/audit.md",
         "designs/README.md",
         "slides/README.md",
+        "slides/hackdev-ble-ctf/README.md",
         "posts/README.md",
         "guidelines/brand-guidelines.md",
         "brand/logo/proofs/fidelity.md",
@@ -148,6 +149,7 @@ def exports():
 if __name__ == "__main__":
     import verify_baseline
     import verify_brand
+    import verify_briefing
     import verify_deck
     import verify_library
     import verify_posts
@@ -161,6 +163,7 @@ if __name__ == "__main__":
         print_sheets,
         lambda: verify_deck.validate(ROOT),
         lambda: verify_library.validate(ROOT),
+        lambda: verify_briefing.validate(ROOT),
         lambda: verify_posts.validate(ROOT),
         social,
         designs,
