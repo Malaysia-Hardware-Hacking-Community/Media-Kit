@@ -41,10 +41,10 @@ views.push(
     selector: 'canvas.mujoco-canvas',
   },
   {
-    file: 'worktable.png', label: 'Builders at Physical AI Malaysia 2026',
-    url: origin + '/', width: 1191, height: 954,
-    viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 3, mobile: false,
-    selector: 'a.worktable',
+    file: 'booth.png', label: 'MHHC at CyberDSA 2026 · Booth 6041',
+    url: origin + '/', width: 1113, height: 894,
+    viewport: { width: 680, height: 916 }, deviceScaleFactor: 3, mobile: false,
+    selector: 'a.people.selfie[href="/events/cyberdsa-2026/"]',
   },
 );
 
@@ -136,7 +136,7 @@ async function refresh() {
     for (const view of views) captures.push(await capture(browser, view));
     const sources = {
       origin, capturedOn: new Date().toISOString().slice(0, 10), revision: null,
-      provenance: 'Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu. Story details show the 3D encoder bench and the Physical AI worktable card.',
+      provenance: 'Public production pages rendered directly in Chromium with reduced motion. The two signals views show the expanded pulse-width modulation plot. The phone view scrolls to its equation. The Malay homepage shows the open language menu. Story details show the 3D encoder bench and the CyberDSA 2026 booth card.',
       limits: 'The live site can change. Its deployed Git revision is unknown. Counts and event listings reflect the capture date. Browser builds and installed math fonts can affect recaptures. Keep the original page photos in context.',
       browser: 'Chromium ' + browser.version(), playwright: require('playwright/package.json').version,
       stills: captures.map(item => item.record),

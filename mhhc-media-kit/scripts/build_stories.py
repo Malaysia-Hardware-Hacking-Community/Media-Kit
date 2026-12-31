@@ -120,7 +120,7 @@ def build():
 
     p = frame(6, "Malaysia Hardware Hacking Community", PAPER)
     p.text("headline", 59, 529, "MEET MHHC", 97, "canva")
-    still(p, "worktable", 64, 579, 952)
+    still(p, "booth", 64, 579, 952)
     lines(
         p,
         "caption",

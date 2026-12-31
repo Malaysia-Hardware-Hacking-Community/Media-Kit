@@ -10,7 +10,7 @@ How does your mouse know which way you scroll? Start with a familiar object, sho
 
 | 01 · Ask | 03 · Explain | 06 · Meet MHHC |
 |---|---|---|
-| [![Up or down? How does your mouse know which way you scroll?](website/stories/01-up-or-down-white-on-ink.png)](website/stories/01-up-or-down-white-on-ink.png) | [![Signals A and B swap their order when the wheel turns the other way.](website/stories/03-signals-white-on-ink.png)](website/stories/03-signals-white-on-ink.png) | [![Meet MHHC. Builders gather at the Physical AI Malaysia 2026 worktable.](website/stories/06-community-black-on-paper.png)](website/stories/06-community-black-on-paper.png) |
+| [![Up or down? How does your mouse know which way you scroll?](website/stories/01-up-or-down-white-on-ink.png)](website/stories/01-up-or-down-white-on-ink.png) | [![Signals A and B swap their order when the wheel turns the other way.](website/stories/03-signals-white-on-ink.png)](website/stories/03-signals-white-on-ink.png) | [![Meet MHHC. Two people with a plush toy at CyberDSA 2026, Booth 6041.](website/stories/06-community-black-on-paper.png)](website/stories/06-community-black-on-paper.png) |
 
 [See the full sequence with sticker links](website/stories/README.md) · [Upload ZIP](website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](website/stories/up-or-down-mhhc-stories.pdf) · [Editable Stories](website/stories/src/)
 
@@ -62,7 +62,7 @@ The captures show the public site on 31 December 2026. Use these unframed PNGs i
 | Languages | [Malay homepage and language menu](stills/languages.png) | |
 | Events | [Dated event listings](stills/events.png) | |
 
-Two close-ups from the site appear in the Stories. The [encoder workbench](stills/workbench.png) measures 1266 × 942 px. The [Physical AI Malaysia 2026 worktable](stills/worktable.png) measures 1191 × 954 px and keeps its original event caption.
+Two close-ups from the site appear in the Stories. The [encoder workbench](stills/workbench.png) measures 1266 × 942 px. The [CyberDSA 2026 booth photo](stills/booth.png) measures 1113 × 894 px and keeps its original event caption.
 
 ## Editing and checks
 
