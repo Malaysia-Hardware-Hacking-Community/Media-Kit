@@ -18,7 +18,7 @@ import verify_deck
 import verify_library
 import verify_posts
 import verify_stories
-from artwork import ROOT
+from artwork import ROOT, locale_png
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Pt
@@ -149,6 +149,31 @@ class ValidationTests(unittest.TestCase):
             rebuild.checksum(original / "website-tour.pdf"),
         )
 
+    def test_blank_backgrounds_match_published_layers(self):
+        posts = ROOT / "posts"
+        references = {
+            "story-1080x1920-ink-neutral": "website/stories/src/01-up-or-down-white-on-ink.svg",
+            "story-1080x1920-paper-neutral": "website/stories/src/02-encoder-black-on-paper.svg",
+            "post-1080x1350-ink-neutral": "community/src/show-your-build-white-on-ink.svg",
+            "post-1080x1350-paper-neutral": "community/src/bench-notes-black-on-paper.svg",
+        }
+        for stem, source in references.items():
+            with self.subTest(background=stem):
+                svg = read_svg(posts / source)
+                svg[:] = svg.xpath('./*[@id="background" or *[@id="halftone"]]')
+                reference = self.work / f"{stem}.svg"
+                svg.getroottree().write(reference)
+                expected = locale_png(reference, "en", 1080)
+                self.assertTrue((posts / f"backgrounds/{stem}.png").read_bytes() == expected)
+
+    def test_blank_rejects_extra_artwork(self):
+        folder = self.work / "backgrounds"
+        shutil.copytree(ROOT / "posts/backgrounds", folder)
+        path = folder / "src/story-1080x1920-ink-neutral.svg"
+        path.write_text(path.read_text().replace("</svg>", "<text>MHHC</text></svg>"))
+        with self.assertRaisesRegex(ValueError, "blank canvas"):
+            verify_posts.backgrounds(folder)
+
     def test_story_upload_ends_with_community(self):
         with ZipFile(ROOT / "posts/website/stories/up-or-down-mhhc-stories.zip") as archive:
             frames = archive.namelist()
@@ -159,7 +184,9 @@ class ValidationTests(unittest.TestCase):
     def test_story_order(self):
         folder = self.work / "stories"
         shutil.copytree(
-            ROOT / "posts/website/stories", folder, ignore=shutil.ignore_patterns("src", "artwork")
+            ROOT / "posts/website/stories",
+            folder,
+            ignore=shutil.ignore_patterns("src", "artwork", "ms", "ta", "zh"),
         )
         pngs = sorted(folder.glob("*.png"))
         with ZipFile(next(folder.glob("*.zip")), "w") as archive:
@@ -171,7 +198,9 @@ class ValidationTests(unittest.TestCase):
     def test_story_sandbox_link(self):
         folder = self.work / "stories"
         shutil.copytree(
-            ROOT / "posts/website/stories", folder, ignore=shutil.ignore_patterns("src", "artwork")
+            ROOT / "posts/website/stories",
+            folder,
+            ignore=shutil.ignore_patterns("src", "artwork", "ms", "ta", "zh"),
         )
         with pymupdf.open(next(folder.glob("*.pdf"))) as doc:
             page = doc[4]
@@ -188,6 +217,31 @@ class ValidationTests(unittest.TestCase):
         svg.find('.//*[@id="website"]').set("y", "1770")
         with self.assertRaisesRegex(ValueError, "Story controls"):
             verify_stories.clearance(svg, path)
+
+    def test_story_label_clearance(self):
+        path = next((ROOT / "posts/website/stories/ta/src").glob("02-*.svg"))
+        svg = read_svg(path)
+        svg.find('.//*[@id="wheel"]').set("x", "177")
+        with self.assertRaisesRegex(ValueError, "wheel overlaps encoder-label"):
+            verify_posts.text_bounds(svg, path, 1080, 1920)
+
+    def test_story_missing_glyph(self):
+        path = next((ROOT / "posts/website/stories/zh/src").glob("01-*.svg"))
+        svg = read_svg(path)
+        svg.find('.//*[@id="headline-1-zh"]').text += "\u0378"
+        with self.assertRaisesRegex(ValueError, "missing glyph"):
+            verify_stories.native_text(svg, path, "zh")
+
+    def test_story_wrong_language_link(self):
+        folder = self.work / "ms"
+        shutil.copytree(ROOT / "posts/website/stories/ms", folder, ignore=shutil.ignore_patterns("src"))
+        with pymupdf.open(next(folder.glob("*.pdf"))) as doc:
+            link = doc[0].get_links()[0]
+            link["uri"] = link["uri"].replace("/ms/", "/")
+            doc[0].update_link(link)
+            doc.saveIncr()
+        with self.assertRaisesRegex(ValueError, "wrong full-page link 01"):
+            verify_stories.distribution(folder, "ms")
 
     def test_no_fallback_font_packing(self):
         shutil.copytree(

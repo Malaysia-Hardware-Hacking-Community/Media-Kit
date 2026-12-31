@@ -33,20 +33,30 @@ const views = [
   };
 });
 
-views.push(
-  {
-    file: 'workbench.png', label: 'Rotary encoder build in the MHHC Sandbox',
-    url: origin + '/sandbox/#build-rotary-encoder-input', width: 1266, height: 942,
-    viewport: { width: 460, height: 750 }, deviceScaleFactor: 3, mobile: true,
-    selector: 'canvas.mujoco-canvas',
-  },
-  {
-    file: 'booth.png', label: 'MHHC at CyberDSA 2026 · Booth 6041',
-    url: origin + '/', width: 1113, height: 894,
-    viewport: { width: 680, height: 916 }, deviceScaleFactor: 3, mobile: false,
-    selector: 'a.people.selfie[href="/events/cyberdsa-2026/"]',
-  },
-);
+// The translated homepages wrap at different heights. Keep the same 1113 × 894 booth card.
+for (const [lang, height, bench, booth] of [
+  ['', 916, 'Rotary encoder build in the MHHC Sandbox', 'MHHC at CyberDSA 2026 · Booth 6041'],
+  ['ms', 878, 'Pengekod putar dalam kotak pasir MHHC', 'MHHC di CyberDSA 2026 · Reruai 6041'],
+  ['zh', 876, 'MHHC 实验台上的旋转编码器', 'MHHC 在 CyberDSA 2026 · 展台 6041'],
+  ['ta', 912, 'MHHC ஆய்வகக் களத்தில் சுழல் குறியாக்கி', 'CyberDSA 2026 இல் MHHC · அரங்கு 6041'],
+]) {
+  const suffix = lang ? '-' + lang : '';
+  const home = lang ? '/' + lang + '/' : '/';
+  views.push(
+    {
+      file: 'workbench' + suffix + '.png', label: bench,
+      url: origin + home + 'sandbox/#build-rotary-encoder-input', width: 1266, height: 942,
+      viewport: { width: 460, height: 750 }, deviceScaleFactor: 3, mobile: true,
+      selector: 'canvas.mujoco-canvas',
+    },
+    {
+      file: 'booth' + suffix + '.png', label: booth,
+      url: origin + home, width: 1113, height: 894,
+      viewport: { width: 680, height }, deviceScaleFactor: 3, mobile: false,
+      selector: 'a.people.selfie[href="' + home + 'events/cyberdsa-2026/"]',
+    },
+  );
+}
 
 function digest(png, view) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', view.file);
@@ -75,11 +85,11 @@ async function capture(browser, view) {
     assert.match(title, /MHHC|Malaysia Hardware Hacking Community/);
     await page.evaluate(() => document.fonts.ready);
     const target = view.selector ? page.locator(view.selector) : page;
-    if (view.file === 'workbench.png') {
-      await page.getByText(/Turn .* on a 20-cycle encoder/).first().waitFor();
-      await page.getByRole('button', { name: '3D view', exact: true }).click();
+    if (view.file.startsWith('workbench')) {
+      await page.getByText(/20.*A\/B/).first().waitFor();
+      await page.getByRole('button', { name: /^(3D view|Paparan 3D|三维视图|3D காட்சி)$/ }).click();
       await target.waitFor();
-      await page.getByRole('button', { name: 'Fit all', exact: true }).click();
+      await page.getByRole('button', { name: /^(Fit all|Lihat semua|查看全部|அனைத்தும்)$/ }).click();
     } else if (url === origin + pwm) {
       // Missing MathML glyphs appeared as identical boxes in minimal Linux images.
       const math = await page.evaluate(() => {
@@ -94,7 +104,7 @@ async function capture(browser, view) {
       if (mobile) await page.locator('#eq-pwm-average').evaluate(element => {
         window.scrollBy(0, element.getBoundingClientRect().top - 80);
       });
-    } else if (url === origin + '/ms/') {
+    } else if (view.file === 'languages.png') {
       await page.locator('details.languages summary').click();
       await page.locator('details.languages[open] nav').waitFor();
     }

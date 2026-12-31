@@ -234,7 +234,9 @@ See [historical names](../RENAMES.md). Each white master uses the corresponding 
 
 [Website and community posts with captions](../posts/README.md) · [Website tour PDF](../posts/website/carousel/website-tour.pdf) · [Website stills](../posts/stills/) · [Standalone images](../posts/website/singles/) · [Community posts](../posts/community/)
 
-[Up or down? · Six Stories in order](../posts/website/stories/README.md) · [PNG upload ZIP](../posts/website/stories/up-or-down-mhhc-stories.zip) · [Linked PDF](../posts/website/stories/up-or-down-mhhc-stories.pdf) · [Editable SVGs](../posts/website/stories/src/) · [Mouse and encoder drawings](../posts/website/stories/artwork/)
+[Blank backgrounds in ink and paper](../posts/backgrounds/README.md) · [Eight PNGs in one ZIP](../posts/backgrounds/mhhc-backgrounds-neutral.zip) · [Editable backgrounds](../posts/backgrounds/src/)
+
+[Up or down? · All Story downloads](../posts/README.md#up-or-down--six-stories) · [English](../posts/website/stories/README.md) · [Bahasa Melayu](../posts/website/stories/ms/README.md) · [简体中文](../posts/website/stories/zh/README.md) · [தமிழ்](../posts/website/stories/ta/README.md) · [Mouse and encoder drawings](../posts/website/stories/artwork/)
 
 ## Guidelines
 

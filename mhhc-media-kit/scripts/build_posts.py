@@ -5,6 +5,7 @@ import base64
 import json
 from pathlib import Path
 from xml.sax.saxutils import escape
+from zipfile import ZipFile, ZipInfo
 
 import pymupdf
 from artwork import ROOT, Page, locale_png
@@ -14,17 +15,33 @@ POSTS = ROOT / "posts"
 TOUR = POSTS / "website/carousel"
 SINGLES = POSTS / "website/singles"
 COMMUNITY = POSTS / "community"
+BACKGROUNDS = POSTS / "backgrounds"
+SIZES = {"story": (1080, 1920), "post": (1080, 1350), "square": (1080, 1080), "wide": (1200, 627)}
 PAPER, INK = "black-on-paper", "white-on-ink"
 
 
-def masthead(name, label, theme, w=1080, h=1350, margin=56):
+def canvas(name, theme, kind):
+    w, h = SIZES[kind]
     p = Page(w, h, theme, "MHHC / " + name, "px")
-    p.parts.append('<g opacity="0.38">' if theme == INK else '<g opacity="0.19">')
+    ink_opacity = 0.4 if kind == "story" else 0.38
+    p.parts.append(f'<g opacity="{ink_opacity if theme == INK else 0.19}">')
     halftone(p, h)
     p.parts.append("</g>")
+    return p
+
+
+def backgrounds():
+    for kind, (w, h) in SIZES.items():
+        for color, theme in (("ink", INK), ("paper", PAPER)):
+            p = canvas(f"{kind.title()} background / {color}", theme, kind)
+            p.save(BACKGROUNDS / f"src/{kind}-{w}x{h}-{color}-neutral.svg")
+
+
+def masthead(name, label, theme, kind="post", margin=56):
+    p = canvas(name, theme, kind)
     p.logo("logo-horizontal", margin - 2, 12, 333)
-    p.text("series", w - margin, 76, label, 25, "mono", anchor="end")
-    p.rule(margin, 121, w - 2 * margin, 2)
+    p.text("series", p.w - margin, 76, label, 25, "mono", anchor="end")
+    p.rule(margin, 121, p.w - 2 * margin, 2)
     return p
 
 
@@ -143,13 +160,13 @@ def carousel():
 
 
 def singles():
-    p = masthead("Visit the MHHC website", "ON THE WEB", PAPER, 1080, 1080)
+    p = masthead("Visit the MHHC website", "ON THE WEB", PAPER, "square")
     p.text("headline", 50, 260, "OUR WEBSITE", 83, "canva")
     still(p, "home", 56, 323, 968)
     footer(p)
     save(p, SINGLES, "home-1080x1080")
 
-    p = masthead("Explore MHHC online", "", INK, 1200, 627)
+    p = masthead("Explore MHHC online", "", INK, "wide")
     lines(p, "headline", 51, 236, ["MHHC", "ONLINE"], 69, 80, "canva")
     lines(p, "caption", 56, 396, ["Find a guide, try a demo", "or meet the community."], 30, 41)
     p.text("website", 56, 545, URL, 23, "mono")
@@ -234,11 +251,23 @@ def community():
         save(p, COMMUNITY, slug)
 
 
+def export_pngs(folder, bundle=None, lang="en"):
+    images = []
+    for src in sorted((folder / "src").glob("*.svg")):
+        width = 1200 if "1200x627" in src.stem else 1080
+        png = folder / (src.stem + ".png")
+        png.write_bytes(locale_png(src, lang, width))
+        images.append(png)
+    if bundle:
+        with ZipFile(folder / bundle, "w") as archive:
+            for png in images:
+                archive.writestr(ZipInfo(png.name), png.read_bytes())
+
+
 def export():
     for folder in (TOUR, SINGLES, COMMUNITY):
-        for src in sorted((folder / "src").glob("*.svg")):
-            width = 1200 if "1200x627" in src.stem else 1080
-            (folder / (src.stem + ".png")).write_bytes(locale_png(src, "en", width))
+        export_pngs(folder)
+    export_pngs(BACKGROUNDS, "mhhc-backgrounds-neutral.zip")
     tour_pdf()
 
 
@@ -267,4 +296,5 @@ if __name__ == "__main__":
         carousel()
         singles()
         community()
+        backgrounds()
     export()

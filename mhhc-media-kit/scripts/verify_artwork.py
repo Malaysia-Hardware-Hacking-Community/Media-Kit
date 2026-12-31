@@ -54,7 +54,7 @@ def read_svg(path):
                         key = node.get("data-still")
                         check(
                             path.is_relative_to(ROOT / "posts/website")
-                            and re.fullmatch(r"[a-z]+(?:-mobile)?", key)
+                            and re.fullmatch(r"[a-z]+(?:-mobile)?|(?:workbench|booth)-(?:ms|zh|ta)", key)
                             and node.getparent().get("id") == f"screenshot-{key}",
                             path,
                             "unauthorised still",

@@ -1,8 +1,10 @@
 # Up or down? · MHHC Stories
 
+**English** · [Bahasa Melayu](ms/README.md) · [简体中文](zh/README.md) · [தமிழ்](ta/README.md)
+
 **How does your mouse know which way you scroll?** See what the wheel turns, try it in the MHHC Sandbox and meet the people behind it.
 
-[Upload ZIP](up-or-down-mhhc-stories.zip) · [Six-page PDF with links](up-or-down-mhhc-stories.pdf) · [Editable SVGs](src/) · [All MHHC posts](../../README.md)
+[Upload ZIP](up-or-down-mhhc-stories.zip) · [Six-page PDF with links](up-or-down-mhhc-stories.pdf) · [Editable SVGs](src/) · [Blank backgrounds](../../backgrounds/README.md) · [All Story downloads](../../README.md#up-or-down--six-stories)
 
 Unzip the download and select **01 through 06** in order. Each PNG is 1080 × 1920 px. Open any frame below for the full-size image.
 
@@ -32,4 +34,4 @@ The [mouse illustration and parts](artwork/) stay editable. The wheel and encode
 
 The [Sandbox workbench](../../stills/workbench.png) and [CyberDSA 2026 booth photo](../../stills/booth.png) come from the public site on 31 December 2026. The photo shows [MHHC at Booth 6041](https://myhardwarehacking.org/events/cyberdsa-2026/). The [capture record](../../stills/sources.json) includes the pages and image checksums.
 
-Install the [kit fonts](../../../brand/typography/README.md) before editing a copy in Inkscape. From `mhhc-media-kit/`, run `python -B scripts/build_stories.py` to export the current SVGs. Adding `--build` replaces those SVGs with the originals. Run `python -B scripts/verify_stories.py` to check the sequence, artwork, margins, ZIP and PDF.
+Install the [kit fonts](../../../brand/typography/README.md) before editing a copy in Inkscape. From `mhhc-media-kit/`, run `python -B scripts/build_stories.py` to export the current SVGs in all four languages. Adding `--build` replaces those SVGs with the originals. Run `python -B scripts/verify_stories.py` to check the sequence, artwork, margins, ZIP and PDF.
