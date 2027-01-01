@@ -23,7 +23,7 @@
 <text id="series" inkscape:label="series" x="1024" y="76" font-size="25" font-family="Martian Mono, monospace" font-weight="400" letter-spacing="0" text-anchor="end" fill="#ececec">NOW RECRUITING  /  2027</text>
 <path d="M56 121h968" stroke="#787878" stroke-width="2" fill="none"/>
 <text id="headline-1" inkscape:label="headline-1" x="51" y="301" font-size="87" font-family="Michroma" font-weight="400" letter-spacing="8.700000000000001" text-anchor="start" fill="#ececec" stroke="#ececec" stroke-width="8.613" stroke-linejoin="miter" stroke-miterlimit="3">M0DUL0</text>
-<text id="line" inkscape:label="line" x="56" y="393" font-size="36" font-family="Martian Mono, monospace" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">HARDWARE CTF TEAM</text>
+<text id="line" inkscape:label="line" x="56" y="393" font-size="36" font-family="Martian Mono, monospace" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">CTF &amp; HACKATHON TEAM</text>
 <g id="esp32-devkit" transform="translate(853 280) rotate(-20) scale(2.45) translate(-80 -56)" fill="#101010" stroke="#ececec" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
 <rect x="18" y="34" width="124" height="54" rx="4"/>
 <rect x="18" y="29" width="124" height="54" rx="4"/>
@@ -80,7 +80,7 @@
 </g>
 </g>
 
-<text id="pitch" inkscape:label="pitch" x="56" y="502" font-size="42" font-family="Archivo, Arial, sans-serif" font-weight="550" letter-spacing="-1.0919999999999999" text-anchor="start" fill="#ececec">Build puzzles players solve on real hardware.</text>
+<text id="pitch" inkscape:label="pitch" x="56" y="502" font-size="42" font-family="Archivo, Arial, sans-serif" font-weight="550" letter-spacing="-1.0919999999999999" text-anchor="start" fill="#ececec">Build hardware puzzles and hackathon prototypes.</text>
 <path d="M56 551h968" stroke="#787878" stroke-width="2" fill="none"/>
 <text id="roles" inkscape:label="roles" x="56" y="608" font-size="24" font-family="Martian Mono, monospace" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">OPEN ROLES</text>
 <text id="task" inkscape:label="task" x="551" y="608" font-size="24" font-family="Martian Mono, monospace" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">WHAT YOU’LL DO</text>
@@ -88,7 +88,7 @@
 <text id="task-0" inkscape:label="task-0" x="551" y="682.9285714285714" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Plan the puzzle and its clues.</text>
 <path stroke="#ececec" opacity="0.25" stroke-width="1" d="M56 707.8571428571429h968"/>
 <text id="role-1" inkscape:label="role-1" x="56" y="752.7857142857143" font-size="34" font-family="Archivo, Arial, sans-serif" font-weight="550" letter-spacing="-0.884" text-anchor="start" fill="#ececec">Challenge Developer</text>
-<text id="task-1" inkscape:label="task-1" x="551" y="752.7857142857143" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Prototype the challenge.</text>
+<text id="task-1" inkscape:label="task-1" x="551" y="752.7857142857143" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Build playable prototypes.</text>
 <path stroke="#ececec" opacity="0.25" stroke-width="1" d="M56 777.7142857142858h968"/>
 <text id="role-2" inkscape:label="role-2" x="56" y="822.6428571428571" font-size="34" font-family="Archivo, Arial, sans-serif" font-weight="550" letter-spacing="-0.884" text-anchor="start" fill="#ececec">Hardware Developer</text>
 <text id="task-2" inkscape:label="task-2" x="551" y="822.6428571428571" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Build circuits and write firmware.</text>
@@ -97,7 +97,7 @@
 <text id="task-3" inkscape:label="task-3" x="551" y="892.5" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Study flaws in real devices.</text>
 <path stroke="#ececec" opacity="0.25" stroke-width="1" d="M56 917.4285714285714h968"/>
 <text id="role-4" inkscape:label="role-4" x="56" y="962.3571428571429" font-size="34" font-family="Archivo, Arial, sans-serif" font-weight="550" letter-spacing="-0.884" text-anchor="start" fill="#ececec">Challenge Tester</text>
-<text id="task-4" inkscape:label="task-4" x="551" y="962.3571428571429" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Test each puzzle for fairness.</text>
+<text id="task-4" inkscape:label="task-4" x="551" y="962.3571428571429" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Test puzzles and prototypes.</text>
 <path stroke="#ececec" opacity="0.25" stroke-width="1" d="M56 987.2857142857143h968"/>
 <text id="role-5" inkscape:label="role-5" x="56" y="1032.2142857142858" font-size="34" font-family="Archivo, Arial, sans-serif" font-weight="550" letter-spacing="-0.884" text-anchor="start" fill="#ececec">Infrastructure Engineer</text>
 <text id="task-5" inkscape:label="task-5" x="551" y="1032.2142857142858" font-size="30" font-family="Archivo, Arial, sans-serif" font-weight="400" letter-spacing="0" text-anchor="start" fill="#ececec">Run the competition servers.</text>
