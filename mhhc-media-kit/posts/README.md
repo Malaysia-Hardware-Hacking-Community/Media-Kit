@@ -1,6 +1,6 @@
 # MHHC posts
 
-[2027 team recruitment](recruitment/README.md) · [Recruitment pack](recruitment/teams-2027.zip) · [Blank backgrounds](backgrounds/README.md) · [Six Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
+[2027 team recruitment](recruitment/README.md) · [Recruitment pack](recruitment/teams-2027.zip) · [Volunteer disclaimer](#volunteer-disclaimer) · [Blank backgrounds](backgrounds/README.md) · [Six Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
 
 Use a PNG for a single post. For the tour, share the PDF as a document or upload the six numbered PNGs in order. The editable SVGs contain the screenshots and vector artwork, so you can take one file into Inkscape. The captions below are ready to adapt.
 
@@ -60,6 +60,16 @@ Each 1080 × 1350 px graphic stands on its own. The text beneath each one is a s
 | [![Show your build. A line drawing of an Arduino Uno appears above an invitation to share a photo and a lesson.](community/show-your-build-white-on-ink.png)](community/show-your-build-white-on-ink.png) | [![Read the meter. A digital multimeter illustrates the difference between volts and millivolts.](community/bench-notes-black-on-paper.png)](community/bench-notes-black-on-paper.png) | [![Your first project. A breadboard sits above an invitation to try an LED exercise.](community/first-project-white-on-ink.png)](community/first-project-white-on-ink.png) |
 | What’s on your bench? Show us a photo and tell us one thing you learned. [Join the conversation](https://discord.gg/MngQ7NM4b2). | A reading of 500 mV is half a volt. What unit does your display show? | Start with one LED. Pick a [learning path](https://myhardwarehacking.org/resources/roadmaps/) and try the first task. |
 | [Edit showcase](community/src/show-your-build-white-on-ink.svg) | [Edit meter](community/src/bench-notes-black-on-paper.svg) | [Edit first project](community/src/first-project-white-on-ink.svg) |
+
+### Volunteer disclaimer
+
+[<img src="community/volunteer-disclaimer-white-on-ink.png" width="360" alt="Disclaimer. We are a volunteer based community! That means there are no salaries and no payments! All of us are doing this for free! Thank you for understanding.">](community/volunteer-disclaimer-white-on-ink.png)
+
+[Download PNG](community/volunteer-disclaimer-white-on-ink.png) · [Edit SVG](community/src/volunteer-disclaimer-white-on-ink.svg)
+
+**Suggested caption**
+
+Everyone at MHHC volunteers their time. All roles are unpaid. Thank you for understanding.
 
 ## Website stills
 

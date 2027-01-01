@@ -29,7 +29,9 @@ SINGLES = {
     "mobile-1080x1920-white-on-ink": "home-mobile",
     "signals-1080x1350-white-on-ink": "signals",
 }
+VOLUNTEER = "volunteer-disclaimer-white-on-ink"
 COMMUNITY = {
+    VOLUNTEER: None,
     "bench-notes-black-on-paper": None,
     "show-your-build-white-on-ink": None,
     "first-project-white-on-ink": None,
@@ -141,11 +143,34 @@ def text_bounds(svg, file, w, h):
 def post(folder, slug, still, size=(1080, 1350), lang="en"):
     file = folder / "src" / (slug + ".svg")
     svg = read_svg(file)
-    template(file, svg)
+    text_only = slug == VOLUNTEER
+    template(file, svg, text_only=text_only)
     w, h = map(int, slug.split("-")[1].split("x")) if slug in SINGLES else size
     check(svg.get("viewBox") == f"0 0 {w} {h}", file, "post dimensions")
-    check(svg.xpath('//*[@id="website"]/text()') == ["myhardwarehacking.org"], file, "website missing")
     headlines = svg.xpath('//*[local-name()="text" and starts-with(@id, "headline")]')
+    if text_only:
+        blank = read_svg(folder.parent / "backgrounds/src/post-1080x1350-ink-neutral.svg")
+        check(
+            len(svg) > 3
+            and svg[0].tag == blank[0].tag
+            and len(svg[0]) == 0
+            and all(ET.tostring(svg[i]) == ET.tostring(blank[i]) for i in (1, 2))
+            and all(ET.QName(n).localname == "text" and len(n) == 0 and n.text for n in svg[3:]),
+            file,
+            "expected only text on the ink post background",
+        )
+        check(
+            len(headlines) >= 2
+            and " ".join(n.text for n in svg[3:])
+            == "DISCLAIMER : WE ARE A VOLUNTEER BASED COMMUNITY! THAT MEANS THERE ARE NO SALARIES "
+            "AND NO PAYMENTS! ALL OF US ARE DOING THIS FOR FREE! Thank you for understanding.",
+            file,
+            "volunteer disclaimer copy or headlines",
+        )
+    else:
+        check(
+            svg.xpath('//*[@id="website"]/text()') == ["myhardwarehacking.org"], file, "website missing"
+        )
     check(
         svg.xpath('//*[@id="halftone"]/*')
         and headlines
@@ -208,7 +233,7 @@ def validate(root):
                 check(
                     rendered.samples == image.convert("RGB").tobytes(), pdf.name, "page mismatch " + slug
                 )
-    return "16 website captures, eight blank backgrounds, 13 editable posts, 13 PNGs and six carousel PDF pages"
+    return "16 website captures, eight blank backgrounds, 14 editable posts, 14 PNGs and six carousel PDF pages"
 
 
 if __name__ == "__main__":

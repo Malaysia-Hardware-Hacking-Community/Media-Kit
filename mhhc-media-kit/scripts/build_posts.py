@@ -250,6 +250,19 @@ def community():
         footer(p, tag)
         save(p, COMMUNITY, slug)
 
+    p = canvas("Volunteer disclaimer", INK, "post")
+    p.text("disclaimer", 540, 189, "DISCLAIMER :", 45, "canva", anchor="middle")
+    p.text("intro-1", 540, 335, "WE ARE A VOLUNTEER", 70, "heading", anchor="middle")
+    p.text("intro-2", 540, 415, "BASED COMMUNITY!", 70, "heading", anchor="middle")
+    p.text("lead-in", 540, 556, "THAT MEANS THERE ARE", 46, "heading", anchor="middle")
+    p.text("headline-1", 540, 676, "NO SALARIES", 86, "canva", anchor="middle")
+    p.text("conjunction", 540, 759, "AND", 41, "mono", anchor="middle")
+    p.text("headline-2", 540, 872, "NO PAYMENTS!", 75, "canva", anchor="middle")
+    p.text("caption-1", 540, 1019, "ALL OF US ARE DOING THIS", 59, "heading", anchor="middle")
+    p.text("caption-2", 540, 1087, "FOR FREE!", 59, "heading", anchor="middle")
+    p.text("thanks", 540, 1190, "Thank you for understanding.", 48, anchor="middle")
+    save(p, COMMUNITY, "volunteer-disclaimer")
+
 
 def export_pngs(folder, bundle=None, lang="en"):
     images = []
