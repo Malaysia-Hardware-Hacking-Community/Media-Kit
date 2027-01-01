@@ -1,6 +1,6 @@
 # MHHC posts
 
-[Blank backgrounds](backgrounds/README.md) · [Six Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
+[2027 team recruitment](recruitment/README.md) · [Recruitment pack](recruitment/teams-2027.zip) · [Blank backgrounds](backgrounds/README.md) · [Six Stories](website/stories/README.md) · [Website tour PDF](website/carousel/website-tour.pdf) · [Carousel images](website/carousel/) · [Standalone posts](website/singles/) · [Community posts](community/) · [Original website stills](stills/)
 
 Use a PNG for a single post. For the tour, share the PDF as a document or upload the six numbered PNGs in order. The editable SVGs contain the screenshots and vector artwork, so you can take one file into Inkscape. The captions below are ready to adapt.
 
