@@ -14,9 +14,11 @@ We’re recruiting for 2027! The Malaysia Hardware Hacking Community (MHHC) has 
 - Media Team — Film the demo, draw the circuit or write the guide that helps someone try it at home.
 - M0DUL0 — Design hardware Capture the Flag (CTF) challenges and build prototypes at hackathons.
 
-Swipe through the roles and tell us which one you’d like to try. You can help with more than one team or volunteer at a single meetup.
+Swipe through the roles and pick a team. You can help with more than one team or volunteer at a single meetup.
 
-Join us on Discord at https://discord.gg/MngQ7NM4b2
+Apply through the recruitment form by Saturday, 23 January 2027. Find the form and ticket links at https://linktr.ee/myhardwarehacking
+
+Interviews are in person on Saturday, 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
 
 #MHHC #HardwareHacking #Malaysia #CTF #Hackathons
 
@@ -34,13 +36,15 @@ We have 20 open roles across the Core Team, Media Team and M0DUL0, our hardware 
 
 Find a role at https://myhardwarehacking.org/about/#teams
 
-Tell us what caught your eye on Discord at https://discord.gg/MngQ7NM4b2
+Apply through the recruitment form by Saturday, 23 January 2027. Find the form and ticket links at https://linktr.ee/myhardwarehacking
+
+Interviews are in person on Saturday, 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
 
 #MHHC #HardwareHacking #Malaysia #Hackathons
 
 ### Alt text
 
-“We’re recruiting.” MHHC has 20 open roles for 2027. Circuit traces connect a breadboard for the Core Team, a camera for the Media Team and an ESP32 board for M0DUL0.
+MHHC is recruiting for 20 roles in 2027. Circuit traces connect a breadboard for the Core Team, a camera for the Media Team and an ESP32 board for M0DUL0. Apply through the recruitment form at https://linktr.ee/myhardwarehacking by 23 January 2027. In-person interviews are on 30 January 2027 at HackDev Convergence v1.0. A HackDev Convergence ticket is required.
 
 ## Core Team
 
@@ -59,15 +63,17 @@ The Malaysia Hardware Hacking Community (MHHC) is recruiting its 2027 Core Team.
 - Technical Lead — Guide hardware experiments and help presenters test their demos.
 - Events Coordinator — Plan the programme for meetups, talks and workshops.
 
-Which part of our next workshop would you like to take on? Join us on Discord and mention the Core Team and the role that interests you.
+Which part of our next workshop would you like to take on?
 
-https://discord.gg/MngQ7NM4b2
+Apply through the recruitment form by Saturday, 23 January 2027. Find the form and ticket links at https://linktr.ee/myhardwarehacking
+
+Interviews are in person on Saturday, 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
 
 #MHHC #HardwareHacking #Malaysia
 
 ### Alt text
 
-A breadboard beside the words “Core Team”. MHHC is recruiting a secretary, treasurer, logistics coordinator, public relations officer, technical lead and events coordinator for 2027. The caption lists all six roles and tasks. Join the MHHC Discord to express interest.
+A breadboard accompanies six MHHC Core Team roles for 2027. The roles cover records, finance, logistics, public relations, technical work and events. Apply through the recruitment form at https://linktr.ee/myhardwarehacking by 23 January 2027. In-person interviews are on 30 January 2027 at HackDev Convergence v1.0. A HackDev Convergence ticket is required.
 
 ## Media Team
 
@@ -87,15 +93,17 @@ The Malaysia Hardware Hacking Community (MHHC) is recruiting its 2027 Media Team
 - Social Media Coordinator — Plan posts, share announcements and reply to questions.
 - Content Writer — Write build guides, technical explainers and event reports.
 
-What would you photograph, film, design or write about first? Join our Discord, mention the Media Team and tell us which role you’d like to try.
+What would you photograph, film, design or write about first?
 
-https://discord.gg/MngQ7NM4b2
+Apply through the recruitment form by Saturday, 23 January 2027. Find the form and ticket links at https://linktr.ee/myhardwarehacking
+
+Interviews are in person on Saturday, 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
 
 #MHHC #HardwareHacking #ScienceCommunication #Malaysia
 
 ### Alt text
 
-A line drawing of a camera accompanies MHHC’s 2027 Media Team invitation. Seven roles cover creative direction, design, photography, filming, editing, social media and writing. The caption describes each role and links to Discord.
+A camera beside seven MHHC Media Team roles in design, photography, video, social media and writing. Apply through the recruitment form at https://linktr.ee/myhardwarehacking by 23 January 2027. In-person interviews are on 30 January 2027 at HackDev Convergence v1.0. A HackDev Convergence ticket is required.
 
 ## M0DUL0
 
@@ -115,15 +123,17 @@ M0DUL0 is the hardware security, CTF and hackathon team at the Malaysia Hardware
 - Infrastructure Engineer — Keep the competition platform running through the event.
 - Technical Documentation Writer — Write project guides, challenge briefs, hints and official solutions.
 
-Have a hackathon idea or a puzzle you’d like to build? Join our Discord and tell us which M0DUL0 role interests you.
+Have a hackathon idea or a puzzle you’d like to build?
 
-https://discord.gg/MngQ7NM4b2
+Apply through the recruitment form by Saturday, 23 January 2027. Find the form and ticket links at https://linktr.ee/myhardwarehacking
+
+Interviews are in person on Saturday, 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
 
 #M0DUL0 #MHHC #HardwareSecurity #CTF #Hackathons #Malaysia
 
 ### Alt text
 
-An ESP32 board beside the M0DUL0 CTF and hackathon team name. Seven roles cover puzzle design, challenge development, hardware, security research, testing, infrastructure and technical writing. Members build hardware puzzles and hackathon prototypes.
+An ESP32 beside seven M0DUL0 roles in hardware security, Capture the Flag and hackathons. The caption lists the roles and tasks. Apply through the recruitment form at https://linktr.ee/myhardwarehacking by 23 January 2027. In-person interviews are on 30 January 2027 at HackDev Convergence v1.0. A HackDev Convergence ticket is required.
 
 ## Closing post
 
@@ -133,20 +143,18 @@ An ESP32 board beside the M0DUL0 CTF and hackathon team name. Seven roles cover 
 
 Which MHHC role would you like to try in 2027?
 
-Join the Malaysia Hardware Hacking Community on Discord and say hello. Tell us which team interests you and what you’d like to build, learn or teach.
-
-A first message can be as short as this.
-
-“Hi! I’m interested in the Hardware Developer role on M0DUL0. I’d love to build a sensor prototype at a hackathon.”
-
-Still deciding between the Core Team, Media Team and M0DUL0? Tell us what you enjoy doing. You can also volunteer at a meetup before choosing a role.
-
-Join us at https://discord.gg/MngQ7NM4b2
+Pick a team and role. You can join the Core Team, the Media Team or M0DUL0, our hardware CTF and hackathon team.
 
 See all 20 roles at https://myhardwarehacking.org/about/#teams
+
+Apply through the recruitment form by Saturday, 23 January 2027. Find the form and ticket links at https://linktr.ee/myhardwarehacking
+
+Interviews are in person on Saturday, 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
+
+Scan the QR code for MHHC links, including the recruitment form and tickets. You can also chat with us on Discord at https://discord.gg/MngQ7NM4b2
 
 #MHHC #HardwareHacking #Malaysia
 
 ### Alt text
 
-“Join MHHC.” Visit discord.gg/MngQ7NM4b2, introduce yourself, name a team and role, and share what you want to build, learn or teach. The QR code opens MHHC’s Linktree.
+“Join MHHC.” Pick a team and role. Scan the QR code or visit https://linktr.ee/myhardwarehacking for the recruitment form and tickets. Apply by 23 January 2027. Interviews are in person on 30 January 2027 at HackDev Convergence v1.0, Xsolla Curine Academy, Kuala Lumpur. A HackDev Convergence ticket is required.
