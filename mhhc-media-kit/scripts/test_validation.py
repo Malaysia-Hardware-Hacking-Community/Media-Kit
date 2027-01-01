@@ -138,6 +138,21 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "overlaps still"):
             verify_posts.text_bounds(svg, path, 1080, 1350)
 
+    def test_volunteer_post_rejects_artwork_and_changed_copy(self):
+        folder = self.work / "community"
+        (folder / "src").mkdir(parents=True)
+        blank = Path("backgrounds/src/post-1080x1350-ink-neutral.svg")
+        (self.work / blank.parent).mkdir(parents=True)
+        shutil.copyfile(ROOT / "posts" / blank, self.work / blank)
+        path = folder / "src" / f"{verify_posts.VOLUNTEER}.svg"
+        source = (ROOT / "posts/community/src" / path.name).read_text()
+        path.write_text(source.replace("</svg>", '<circle cx="50" cy="50" r="12"/></svg>'))
+        with self.assertRaisesRegex(ValueError, "expected only text"):
+            verify_posts.post(folder, verify_posts.VOLUNTEER, None)
+        path.write_text(source.replace("NO SALARIES", "SALARIES"))
+        with self.assertRaisesRegex(ValueError, "volunteer disclaimer copy"):
+            verify_posts.post(folder, verify_posts.VOLUNTEER, None)
+
     def test_repeatable_site_tour(self):
         original = ROOT / "posts/website/carousel"
         for image in original.glob("*.png"):

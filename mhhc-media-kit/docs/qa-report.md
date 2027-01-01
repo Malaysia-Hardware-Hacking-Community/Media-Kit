@@ -35,7 +35,7 @@ The [HackDev poster and two buntings](../designs/README.md) add 15 files to the 
 
 - [PowerPoint library](../slides/README.md) adds two decks, two PDFs, 130 individual presentations, 130 PNGs and a gallery. Each theme has one master with 65 layouts. The eight contents destinations work in the decks and PDFs. The validator checks Office part references and external link preservation in individual slides. Graphic frames keep their native data. The five chart workbooks match the plotted values in each theme. The six editable tables include the Gantt schedule.
 - Each standalone PowerPoint opened in Impress and matched its full-deck page pixel for pixel at 72 dpi. The check uses the bundled fonts and a temporary LibreOffice profile. Only slide 65 is deliberately blank. The full image layout shows the entire homepage. Both contact slides retain six destinations.
-- [Posts](../posts/README.md) add 13 editable SVGs and matching PNGs plus a six-page website tour. All six document pages match their PNGs at 96 dpi and link to the corresponding live page. Eight original [website captures](../posts/stills/sources.json) serve as offline inputs. They matched across two consecutive Chromium captures on 31 December 2026. The production revision is unknown.
+- The original [posts](../posts/README.md) add 13 editable SVGs and matching PNGs plus a six-page website tour. All six document pages match their PNGs at 96 dpi and link to the corresponding live page. Eight original [website captures](../posts/stills/sources.json) serve as offline inputs. They matched across two consecutive Chromium captures on 31 December 2026. The production revision is unknown.
 - The first 512 output hashes stay fixed. These two collections add 292 outputs. The first 19 regression tests cover the earlier cases plus a swapped slide, a missing PowerPoint image, a zero-height screenshot, a changed chart value, a replaced site capture, text covering a screenshot and a repeated carousel export.
 - Run `python -B scripts/verify_library.py --render` to repeat the 130 individual opens. Run `python -B scripts/verify_posts.py` for stills, placement and PNG/PDF comparisons. The normal rebuild uses local captures and makes no website requests.
 
@@ -60,6 +60,10 @@ The [background pack](../posts/backgrounds/README.md) adds 17 exports. The eight
 - The ZIP and PDF syntax checks passed. A 390 × 844 browser loaded all 16 distinct PDF destinations in the intended language. Each Sandbox opened the encoder build in 3D. Each homepage displayed the booth card and a Discord invitation. These checks cover rendering and destinations. A native-speaker review of the copy is still open.
 - The 31 regression tests include a reversed ZIP, links to the wrong page or language, misplaced labels, missing glyphs and unwanted content on a blank background. Run `node posts/capture.mjs` to check 16 captures offline and `python -B scripts/verify_stories.py` to check the rendered sequences.
 
+## Volunteer disclaimer
+
+The [volunteer post](../posts/README.md#volunteer-disclaimer) uses the 1080 × 1350 ink background. The validator checks the wording and rejects graphics over the halftone. All ten lines fit within a centered square crop in both the PNG and Inkscape.
+
 ## Reproduction
 
 Run the [verification commands](../README.md#verify-and-rebuild) from the kit directory. The tested environment used CPython 3.14.10 with [pinned packages](../requirements.txt), Potrace 1.16, SVGO 4.1.0, Inkscape 1.4.4, Cairo 1.18.6, LibreOffice 26.8.3.1 and Poppler 26.11.0. The scripts use the bundled static fonts. Byte stability applies to this toolchain.
@@ -73,10 +77,10 @@ PASS 18 native layouts, 22 slides, 22 previews, both deck copies and ten PDF lin
 PASS 31 social sources and 109 PNGs, platform limits and reserved areas
 PASS HackDev poster and two QR-free roll-ups, vector halftones, logo, date, URL, lettering, review links and seven poster QR scans
 PASS 65 layouts per theme, 130 standalone PPTX files and previews, editable tables, chart workbooks and PDF links
-PASS 16 website captures, eight blank backgrounds, 13 editable posts, 13 PNGs and six carousel PDF pages
+PASS 16 website captures, eight blank backgrounds, 14 editable posts, 14 PNGs and six carousel PDF pages
 PASS 11 HackDev slides, notes, navigation, setup photos, toolkits, scores, winner, BLE documentation QR and end card
 PASS six ordered Stories in four languages, glyphs, mobile margins, linked PDFs and matching upload ZIPs
-PASS 890 reviewed file hashes
+PASS 892 reviewed file hashes
 ```
 
 The supplied QR in malaysiahardwarehacking.png encodes [a Linktree redirect](https://linktr.ee/qr/ebdfe52f-1db1-4280-9c43-04b14bb833bd). On 31 December 2026 a live GET returned HTTP 302 to `https://linktr.ee/myhardwarehacking?utm_source=qr_code`, followed by HTTP 200. Offline checks verify the exact encoded URL and the image bytes. A future redirect change requires a live check before printing.

@@ -282,7 +282,7 @@ def sheet(folder, stem, dims, has_qr=True, dots=0):
         scan(img, preview, has_qr)
 
 
-def template(path, svg):
+def template(path, svg, *, text_only=False):
     stem = path.stem
     print_file = "mm" in svg.get("width")
     size = tuple(float(svg.get(k)[:-2]) for k in ("width", "height"))
@@ -303,7 +303,7 @@ def template(path, svg):
     if "templates" in path.parts and svg.findall(".//{*}text"):
         langs = [g.get("id")[7:] for g in svg.xpath('//*[starts-with(@id,"locale-")]')]
         check(sorted(langs) == ["en", "ms", "ta", "zh"], path, "missing language")
-    if "neutral" not in stem:
+    if not text_only and "neutral" not in stem:
         check(svg.xpath("//*[@data-master]"), path, "missing logo")
     bg = svg[1].get("fill")
     check(
